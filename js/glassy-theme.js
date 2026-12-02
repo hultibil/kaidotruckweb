@@ -4,7 +4,6 @@
     try {
         saved = localStorage.getItem(key);
     } catch {
-        // The toggle still works when browser storage is unavailable.
     }
     const preference = matchMedia('(prefers-color-scheme: dark)');
     const root = document.documentElement;
@@ -27,7 +26,6 @@
             try {
                 localStorage.setItem(key, saved);
             } catch {
-                // Keep the current theme for this page visit.
             }
         });
     });

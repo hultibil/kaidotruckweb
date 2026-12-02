@@ -1,7 +1,6 @@
 <?php
-session_start(); // Bắt đầu session để quản lý đăng nhập
+session_start();
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,38 +15,27 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
 <body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-
-
-    <!-- TRANG LOADING -->
     <div id="loading">
         <img src="../image/imgload.png">
         <p>Đang tải, gần xong rồi!!<span id="dots">...</span></p>
     </div>
-
-    <!-- THANH MÀU XÁM (Đầu trang - Smart Header: Tự ẩn khi lướt xuống, hiện khi lướt lên) -->
     <div class="header" id="mainHeader">
         <div class="header-left">
             <img class="logo" src="../image/kaidologo.jpg">
             <h2>Tin tức</h2>
         </div>
         <div class="header-right">
-            <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-
-            <!-- HIỂN THỊ TÊN TÀI KHOẢN HOẶC ĐĂNG NHẬP -->
             <?php if (isset($_SESSION['username'])): ?>
                 <div class="user-header-badge">
-                    <span>👋 Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                    <span>Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
                 </div>
             <?php else: ?>
                 <div class="user-header-badge visitor">
-                    <a href="../Taikhoan/dangnhap.php">🔑 Đăng nhập/ đăng ký</a>
+                    <a href="../Taikhoan/dangnhap.php">Đăng nhập/ đăng ký</a>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-
-    <!-- THANH ĐIỀU HƯỚNG MỚI (Nằm dưới thanh màu xám, không ghim, lướt ngang trên mobile) -->
     <div id="dautrang"> 
     <div class="nav-container">
         <div class="nav-scroll-wrapper">
@@ -74,28 +62,23 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
             </div>
         </div>
     </div>
-
-
 <h1>Tin tức mới nhất</h1>
     <div class="blog-container">
         <div class="blog-header">
             <p>Cập nhật thông tin về các dự án và sản phẩm của Kaido và những tin tức khác!!</p>
         </div>
-
         <div class="blog-posts">
             <div class="blog-post">
                 <h2>Dí lái được cải tiến ở bản xe v5</h2>
                 <p>Ngày đăng: 16/09/2026</p>
                 <p>Dí lái được cải tiến thêm nhờ vật liệu ép nhựa chất lượng cao chịu được tải trọng thích hợp với servo kéo dí lái khoảng ~30kg</p>
             </div>
-
             <div class="blog-post">
                 <h2>Hoạt động của Kaido hiện tại đã bị trì hoãn cho việc ra mắt sản phẩm mới</h2>
                 <p>Ngày đăng: 08/09/2026</p>
                 <p>Chủ trì quản lý thương hiệu hiện tại chưa có kinh phí và công tác thực hiện hoàn thành chương trình cấp 2 tại trường trung học cơ sỡ khiến cho việc ra mắt thêm các dự án mới đã bị trì hoãn lên tới tháng 12.<br>
                 Chúng tôi sẽ cập nhật thông tin sớm nhất có thể.</p>
             </div>
-
             <div class="blog-post">
                 <h2>Triệt phá cơ sở “tân trang” pin lithium đã qua sử dụng tại TP. Hà Nội</h2>
                 <p>Ngày đăng: 13/08/2026</p>
@@ -103,7 +86,6 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
                 Pin lithium cũ tiềm ẩn nguy cơ cháy nổ, có thể sinh nhiệt rất cao và giải phóng khí độc khi xảy ra sự cố. Vậy người tiêu dùng làm thế nào để nhận biết pin lithium đã qua sử dụng?</p>
                 <a href="https://www.youtube.com/watch?v=AmXUofnQtsQ">Xem trên Youtube chính thức của VTV24</a>
             </div>
-
             <div class="blog-post">
                 <h2>Cẩn thận khi mua sạc i.phone giá chỉ vài chục nghìn đồng trên Tik Tok.</h2>
                 <p>Ngày đăng: 04/08/2026</p>
@@ -112,10 +94,6 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
             </div>
         </div>
     </div>
-
-
-
-
 <div id="info">
     <div class="thongtinweb">
     <h4 class="text">Bạn đang ở cuối trang.</h4>
@@ -153,12 +131,9 @@ setInterval(capNhatGio, 1000);
 </script>
     <p class="date">Cập nhật trang web lần cuối: 29/09/2026</p>
 </div>
-
 <div class="quaylai">
     <a href="#dautrang">Đầu trang</a>
 </div>
-
-<!--Đặt Cho loading-->
 <script>
 window.addEventListener("load", function() {
     const loading = document.getElementById("loading");
@@ -168,7 +143,7 @@ window.addEventListener("load", function() {
     }, 500);
 });
 </script>
-</div><!-- glassy-content -->
+</div>
 </body>
 <script src="../js/slide.js"></script>
 </html>

@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/otp_helper.php';
-
 if (empty($_SESSION['pr_email'])) {
     header('Location: quenmatkhau.php');
     exit;
@@ -9,7 +8,6 @@ if (empty($_SESSION['pr_email'])) {
 $email = $_SESSION['pr_email'];
 $msg = '';
 $err = '';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!pr_csrf_ok()) {
         $err = 'Phiên làm việc hết hạn, vui lòng thử lại.';
@@ -58,7 +56,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-
 <div class="auth-box">
     <h2>Nhập mã OTP</h2>
     <p class="sub-note">Nếu email <b><?= pr_h(pr_mask_email($email)) ?></b> có tài khoản, mã gồm 6 chữ số đã được gửi đến đó (hiệu lực <?= PR_OTP_TTL_MIN ?> phút). Hãy kiểm tra cả mục Spam.</p>
@@ -79,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
     <p><a href="quenmatkhau.php">← Dùng email khác</a></p>
 </div>
-</div><!-- glassy-content -->
+</div>
 </body>
 <script src="../js/slide.js"></script>
 </html>

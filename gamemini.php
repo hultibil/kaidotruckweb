@@ -171,29 +171,25 @@
         const restartBtn = document.getElementById("restartBtn");
         const jumpBtn = document.getElementById("jumpBtn");
         const fastDownBtn = document.getElementById("fastDownBtn");
- 
-        /* ==== Thông số vật lý & kích thước (khớp với CSS ở trên) ==== */
-        const GROUND = 100;            // vị trí "bottom" khi đứng trên mặt đất
-        const PLAYER_LEFT = 100;       // vị trí trái của nhân vật
+        const GROUND = 100;
+        const PLAYER_LEFT = 100;
         const PLAYER_WIDTH = 140;
         const TREE_WIDTH = 30;
         const TREE_HEIGHT = 140;
-        const OBSTACLE_TOP = GROUND + TREE_HEIGHT; // đỉnh chướng ngại vật = 240
-        const GRAVITY = -2100;         // trọng lực (px/s^2), càng âm rơi càng nhanh
-        const JUMP_VELOCITY = 1050;    // vận tốc bật nhảy ban đầu (px/s)
-        const MAX_SPEED = 2500; // tốc độ tối đa của chướng ngại vật, chạy nhanh mấy cũng không vượt quá mức này
- 
+        const OBSTACLE_TOP = GROUND + TREE_HEIGHT;
+        const GRAVITY = -2100;
+        const JUMP_VELOCITY = 1050;
+        const MAX_SPEED = 2500;
         let started = false;
         let gameOver = false;
         let playerBottom = GROUND;
         let velocity = 0;
         let isJumping = false;
         let treeRight = -100;
-        let speed = 600;               // tốc độ chướng ngại vật (px/s), tăng dần theo điểm
+        let speed = 600;
         let score = 0;
         let scoreCounted = false;
         let lastTime = null;
- 
         function resetGameState() {
             playerBottom = GROUND;
             velocity = 0;
@@ -207,8 +203,6 @@
             player.style.bottom = GROUND + "px";
             tree.style.right = treeRight + "px";
         }
- 
-        /* Bấm nhảy -> đặt vận tốc ngay lập tức, không delay, không chờ class CSS */
         function jump() {
             if (!started || gameOver) return;
             if (!isJumping) {
@@ -216,27 +210,20 @@
                 velocity = JUMP_VELOCITY;
             }
         }
-
-        /*Nhảy xuống nhanh*/
         function fastDown() {
     if (!started || gameOver) return;
-
     if (isJumping) {
         playerBottom = GROUND;
         velocity = 0;
         isJumping = false;
-
         player.style.bottom = GROUND + "px";
     }
 }
- 
         function loop(timestamp) {
             if (!started || gameOver) return;
             if (lastTime === null) lastTime = timestamp;
-            const dt = Math.min((timestamp - lastTime) / 1000, 0.05); // giới hạn dt để tránh giật khi máy lag
+            const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
             lastTime = timestamp;
- 
-            /* Vật lý nhảy: cộng dồn vận tốc + trọng lực mỗi khung hình -> mượt và phản hồi tức thì */
             if (isJumping) {
                 velocity += GRAVITY * dt;
                 playerBottom += velocity * dt;
@@ -247,40 +234,30 @@
                 }
                 player.style.bottom = playerBottom + "px";
             }
- 
-            /* Di chuyển chướng ngại vật theo thời gian thực (không phụ thuộc animation CSS cố định) */
             const gameWidth = gameArea.clientWidth;
             treeRight += speed * dt;
             if (treeRight > gameWidth + TREE_WIDTH) {
                 treeRight = -100;
-                scoreCounted = false; // cho phép tính điểm lại ở lượt chướng ngại vật tiếp theo
+                scoreCounted = false;
             }
             tree.style.right = treeRight + "px";
- 
-            /* Toạ độ thật để kiểm tra va chạm (thay cho việc đọc/so computedStyle không chính xác) */
             const treeLeft = gameWidth - treeRight - TREE_WIDTH;
             const treeRightEdge = gameWidth - treeRight;
             const playerRightEdge = PLAYER_LEFT + PLAYER_WIDTH;
- 
             const horizontalOverlap = treeRightEdge > PLAYER_LEFT && treeLeft < playerRightEdge;
-            const clearedVertically = playerBottom >= OBSTACLE_TOP; // đã nhảy đủ cao để qua khỏi đỉnh chướng ngại vật
- 
+            const clearedVertically = playerBottom >= OBSTACLE_TOP;
             if (horizontalOverlap && !clearedVertically) {
                 endGame();
                 return;
             }
- 
-            /* Chỉ cộng điểm khi chướng ngại vật ĐÃ THỰC SỰ đi qua khỏi nhân vật (không còn chồng lấn) */
             if (!scoreCounted && treeRightEdge < PLAYER_LEFT) {
                 score += 10;
                 scoreEl.innerHTML = "Điểm: " + score;
                 scoreCounted = true;
-                speed = Math.min(speed + 25, MAX_SPEED); // tăng tốc nhẹ dần cho khó hơn, nhưng không vượt quá MAX_SPEED
+                speed = Math.min(speed + 25, MAX_SPEED);
             }
- 
             requestAnimationFrame(loop);
         }
- 
         function startGame() {
             resetGameState();
             started = true;
@@ -289,52 +266,38 @@
             gameOverScreen.style.display = "none";
             requestAnimationFrame(loop);
         }
- 
         function endGame() {
             gameOver = true;
             started = false;
             gameOverScreen.style.display = "flex";
             finalScoreEl.innerHTML = "Thành tựu đạt được: " + score;
         }
- 
         startBtn.addEventListener("click", startGame);
         restartBtn.addEventListener("click", startGame);
- 
-        /* Nhấn SPACE để nhảy */
         document.addEventListener("keydown", function (e) {
             if (e.code === "Space") {
-                e.preventDefault(); // tránh cuộn trang khi nhấn Space
+                e.preventDefault();
                 jump();
             }
-            
             if (e.code === "ArrowDown") {
                 e.preventDefault();
                 fastDown();
             }
         });
- 
-        /* Nút nhảy: dùng touchstart để phản hồi tức thì trên mobile, không delay như click */
         function handleJumpInput(e) {
             e.preventDefault();
             jump();
         }
         jumpBtn.addEventListener("touchstart", handleJumpInput, { passive: false });
         jumpBtn.addEventListener("click", jump);
-
-        /* Nút xuống nhanh */
         function handleFastDownInput(e) {
         e.preventDefault();
         fastDown();
         }
-
         fastDownBtn.addEventListener("touchstart", handleFastDownInput, { passive: false });
         fastDownBtn.addEventListener("click", fastDown);
- 
-        /* Trạng thái ban đầu: hiện màn hình "Bắt đầu", xe tải & chướng ngại vật đứng yên */
         resetGameState();
     </script>
-
-    <!--Đặt Cho loading-->
 <script>
 window.addEventListener("load", function() {
     const loading = document.getElementById("loading");
@@ -344,6 +307,6 @@ window.addEventListener("load", function() {
     }, 500);
 });
 </script>
-</div><!-- glassy-content -->
+</div>
 </body>
 </html>

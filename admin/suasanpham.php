@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/baove.php';
 require_once __DIR__ . '/anh.php';
-
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id || $id < 1) {
     http_response_code(400);
@@ -29,7 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stockInput = trim((string)($_POST['stock_qty'] ?? ''));
     $data['price'] = $priceInput;
     $data['stock_qty'] = $stockInput;
-
     $priceValid = (bool)preg_match('/^\d{1,12}(?:\.\d{1,2})?$/D', $priceInput);
     $stock = filter_var($stockInput, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
     if ($data['product_name'] === '' || (function_exists('mb_strlen') ? mb_strlen($data['product_name'], 'UTF-8') : strlen($data['product_name'])) > 255 || $data['sku'] === '' || strlen($data['sku']) > 50 || !$data['category_id']) {
@@ -73,8 +71,6 @@ $categories = $conn->query('SELECT id, name FROM categories ORDER BY name ASC');
 .form-box input,.form-box select,.form-box textarea{width:100%;box-sizing:border-box;padding:10px;background:#171717;color:white;border:1px solid #666;border-radius:6px}
 .form-box button{padding:12px 20px;margin-top:18px;border:0;background:#21895b;color:white;cursor:pointer;border-radius:6px}
 .form-box .error{color:#ffb0b0}.form-box a{color:#a4ccff}.form-box img{max-width:200px;max-height:140px;object-fit:contain}
-
-/* Hỗ trợ Light Mode cho các trang quản trị */
 body.light-mode { background-color: #f1f5f9 !important; color: #0f172a !important; }
 body.light-mode .form-box { background: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important; }
 body.light-mode .form-box input, body.light-mode .form-box select, body.light-mode .form-box textarea { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
@@ -85,9 +81,7 @@ body.light-mode .theme-toggle-btn { background: rgba(0,0,0,0.08) !important; bor
 </head><body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-
 <div style="text-align: right; padding: 15px 30px;">
-
 </div>
 <main class="form-box">
 <h1>SỬA SẢN PHẨM #<?= (int)$product['id'] ?></h1>
@@ -115,5 +109,5 @@ body.light-mode .theme-toggle-btn { background: rgba(0,0,0,0.08) !important; bor
 <label>Đổi hình ảnh (để trống nếu giữ ảnh cũ)</label><input type="file" name="image_file" accept="image/jpeg,image/png,image/gif,image/webp">
 <button type="submit">Lưu thay đổi</button>
 </form>
-</main></div><!-- glassy-content -->
+</main></div>
 </body><script src="../js/slide.js"></script></html>

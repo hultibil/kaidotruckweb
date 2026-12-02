@@ -6,47 +6,37 @@ function lsg_h($value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-// Chuyển hướng nếu chưa đăng nhập
 if (!isset($_SESSION['user_id'])) {
     header('Location: dangnhap.php');
     exit;
 }
-
 $userId = (int)$_SESSION['user_id'];
-
-// Nhãn trạng thái & phân loại đồng bộ với trang Admin
 $tvStates = [
     'new'       => ['Mới nhận', 'status-new'],
     'contacted' => ['Đã liên hệ', 'status-info'],
     'closed'    => ['Đã đóng', 'status-ok'],
 ];
-
 $phStates = [
     'new'       => ['Mới nhận', 'status-new'],
     'reviewing' => ['Đang xem xét', 'status-warn'],
     'resolved'  => ['Đã xử lý', 'status-ok'],
 ];
-
 $phCategories = [
     'website_error'   => 'Báo lỗi website',
     'product_service' => 'Sản phẩm / Dịch vụ',
     'feature_idea'    => 'Đề xuất tính năng',
     'other'           => 'Nội dung khác',
 ];
-
 $dsTuVan = [];
 $dsPhanHoi = [];
 $dbError = '';
 
 try {
-    // Lấy lịch sử yêu cầu tư vấn của user
     $st1 = $conn->prepare('SELECT id, full_name, phone, email, subject, message, status, created_at FROM consultation_requests WHERE user_id = ? ORDER BY created_at DESC');
     $st1->bind_param('i', $userId);
     $st1->execute();
     $dsTuVan = $st1->get_result()->fetch_all(MYSQLI_ASSOC);
     $st1->close();
-
-    // Lấy lịch sử phản hồi hệ thống của user
     $st2 = $conn->prepare('SELECT id, full_name, email, category, message, status, created_at FROM system_feedback WHERE user_id = ? ORDER BY created_at DESC');
     $st2->bind_param('i', $userId);
     $st2->execute();
@@ -117,8 +107,6 @@ try {
         .lsg-quick-links a:hover {
             transform: translateY(-2px);
         }
-
-        /* Tabs chuyển đổi giữa Tư vấn và Phản hồi */
         .lsg-tabs {
             display: flex;
             gap: 10px;
@@ -151,7 +139,6 @@ try {
             display: block;
         }
 
-        /* Danh sách thẻ lịch sử */
         .lsg-list {
             display: grid;
             gap: 14px;
@@ -261,8 +248,6 @@ try {
                     Phản hồi hệ thống (<?= count($dsPhanHoi) ?>)
                 </button>
             </div>
-
-            <!-- TAB 1: LỊCH SỬ YÊU CẦU TƯ VẤN -->
             <section id="panel-tuvan" class="lsg-panel active">
                 <?php if (!$dsTuVan): ?>
                     <div class="lsg-empty">
@@ -290,8 +275,6 @@ try {
                     </div>
                 <?php endif; ?>
             </section>
-
-            <!-- TAB 2: LỊCH SỬ PHẢN HỒI HỆ THỐNG -->
             <section id="panel-phanhoi" class="lsg-panel">
                 <?php if (!$dsPhanHoi): ?>
                     <div class="lsg-empty">

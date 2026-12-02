@@ -1,10 +1,7 @@
 <?php
-// Đặt tại: sanpham/tuongthich.php
 if (session_status() === PHP_SESSION_NONE) session_start();
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../donhang/trangthai.php';
-
-// SỬA: status='active' thay cho <>'hidden'
 $products = $conn->query("SELECT id,product_name FROM products WHERE status='active' ORDER BY product_name,id")->fetch_all(MYSQLI_ASSOC);
 $a = filter_input(INPUT_GET, 'a', FILTER_VALIDATE_INT) ?: 0;
 $b = filter_input(INPUT_GET, 'b', FILTER_VALIDATE_INT) ?: 0;
@@ -38,7 +35,6 @@ if ($a > 0 && $b > 0) {
     <link rel="icon" href="../image/kaidoLogomini.png">
     <link rel="stylesheet" href="../css/style.css">
     <style>
-        /* CSS tuỳ chỉnh đồng bộ giao diện cho trang Kiểm tra tương thích */
         .compat-container {
             max-width: 1000px;
             margin: 30px auto;
@@ -164,8 +160,6 @@ if ($a > 0 && $b > 0) {
 <body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-
-<!-- HEADER MENU CHUNG -->
 <div class="header">
     <img class="logo" src="../image/kaidologo.jpg" alt="Logo">
     <h2>Kiểm tra tương thích giữa các linh kiện</h2>
@@ -177,12 +171,9 @@ if ($a > 0 && $b > 0) {
     <div class="nut6"><a href="../Blog/blog.php">Tin tức</a></div>
     <div class="nut3"><a href="../gamemini.php">Game mini</a></div>
 </div>
-
 <div class="compat-container">
     <h1>KIỂM TRA TƯƠNG THÍCH LINH KIỆN</h1>
     <p class="muted-text" style="text-align: center; margin-bottom: 25px;">Chỉ đưa ra kết luận khi có dữ liệu đã được quản trị viên xác nhận. Thông số sản phẩm chỉ dùng để đối chiếu.</p>
-
-    <!-- FORM LỰA CHỌN -->
     <form method="get" class="compat-form-box">
         <label>Linh kiện thứ nhất:
             <select name="a" required>
@@ -192,7 +183,6 @@ if ($a > 0 && $b > 0) {
                 <?php endforeach; ?>
             </select>
         </label>
-
         <label style="margin-top: 15px;">Linh kiện thứ hai:
             <select name="b" required>
                 <option value="">-- Chọn sản phẩm --</option>
@@ -201,32 +191,27 @@ if ($a > 0 && $b > 0) {
                 <?php endforeach; ?>
             </select>
         </label>
-
         <button class="compat-btn" type="submit">Kiểm tra tương thích</button>
     </form>
-
     <?php if ($invalid !== ''): ?>
         <div class="alert-box alert-bad"><?= h($invalid) ?></div>
     <?php endif; ?>
-
     <?php if (count($chosen) === 2 && $invalid === ''): ?>
         <div class="compat-result-box">
             <?php if (!$rule || $rule['ket_qua'] === 'chua_xac_dinh'): ?>
-                <h2 class="alert-box alert-warn" style="margin:0;">⚠️ Chưa đủ dữ liệu để xác nhận tương thích</h2>
+                <h2 class="alert-box alert-warn" style="margin:0;">Chưa đủ dữ liệu để xác nhận tương thích</h2>
             <?php elseif ($rule['ket_qua'] === 'tuong_thich'): ?>
-                <h2 class="alert-box alert-ok" style="margin:0;">✅ Đã xác nhận tương thích</h2>
+                <h2 class="alert-box alert-ok" style="margin:0;">Đã xác nhận tương thích</h2>
             <?php elseif ($rule['ket_qua'] === 'khong_tuong_thich'): ?>
-                <h2 class="alert-box alert-bad" style="margin:0;">❌ Đã xác nhận không tương thích</h2>
+                <h2 class="alert-box alert-bad" style="margin:0;">Đã xác nhận không tương thích</h2>
             <?php else: ?>
-                <h2 class="alert-box alert-warn" style="margin:0;">⚠️ Chưa đủ dữ liệu để xác nhận tương thích</h2>
+                <h2 class="alert-box alert-warn" style="margin:0;">Chưa đủ dữ liệu để xác nhận tương thích</h2>
             <?php endif; ?>
-
             <?php if ($rule && !empty($rule['ghi_chu'])): ?>
                 <p style="margin-top: 15px; font-size: 15px; color: #e2e8f0;"><?= nl2br(h($rule['ghi_chu'])) ?></p>
                 <p class="muted-text" style="margin-top: 8px;">Cập nhật lần cuối: <?= h($rule['updated_at']) ?></p>
             <?php endif; ?>
         </div>
-
         <div class="compat-grid-specs">
             <?php foreach ([$a, $b] as $id): ?>
                 <section class="spec-card">
@@ -253,11 +238,9 @@ if ($a > 0 && $b > 0) {
         </div>
     <?php endif; ?>
 </div>
-
 <div class="quaylai">
     <a href="shop.php">← Quay lại cửa hàng</a>
 </div>
-
 <div id="info">
     <div class="thongtinweb">
 <div class="footer">
@@ -295,7 +278,6 @@ setInterval(capNhatGio, 1000);
     <p class="date">Cập nhật trang web lần cuối: 29/09/2026</p>
 </div>
 
-
 <!--Đặt Cho loading-->
 <script>
 window.addEventListener("load", function() {
@@ -306,6 +288,6 @@ window.addEventListener("load", function() {
     }, 500);
 });
 </script>
-</div><!-- glassy-content -->
+</div>
 </body>
 </html>

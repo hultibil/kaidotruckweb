@@ -1,23 +1,15 @@
 <?php
-/**
- * danhgia_helper.php - hàm dùng chung cho tính năng Đánh giá sản phẩm.
- * Đặt trong thư mục sanpham/. Được require bởi danhgia.php, danhgia_cho.php
- * (và sau này: chitietsanpham.php, trang admin).
- */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-
-const RV_MAX_IMAGES      = 5;                 // tối đa 5 ảnh / đánh giá
-const RV_MAX_IMAGE_BYTES = 3 * 1024 * 1024;   // 3MB / ảnh
-const RV_MAX_VIDEO_BYTES = 20 * 1024 * 1024;  // 20MB / video (tối đa 1 video)
+const RV_MAX_IMAGES      = 5;
+const RV_MAX_IMAGE_BYTES = 3 * 1024 * 1024;
+const RV_MAX_VIDEO_BYTES = 20 * 1024 * 1024;
 const RV_COMMENT_MAX     = 1000;
-
 function rv_h($s): string
 {
     return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 }
-
 function rv_require_login(): int
 {
     if (empty($_SESSION['user_id'])) {
@@ -26,8 +18,6 @@ function rv_require_login(): int
     }
     return (int)$_SESSION['user_id'];
 }
-
-/* ---------- CSRF ---------- */
 function rv_csrf_field(): string
 {
     if (empty($_SESSION['rv_csrf'])) {
@@ -35,26 +25,20 @@ function rv_csrf_field(): string
     }
     return '<input type="hidden" name="csrf" value="' . rv_h($_SESSION['rv_csrf']) . '">';
 }
-
 function rv_csrf_ok(): bool
 {
     return isset($_SESSION['rv_csrf'], $_POST['csrf']) && is_string($_POST['csrf'])
         && hash_equals($_SESSION['rv_csrf'], $_POST['csrf']);
 }
-
-/* ---------- Đường dẫn file ---------- */
 function rv_upload_dir(): string
 {
     return dirname(__DIR__) . '/image/uploads/reviews/';
 }
-
-/** URL tương đối (từ thư mục sanpham/ hoặc admin/) tới file đã lưu, vd reviews/ab.jpg */
 function rv_media_url(string $path): string
 {
     return '../image/uploads/' . $path;
 }
-
-/* ---------- Kiểm tra file tải lên ---------- */
+/* Check file tải lên */
 /**
  * @param string $kind 'image' | 'video'
  * @return array [bool ok, string ext, string lỗi]
@@ -80,8 +64,6 @@ function rv_validate_upload(string $tmp, int $size, string $kind): array
     }
     return [true, $map[$mime], ''];
 }
-
-/** Chuyển $_FILES['x'] dạng mảng thành danh sách file, bỏ qua ô trống. */
 function rv_normalize_files(?array $f): array
 {
     $out = [];
@@ -100,8 +82,6 @@ function rv_normalize_files(?array $f): array
     }
     return $out;
 }
-
-/* ---------- Hiển thị ---------- */
 function rv_stars(int $n): string
 {
     $n = max(0, min(5, $n));
@@ -112,8 +92,6 @@ function rv_product_img(?string $imagePath): string
 {
     return '../image/uploads/' . rawurlencode((string)$imagePath);
 }
-
-/** Che bớt tên đăng nhập khi hiện công khai: "minhkha" -> "mi***" */
 function rv_mask_name(string $name): string
 {
     $name = trim($name);

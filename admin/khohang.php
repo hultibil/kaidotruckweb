@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/baove.php';
-
 $threshold = filter_input(INPUT_GET, 'nguong', FILTER_VALIDATE_INT);
 if ($threshold === false || $threshold === null || $threshold < 1 || $threshold > 100) {
     $threshold = 5;
@@ -38,8 +37,6 @@ foreach ($all as $product) {
             font-family: 'HarmonyOS Sans', system-ui, sans-serif;
             display: flex; min-height: 100vh;
         }
-
-        /* 1. SIDEBAR TRÁI */
         .admin-sidebar {
             width: 235px;
             flex-shrink: 0;
@@ -50,16 +47,14 @@ foreach ($all as $product) {
             flex-shrink: 0;
             z-index: 10;
         }
-
         .admin-sidebar {
-        width: 235px;          /* Chiều rộng mặc định khi mới tải trang */
-        min-width: 235px;      /* Giới hạn nhỏ nhất khi thu lại */
-        max-width: 450px;      /* Giới hạn lớn nhất khi kéo rộng ra */
-        resize: horizontal;    /* Kích hoạt tính năng kéo dãn theo chiều ngang */
-        overflow: auto;        /* Bắt buộc phải có overflow để trình duyệt hiển thị tính năng kéo */
+        width: 235px;
+        min-width: 235px;
+        max-width: 450px;
+        resize: horizontal;
+        overflow: auto;
         flex-shrink: 0;
 }   
-
         .brand-logo-container {
             padding: 20px 15px; text-align: center; background: rgba(0, 0, 0, 0.2);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -78,7 +73,6 @@ foreach ($all as $product) {
             font-weight: bold; font-size: 18px; color: white;
             box-shadow: 0 2px 8px rgba(255, 65, 108, 0.4);
         }
-
         .sidebar-menu { padding: 15px 10px; flex: 1; }
         .menu-heading { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; padding: 10px 15px 5px; letter-spacing: 0.5px; }
         .sidebar-menu a {
@@ -87,8 +81,6 @@ foreach ($all as $product) {
         }
         .sidebar-menu a:hover { background: rgba(255, 255, 255, 0.06); color: #fff; transform: translateX(4px); }
         .sidebar-menu a.active { background: linear-gradient(90deg, #ff416c, #ff4b2b); color: white; box-shadow: 0 4px 12px rgba(255, 65, 108, 0.3); }
-
-        /* 2. KHU VỰC HIỂN THỊ NỘI DUNG MAIN */
         .admin-main { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; background: #0f172a; }
         .main-header {
             height: 65px; background: #1e293b; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -103,8 +95,6 @@ foreach ($all as $product) {
             background: #1e293b; border-radius: 12px; padding: 24px;
             border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
         }
-
-        /* Thống kê dạng Thẻ (Cards Grid) */
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px; }
         .stat-card {
             background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.05);
@@ -112,8 +102,6 @@ foreach ($all as $product) {
         }
         .stat-card span { font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
         .stat-card strong { display: block; font-size: 26px; margin-top: 6px; color: #f8fafc; }
-
-        /* Filter Form */
         .filter-form {
             display: flex; gap: 15px; align-items: center; flex-wrap: wrap; background: rgba(0,0,0,0.2);
             padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05);
@@ -125,48 +113,38 @@ foreach ($all as $product) {
             padding: 7px 16px; background: linear-gradient(90deg, #ff416c, #ff4b2b); color: white;
             border: none; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 14px;
         }
-
-        /* Table */
         table.admin-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 10px; }
         table.admin-table th, table.admin-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; }
         table.admin-table th { background: rgba(15, 23, 42, 0.6); color: #94a3b8; font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
         table.admin-table tr:hover { background: rgba(255, 255, 255, 0.02); }
-
-        /* Badges */
         .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
         .tag.out { background: rgba(239, 68, 68, 0.2); color: #f87171; }
         .tag.low { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
         .tag.ok { background: rgba(16, 185, 129, 0.2); color: #34d399; }
-
         @media (max-width: 900px) {
             body { flex-direction: column; }
             .admin-sidebar { width: 100%; }
             .content-body { padding: 15px; }
         }
-        /* Tăng độ tương phản chữ khi bật Light Mode cho trang Quản lý kho */
 body.light-mode .stat-card span {
-    color: #334155 !important; /* Đổi nhãn tiêu đề thẻ thống kê thành màu tối đậm */
+    color: #334155 !important;
     font-weight: 600;
 }
-
 body.light-mode .stat-card strong {
-    color: #0f172a !important; /* Số liệu thống kê đậm và rõ nét hơn */
+    color: #0f172a !important;
 }
-
 body.light-mode .filter-form label {
-    color: #1e293b !important; /* Chữ hướng dẫn trong form lọc */
+    color: #1e293b !important;
     font-weight: 500;
 }
-
 body.light-mode .filter-form input, 
 body.light-mode .filter-form select {
     background: #ffffff !important;
     color: #0f172a !important;
     border: 1px solid #94a3b8 !important;
 }
-
 body.light-mode table.admin-table th {
-    color: #1e293b !important; /* Tiêu đề cột trong bảng sắc nét hơn */
+    color: #1e293b !important;
     font-weight: 700;
 }
     </style>
@@ -174,8 +152,6 @@ body.light-mode table.admin-table th {
 <script src="../js/glassy-theme.js"></script>
 </head>
 <body class="glassy-page glassy-native-admin">
-
-    <!-- 1. SIDEBAR TRÁI -->
     <aside class="admin-sidebar">
         <div class="brand-logo-container">
             <a href="../index.php">
@@ -217,50 +193,40 @@ body.light-mode table.admin-table th {
             <a href="../phan-hoi/adminphanhoi.php">Phản hồi vấn đề hệ thống</a>
         </nav>
     </aside>
-
-    <!-- 2. MAIN CONTENT BÊN PHẢI -->
     <main class="admin-main">
         <header class="main-header">
             <div class="header-title">QUẢN LÝ KHO & CẢNH BÁO TỒN KHO</div>
             <div class="topbar-actions" style="display: flex; align-items: center; gap: 10px;">
-                <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
             <div class="topbar-actions">
-                <a href="../index.php" target="_blank">🌐 Trang chủ Cửa hàng</a>
-                <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">🚪 Đăng xuất</a>
+                <a href="../index.php" target="_blank">Trang chủ Cửa hàng</a>
+                <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">Đăng xuất</a>
             </div>
         </header>
-
         <div class="content-body">
             <div class="card-box">
-                
-                <!-- Card Thống kê Tồn kho -->
                 <div class="stats-grid">
                     <div class="stat-card">
                         <span>Tổng sản phẩm</span>
                         <strong><?= $counts['total'] ?></strong>
                     </div>
                     <div class="stat-card" style="border-color: rgba(206, 131, 2, 0.3);">
-                        <span style="color:#fbbf24;">⚠️ Sắp hết hàng</span>
+                        <span style="color:#fbbf24;">Sắp hết hàng</span>
                         <strong style="color:#fbbf24;"><?= $counts['low'] ?></strong>
                     </div>
                     <div class="stat-card" style="border-color: rgba(239, 68, 68, 0.3);">
-                        <span style="color:#f87171;">❌ Hết hàng</span>
+                        <span style="color:#f87171;">Hết hàng</span>
                         <strong style="color:#f87171;"><?= $counts['out'] ?></strong>
                     </div>
                     <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.3);">
-                        <span style="color:#34d399;">✅ Tồn kho ổn định</span>
+                        <span style="color:#34d399;">Tồn kho ổn định</span>
                         <strong style="color:#34d399;"><?= $counts['ok'] ?></strong>
                     </div>
                 </div>
-
-                <!-- Thanh Bộ Lọc & Cấu Hình Ngưỡng -->
                 <form method="get" class="filter-form">
                     <label>
                         Ngưỡng cảnh báo: ≤ 
                         <input type="number" name="nguong" min="1" max="100" required value="<?= $threshold ?>" style="width:70px;">
                     </label>
-                    
                     <label>
                         Lọc xem: 
                         <select name="loc">
@@ -272,8 +238,6 @@ body.light-mode table.admin-table th {
 
                     <button type="submit" class="btn-submit">Áp dụng lọc</button>
                 </form>
-
-                <!-- Bảng Danh Sách Sản Phẩm Trong Kho -->
                 <div style="overflow-x:auto">
                     <table class="admin-table">
                         <thead>
@@ -297,7 +261,7 @@ body.light-mode table.admin-table th {
                                 <td><?= number_format((float)$p['price'], 0, ',', '.') ?> đ</td>
                                 <td><strong style="font-size: 15px;"><?= (int)$p['stock_qty'] ?></strong></td>
                                 <td>
-                                    <?php $labels=['out'=>'❌ Hết hàng','low'=>'⚠️ Sắp hết hàng','ok'=>'✅ Bình thường']; ?>
+                                    <?php $labels=['out'=>'Hết hàng','low'=>'Sắp hết hàng','ok'=>'Bình thường']; ?>
                                     <span class="tag <?= h($p['_state']) ?>"><?= h($labels[$p['_state']]) ?></span>
                                 </td>
                                 <td>
@@ -306,7 +270,7 @@ body.light-mode table.admin-table th {
                                     </span>
                                 </td>
                                 <td>
-                                    <a href="suasanpham.php?id=<?= (int)$p['id'] ?>" style="color:#60a5fa; text-decoration:none; font-weight:500;">✏️ Cập nhật kho</a>
+                                    <a href="suasanpham.php?id=<?= (int)$p['id'] ?>" style="color:#60a5fa; text-decoration:none; font-weight:500;">Cập nhật kho</a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

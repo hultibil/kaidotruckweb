@@ -9,8 +9,6 @@
     font-weight: 650 900;
     font-display: swap;
 }
-
-/* === BIẾN MÀU LIGHT MODE (MẶC ĐỊNH) === */
 :root {
     --ink: #0f172a;
     --muted: #16324f;
@@ -31,8 +29,6 @@
     --warn-bg: rgba(239, 68, 68, 0.16);
     color-scheme: light;
 }
-
-/* === BIẾN MÀU DARK MODE === */
 html[data-glassy-theme="dark"],
 body.dark-mode {
     --ink: #f8fafc;
@@ -54,7 +50,6 @@ body.dark-mode {
     --warn-bg: rgba(239, 68, 68, 0.18);
     color-scheme: dark;
 }
-
 * {
     box-sizing: border-box;
 }
@@ -74,14 +69,11 @@ body {
     background-attachment: fixed;
     transition: color 0.25s ease;
 }
-
 .wrap {
     width: min(100% - 32px, 920px);
     margin: 0 auto;
     padding: 36px 0 64px;
 }
-
-/* === TOPBAR GLASS === */
 .topbar {
     display: flex;
     align-items: center;
@@ -96,7 +88,6 @@ body {
     -webkit-backdrop-filter: blur(24px) saturate(135%);
     backdrop-filter: blur(24px) saturate(135%);
 }
-
 .brand {
     color: var(--ink);
     font-size: 18px;
@@ -104,14 +95,12 @@ body {
     letter-spacing: 0.04em;
     text-decoration: none;
 }
-
 .topbar-right {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
 }
-
 .back {
     display: inline-flex;
     align-items: center;
@@ -125,12 +114,10 @@ body {
     font-weight: 700;
     transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-
 .back:hover {
     transform: translateY(-1px);
     box-shadow: 0 4px 14px rgba(13, 39, 72, 0.2);
 }
-
 .theme-btn {
     display: inline-flex;
     align-items: center;
@@ -148,18 +135,14 @@ body {
     box-shadow: inset 0 1px rgba(255, 255, 255, 0.3);
     transition: transform 0.16s ease, background 0.16s ease;
 }
-
 .theme-btn:hover {
     background: var(--glass);
     transform: translateY(-1px);
 }
-
-/* === TIÊU ĐỀ HERO === */
 .hero {
     margin-bottom: 24px;
     max-width: 680px;
 }
-
 h1 {
     margin: 0 0 10px;
     font-size: clamp(28px, 5vw, 42px);
@@ -167,18 +150,14 @@ h1 {
     letter-spacing: -0.03em;
     color: var(--ink);
 }
-
 h2 {
     margin: 0;
     font-size: 20px;
     color: var(--ink);
 }
-
 p {
     color: var(--muted);
 }
-
-/* === KHUNG KÍNH FORM (CARD) === */
 .card {
     padding: clamp(20px, 4vw, 36px);
     background: var(--glass);
@@ -265,8 +244,6 @@ a:focus-visible {
 .invalid {
     border-color: #ef4444;
 }
-
-/* === NÚT BẤM CHÍNH === */
 .actions {
     display: flex;
     align-items: center;
@@ -298,8 +275,6 @@ button[type="submit"]:hover,
     transform: translateY(-2px);
     box-shadow: 0 12px 24px rgba(8, 97, 195, 0.38);
 }
-
-/* === THÔNG BÁO & LỖI === */
 .notice {
     margin: 16px 0 20px;
     padding: 14px 16px;
@@ -342,8 +317,6 @@ button[type="submit"]:hover,
     color: inherit;
     font-weight: 600;
 }
-
-/* === PHẦN DÀNH CHO TRANG QUẢN TRỊ TƯ VẤN (NẾU DÙNG CHUNG FILE CSS) === */
 .admin-head {
     display: flex;
     justify-content: space-between;

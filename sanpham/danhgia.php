@@ -1,18 +1,9 @@
 <?php
-/**
- * danhgia.php - Form đánh giá 1 sản phẩm (sao + nhận xét + ảnh + video).
- * Link vào trang: danhgia.php?order_id=<mã đơn đã giao>&product_id=<mã sản phẩm>
- * Chỉ người đã mua và đơn hàng ở trạng thái 'completed' mới đánh giá được.
- * Đánh giá rồi vẫn vào lại để sửa được.
- */
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/danhgia_helper.php';
-
 $uid       = rv_require_login();
 $orderId   = (int)($_GET['order_id'] ?? $_POST['order_id'] ?? 0);
 $productId = (int)($_GET['product_id'] ?? $_POST['product_id'] ?? 0);
-
-// 1) Kiểm tra quyền: đơn của chính người này, đã giao thành công, có chứa sản phẩm
 $stmt = $conn->prepare(
     "SELECT oi.product_name, p.image_path
        FROM orders o
@@ -25,7 +16,6 @@ $stmt->bind_param('iii', $orderId, $uid, $productId);
 $stmt->execute();
 $item = $stmt->get_result()->fetch_assoc();
 $stmt->close();
-
 if (!$item) {
     http_response_code(403);
     $rv_title = 'Đánh giá sản phẩm';
@@ -35,14 +25,11 @@ if (!$item) {
     require __DIR__ . '/danhgia_cuoi.php';
     exit;
 }
-
-// 2) Đánh giá đã có (nếu có) và media của nó
 $stmt = $conn->prepare('SELECT id, rating, comment FROM product_reviews WHERE user_id = ? AND product_id = ? LIMIT 1');
 $stmt->bind_param('ii', $uid, $productId);
 $stmt->execute();
 $review = $stmt->get_result()->fetch_assoc();
 $stmt->close();
-
 $media = [];
 if ($review) {
     $stmt = $conn->prepare('SELECT id, file_path, media_type FROM review_media WHERE review_id = ? ORDER BY id');
@@ -55,17 +42,13 @@ if ($review) {
     }
     $stmt->close();
 }
-
 $err     = '';
 $rating  = (int)($review['rating'] ?? 0);
 $comment = (string)($review['comment'] ?? '');
-
-// 3) Xử lý gửi form
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rating  = (int)($_POST['rating'] ?? 0);
     $comment = trim((string)($_POST['comment'] ?? ''));
     $len     = function_exists('mb_strlen') ? 'mb_strlen' : 'strlen';
-
     $remove = [];
     foreach ((array)($_POST['remove_media'] ?? []) as $mid) {
         if (isset($media[(int)$mid])) {
@@ -79,11 +62,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $m['media_type'] === 'video' ? $keptVideos++ : $keptImages++;
     }
-
     $newImages = rv_normalize_files($_FILES['images'] ?? null);
     $newVideos = rv_normalize_files($_FILES['video'] ?? null);
     $toSave    = []; // [tmp, ext, type]
-
     if (!rv_csrf_ok()) {
         $err = 'Phiên làm việc hết hạn, vui lòng tải lại trang và thử lại.';
     } elseif ($rating < 1 || $rating > 5) {
@@ -112,14 +93,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     }
-
     if ($err === '') {
         $dir = rv_upload_dir();
         if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
             $err = 'Không tạo được thư mục lưu ảnh (image/uploads/reviews).';
         }
     }
-
     if ($err === '') {
         $saved = []; // [đường dẫn tương đối, loại]
         foreach ($toSave as [$tmp, $ext, $kind]) {
@@ -130,7 +109,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $saved[] = ['reviews/' . $name, $kind];
         }
-
         if ($err === '') {
             $commentDb = $comment === '' ? null : $comment;
             $removeIds = array_keys($remove);
@@ -192,7 +170,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-
 $editing = (bool)$review;
 $rv_title = $editing ? 'Sửa đánh giá' : 'Đánh giá sản phẩm';
 $rv_sub   = 'Chia sẻ trải nghiệm của bạn để giúp người mua sau';
@@ -206,12 +183,10 @@ require __DIR__ . '/danhgia_dau.php';
                 <?php if (!empty($item['image_path'])): ?><img src="<?= rv_h(rv_product_img($item['image_path'])) ?>" alt=""><?php endif; ?>
                 <div><strong><?= rv_h($item['product_name']) ?></strong><div class="rv-hint">Đơn hàng #<?= (int)$orderId ?> - đã giao thành công</div></div>
             </div>
-
             <form method="POST" enctype="multipart/form-data" autocomplete="off">
                 <?= rv_csrf_field() ?>
                 <input type="hidden" name="order_id" value="<?= (int)$orderId ?>">
                 <input type="hidden" name="product_id" value="<?= (int)$productId ?>">
-
                 <div class="input-group">
                     <span class="lbl" style="display:block;font-weight:700;font-size:14px;margin-bottom:6px">Bạn chấm mấy sao?</span>
                     <div class="rv-stars" role="radiogroup" aria-label="Số sao">
@@ -221,12 +196,10 @@ require __DIR__ . '/danhgia_dau.php';
                         <?php endfor; ?>
                     </div>
                 </div>
-
                 <div class="input-group">
                     <label class="lbl" for="comment">Nhận xét (không bắt buộc)</label>
                     <textarea id="comment" name="comment" maxlength="<?= RV_COMMENT_MAX ?>" placeholder="Sản phẩm dùng thế nào? Chất lượng, đóng gói, giao hàng..."><?= rv_h($comment) ?></textarea>
                 </div>
-
                 <?php if ($media): ?>
                 <div class="input-group">
                     <span class="lbl" style="display:block;font-weight:700;font-size:14px;margin-bottom:6px">Ảnh / video đã gửi</span>
@@ -244,7 +217,6 @@ require __DIR__ . '/danhgia_dau.php';
                     </div>
                 </div>
                 <?php endif; ?>
-
                 <div class="input-group">
                     <label class="lbl" for="images">Thêm ảnh (không bắt buộc)</label>
                     <input type="file" id="images" name="images[]" accept="image/jpeg,image/png,image/webp" multiple>
@@ -255,7 +227,6 @@ require __DIR__ . '/danhgia_dau.php';
                     <input type="file" id="video" name="video" accept="video/mp4,video/webm">
                     <div class="rv-hint">1 video, ≤ 20MB (MP4 hoặc WebM).</div>
                 </div>
-
                 <button type="submit"><?= $editing ? 'Lưu đánh giá' : 'Gửi đánh giá' ?></button>
                 <a class="rv-btn ghost" href="danhgia_cho.php" style="margin-left:8px">Để sau</a>
             </form>

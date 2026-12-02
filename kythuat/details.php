@@ -1,7 +1,6 @@
 <?php
-session_start(); // Bắt đầu session để quản lý đăng nhập
+session_start();
 ?>
-
 <!DOCTYPE html>
 <html>
     <head>
@@ -16,36 +15,27 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
     <body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-         <!-- TRANG LOADING -->
     <div id="loading">
         <img src="../image/imgload.png">
         <p>Đang tải, gần xong rồi!!<span id="dots">...</span></p>
     </div>
-
-    <!-- THANH MÀU XÁM (Đầu trang - Smart Header: Tự ẩn khi lướt xuống, hiện khi lướt lên) -->
     <div class="header" id="mainHeader">
         <div class="header-left">
             <img class="logo" src="../image/kaidologo.jpg">
             <h2>Chi tiết kỹ thuật</h2>
         </div>
         <div class="header-right">
-            <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-
-            <!-- HIỂN THỊ TÊN TÀI KHOẢN HOẶC ĐĂNG NHẬP -->
             <?php if (isset($_SESSION['username'])): ?>
                 <div class="user-header-badge">
-                    <span>👋 Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                    <span>Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
                 </div>
             <?php else: ?>
                 <div class="user-header-badge visitor">
-                    <a href="../Taikhoan/dangnhap.php">🔑 Đăng nhập/ đăng ký</a>
+                    <a href="../Taikhoan/dangnhap.php">Đăng nhập/ đăng ký</a>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-
-    <!-- THANH ĐIỀU HƯỚNG MỚI (Nằm dưới thanh màu xám, không ghim, lướt ngang trên mobile) -->
     <div id="dautrang"> 
     <div class="nav-container">
         <div class="nav-scroll-wrapper">
@@ -72,14 +62,9 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
             </div>
         </div>
     </div>
-
-
-
-
     <div id="dautrang">
     <!--///////////////////////////////////////////////////////////-->
     <h3 class="text">Xem chi tiết kỹ thuật về những chiếc xe được giới thiệu theo giai đoạn</h3>
-
     <details class="xe-details">
         <summary>Xe công nông</summary>
 <div class="thongso-grid">
@@ -91,7 +76,6 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
         <p><strong>Kích thước:</strong> 50 × 21 × 18 cm</p>
         <p><strong>Khối lượng:</strong> 0,7 kg</p>
         </div>
-
 <div class="thongso-box">
         <h3>Hệ thống truyền động</h3>
         <p><strong>Loại động cơ:</strong> 130 chổi than lá đồng</p>
@@ -355,7 +339,7 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
         </div>
 
 <div class="thongso-box">
-        <h3>🚚 Chức năng</h3>
+        <h3>Chức năng</h3>
         <p><strong>Nâng/hạ thùng:</strong> Không</p>
         <p><strong>Chở hàng:</strong> Có</p>
         <p><strong>Đèn:</strong> Đèn trước và đèn sau</p>
@@ -364,7 +348,7 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
         </div>
 
 <div class="thongso-box">
-        <h3>📦 Ngoại hình</h3>
+        <h3>Ngoại hình</h3>
         <p><strong>Vật liệu:</strong> Nhựa + Bìa carton</p>
         <p><strong>Màu sắc:</strong> Tự do</p>
         <p><strong>Kích thước thùng:</strong> Không thể xác định</p>
@@ -664,7 +648,7 @@ window.addEventListener("load", function() {
     }, 500);
 });
 </script>
-</div><!-- glassy-content -->
+</div>
 </body>
 <script src="../js/slide.js"></script>
 </html>

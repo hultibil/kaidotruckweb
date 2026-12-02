@@ -1,10 +1,8 @@
 <?php
-// Đặt tại: donhang/lichsu.php
 session_start();
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/trangthai.php';
 $userId = dhRequireLogin();
-
 $stmt = $conn->prepare(
     'SELECT o.id, o.created_at, o.total_amount, o.status,
             (SELECT COALESCE(SUM(i.quantity),0) FROM order_items i WHERE i.order_id=o.id) AS tong_so_luong
@@ -23,7 +21,6 @@ $donHang = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     <link rel="icon" href="../image/kaidoLogomini.png">
     <link rel="stylesheet" href="../css/style.css">
     <style>
-        /* CSS tuỳ chỉnh đồng bộ giao diện cho trang Lịch sử đơn hàng */
         .history-container {
             max-width: 1100px;
             margin: 30px auto;
@@ -98,7 +95,6 @@ $donHang = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             color: #94a3b8;
             font-size: 14px;
         }
-        /* --- LIGHT MODE STYLING --- */
         body.light-mode {
             background-color: #f1f5f9 !important;
             color: #0f172a !important;
@@ -131,10 +127,10 @@ $donHang = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             background: #f8fafc !important;
         }
         body.light-mode .order-code {
-            color: #0284c7 !important; /* Xanh đậm dễ đọc trên nền trắng */
+            color: #0284c7 !important;
         }
         body.light-mode .order-price {
-            color: #0ad897 !important; /* Xanh lá đậm dễ đọc trên nền trắng */
+            color: #0ad897 !important;
         }
         body.light-mode .theme-toggle-btn {
             background: rgba(0, 0, 0, 0.08) !important;
@@ -148,31 +144,23 @@ $donHang = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 <body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-
-<!-- THANH MÀU XÁM (Đầu trang - Smart Header: Tự ẩn khi lướt xuống, hiện khi lướt lên) -->
     <div class="header" id="mainHeader">
         <div class="header-left">
             <img class="logo" src="../image/kaidologo.jpg">
             <h2>Trang chủ giới thiệu Kaido</h2>
         </div>
         <div class="header-right">
-            <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-
-            <!-- HIỂN THỊ TÊN TÀI KHOẢN HOẶC ĐĂNG NHẬP -->
             <?php if (isset($_SESSION['username'])): ?>
                 <div class="user-header-badge">
-                    <span>👋 Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                    <span>Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
                 </div>
             <?php else: ?>
                 <div class="user-header-badge visitor">
-                    <a href="../Taikhoan/dangnhap.php">🔑 Đăng nhập/ đăng ký</a>
+                    <a href="../Taikhoan/dangnhap.php">Đăng nhập/ đăng ký</a>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-    
-    <!-- THANH ĐIỀU HƯỚNG MỚI (Nằm dưới thanh màu xám, không ghim, lướt ngang trên mobile) -->
     <div class="nav-container">
         <div class="nav-scroll-wrapper">
             <div class="nut0">
@@ -198,9 +186,8 @@ $donHang = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             </div>
         </div>
     </div>
-
 <div class="history-container">
-    <h1>🧾 LỊCH SỬ MUA HÀNG</h1>
+    <h1>LỊCH SỬ MUA HÀNG</h1>
     <p class="muted-text" style="text-align: center; margin-bottom: 25px;">Danh sách các đơn hàng đã được gắn với tài khoản đang đăng nhập của bạn.</p>
 
     <?php if (!$donHang): ?>
@@ -248,7 +235,6 @@ $donHang = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 <div class="quaylai">
     <a href="../tienich.php">← Quay lại trang tiện ích</a>
 </div>
-
    <div class="thongtinweb">
     <h4 class="text">Bạn đang ở cuối trang.</h4>
 <div class="footer">
@@ -285,8 +271,7 @@ setInterval(capNhatGio, 1000);
 </script>
     <p class="date">Cập nhật trang web lần cuối: 29/09/2026</p>
 </div>
-
-</div><!-- glassy-content -->
+</div>
 </body>
 <script src="../js/slide.js"></script>
 </html>

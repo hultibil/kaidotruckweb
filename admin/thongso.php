@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/baove.php';
-
 $productId = filter_input(INPUT_GET, 'product_id', FILTER_VALIDATE_INT);
 if (!$productId || $productId < 1) {
     http_response_code(400);
@@ -15,7 +14,6 @@ if (!$product) {
     http_response_code(404);
     exit('Không tìm thấy sản phẩm.');
 }
-
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     admin_csrf_check();
@@ -65,7 +63,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-
 $specs = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['spec_name'], $_POST['spec_value']) && is_array($_POST['spec_name']) && is_array($_POST['spec_value'])) {
     foreach ($_POST['spec_name'] as $i => $name) {
@@ -100,8 +97,6 @@ $specs[] = ['spec_name' => '', 'spec_value' => ''];
 .spec-box button{padding:10px 15px;background:#27834e;color:white;border:0;cursor:pointer;border-radius:5px}
 .spec-box .remove{background:#b53645}
 .spec-box .error{color:#ffb3b3}.spec-box .ok{color:#adeabc}
-
-/* Hỗ trợ Light Mode */
 body.light-mode { background-color: #f1f5f9 !important; color: #0f172a !important; }
 body.light-mode .spec-box { background: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important; }
 body.light-mode .spec-box input { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
@@ -114,9 +109,7 @@ body.light-mode .theme-toggle-btn { background: rgba(0,0,0,0.08) !important; bor
 </head><body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-
 <div style="text-align: right; padding: 15px 30px;">
-
 </div>
 <main class="spec-box">
 <h1>THÔNG SỐ KỸ THUẬT</h1>
@@ -139,7 +132,6 @@ function addRow() {
     const tr = document.createElement('tr');
     tr.innerHTML = '<td><input name="spec_name[]" maxlength="100" placeholder="Tên thông số"></td><td><input name="spec_value[]" maxlength="255" placeholder="Giá trị"></td><td><button type="button" class="remove" onclick="this.closest(\'tr\').remove()">Xóa dòng</button></td>';
     document.getElementById('spec-rows').appendChild(tr);
-}
-</script>
-</main></div><!-- glassy-content -->
+}</script>
+</main></div>
 </body><script src="../js/slide.js"></script></html>

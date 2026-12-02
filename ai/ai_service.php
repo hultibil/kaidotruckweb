@@ -1,22 +1,15 @@
 <?php
-// Đặt tại: ai/ai_service.php
-// Lõi chatbot AI: lọc sản phẩm từ DB -> gọi Gemini -> kiểm chứng id -> ghi log.
-// Gemini chỉ được phép chọn trong danh sách sản phẩm THẬT lấy từ DB (chống bịa tên/giá).
-
 const KAIDO_AI_INFO = <<<TXT
 KAIDO là thương hiệu mini do Quốc Cường và Nhật Tiến lập tháng 6/2025, chuyên chế tạo xe RC và dự án điện tử chi phí hợp lý. Cửa hàng Kaido bán linh kiện công nghệ (pin, sạc, mô-đun, động cơ, đồ chơi RC...).
 Các xe của Kaido: xe công nông (xe đầu tiên, kéo ~5 kg, pin 5000 mAh, chưa có điều khiển từ xa); xe camera (camera Ezviz 5V có hồng ngoại, 2 kết nối Wi-Fi và 2.4GHz, chỉ lên/xuống); xe tải V1 (xe đầu tiên có điều khiển 2.4GHz, pin 500 mAh); V2 đầu kéo (có rơ-moóc làm thủ công, động cơ 130, pin 800 mAh); V3 (chở ~5 kg, động cơ 130 giảm tốc, pin 1S 4000 mAh, cổng micro USB); V4 ngoại hình Hino 500 (pin 2S, kéo ~6 kg, động cơ 180, loa Bluetooth giả còi, điều khiển 2 kênh, vỏ carton); xe địa hình (gỗ phủ ẩm, motor 180 giảm tốc, mạch 4 kênh + L298N, pin 2S, có đèn trước); V5 mới nhất (ngoại hình Chenglong H7, ắc quy 12V, động cơ 775 + ESC480A, kéo ~7 kg, điều khiển 2.4GHz tầm 50 m, ra mắt TikTok 17/08/2026, lên web tháng 9/2026).
 TXT;
-
 function kaido_ai_config(): array
 {
     $cfg = [];
     $file = __DIR__ . '/../gemini_config.php';
     if (is_file($file)) { $cfg = (array)(require $file); }
-    return $cfg + ['api_key' => '', 'models' => ['gemini-3.5-flash-lite'], 'timeout' => 20];
+    return $cfg + ['api_key' => '', 'models' => ['gemini-3.5-flash-lite'], 'timeout' => 15];
 }
-
-/** Bỏ dấu + chữ thường để "pin lipo" khớp cả "Pin LiPo" lẫn "pin lìpo". */
 function kaido_ai_fold(string $s): string
 {
     $s = mb_strtolower($s, 'UTF-8');
@@ -28,13 +21,10 @@ function kaido_ai_fold(string $s): string
     }
     return strtr($s, $map);
 }
-
-/** Lấy ngân sách (max_price) + từ khóa tìm kiếm từ câu hỏi. */
 function kaido_ai_extract_filters(string $message): array
 {
     $f = mb_strtolower(kaido_ai_fold($message), 'UTF-8');
     $out = ['max_price' => null, 'tokens' => []];
-
     if (preg_match('/(\d+(?:[.,]\d+)?)\s*(k|nghin|ngan)\b/u', $f, $m)) {
         $out['max_price'] = (float)str_replace(',', '.', $m[1]) * 1000;
     } elseif (preg_match('/(\d+(?:[.,]\d+)?)\s*(trieu|tr)\b/u', $f, $m)) {
@@ -42,7 +32,6 @@ function kaido_ai_extract_filters(string $message): array
     } elseif (preg_match('/(\d{5,8})\s*(d|vnd)?\b/u', str_replace(['.', ','], '', $f), $m)) {
         $out['max_price'] = (float)$m[1];
     }
-
     $stop = array_flip(['the','la','co','khong','cho','minh','toi','ban','can','muon','mua','tu','van','nao','gi','nhung','cac','de','voi','va','hay','nay','nhu','duoc','thi','nhe','giup','xin','chao','loai','san','pham','gia','re','tot','nhat','duoi','tren','khoang','tam','dong','nghin','trieu','vnd','shop','kaido','cua','hang','mot','xem','tim','ben','minh','em','anh','chi','oi','goi','y','tu','van','a','o','k','tr']);
     foreach (preg_split('/[^a-z0-9+.]+/', preg_replace('/\d+(?:[.,]\d+)?\s*(k|nghin|ngan|trieu|tr|d|vnd)?\b/u', ' ', $f)) as $w) {
         $w = trim($w, '.+');
@@ -51,8 +40,6 @@ function kaido_ai_extract_filters(string $message): array
     $out['tokens'] = array_keys($out['tokens']);
     return $out;
 }
-
-/** Chọn tối đa 12 sản phẩm còn bán + còn hàng, ưu tiên khớp từ khóa / ngân sách. */
 function kaido_ai_candidates(mysqli $conn, array $filters): array
 {
     $rows = $conn->query(
@@ -61,12 +48,10 @@ function kaido_ai_candidates(mysqli $conn, array $filters): array
           WHERE p.status = 'active' AND p.stock_qty > 0"
     )->fetch_all(MYSQLI_ASSOC);
     if (!$rows) { return []; }
-
     $specs = [];
     foreach ($conn->query('SELECT product_id, spec_name, spec_value FROM product_specs ORDER BY id')->fetch_all(MYSQLI_ASSOC) as $s) {
         $specs[(int)$s['product_id']][] = $s['spec_name'] . ': ' . $s['spec_value'];
     }
-
     $scored = [];
     foreach ($rows as $p) {
         $id = (int)$p['id'];
@@ -83,7 +68,6 @@ function kaido_ai_candidates(mysqli $conn, array $filters): array
         $p['_score'] = $score;
         $scored[] = $p;
     }
-
     $pool = $scored;
     if ($filters['tokens']) {
         $hit = array_values(array_filter($scored, fn($p) => $p['_score'] > 0));
@@ -94,8 +78,6 @@ function kaido_ai_candidates(mysqli $conn, array $filters): array
         if ($inBudget) { $pool = $inBudget; }
     }
     usort($pool, fn($a, $b) => [$b['_score'], (float)$a['price']] <=> [$a['_score'], (float)$b['price']]);
-
-    // Không khớp gì -> ưu tiên món bán chạy
     if ($filters['tokens'] && !array_filter($pool, fn($p) => $p['_score'] > 0)) {
         $best = [];
         foreach ($conn->query('SELECT product_id, SUM(quantity) AS q FROM order_items GROUP BY product_id ORDER BY q DESC')->fetch_all(MYSQLI_ASSOC) as $r) {
@@ -105,8 +87,6 @@ function kaido_ai_candidates(mysqli $conn, array $filters): array
     }
     return array_slice($pool, 0, 12);
 }
-
-/** Dạng gọn gửi cho AI (không có giá nhập, không HTML). */
 function kaido_ai_context(array $cands): array
 {
     return array_map(fn($p) => [
@@ -119,8 +99,6 @@ function kaido_ai_context(array $cands): array
         'specs' => $p['specs'] ?? [],
     ], $cands);
 }
-
-/** Dạng trả về cho trình duyệt để vẽ thẻ sản phẩm. */
 function kaido_ai_card(array $p): array
 {
     $img = trim((string)($p['image_path'] ?? ''));
@@ -134,8 +112,6 @@ function kaido_ai_card(array $p): array
         'url' => 'sanpham/chitietsanpham.php?id=' . (int)$p['id'],
     ];
 }
-
-/** Lịch sử hội thoại: khách đã đăng nhập theo user_id, khách vãng lai theo session_id. */
 function kaido_ai_history(mysqli $conn, string $sid, ?int $uid, int $limit, int $afterId = 0): array
 {
     try {
@@ -155,8 +131,6 @@ function kaido_ai_history(mysqli $conn, string $sid, ?int $uid, int $limit, int 
         return [];
     }
 }
-
-/** Lấy thẻ sản phẩm theo danh sách id (chỉ hàng đang bán). */
 function kaido_ai_cards_by_ids(mysqli $conn, array $ids): array
 {
     $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
@@ -172,7 +146,6 @@ function kaido_ai_cards_by_ids(mysqli $conn, array $ids): array
     foreach ($ids as $i) { if (isset($byId[$i])) $out[] = $byId[$i]; }
     return $out;
 }
-
 function kaido_ai_system_prompt(array $products): string
 {
     return "Bạn là trợ lý AI tư vấn của cửa hàng linh kiện công nghệ Kaido (website kaido).\n"
@@ -186,8 +159,6 @@ function kaido_ai_system_prompt(array $products): string
         . "THÔNG TIN KAIDO:\n" . KAIDO_AI_INFO . "\n\n"
         . "DANH SÁCH SẢN PHẨM HIỆN CÓ (JSON):\n" . json_encode($products, JSON_UNESCAPED_UNICODE);
 }
-
-/** POST JSON: dùng curl nếu có, không có thì dùng stream của PHP (cần allow_url_fopen + openssl). Trả [mã HTTP, nội dung]. */
 function kaido_ai_http(string $url, array $headers, string $body, int $timeout): array
 {
     if (function_exists('curl_init')) {
@@ -215,10 +186,6 @@ function kaido_ai_http(string $url, array $headers, string $body, int $timeout):
     }
     return [$code, $raw];
 }
-
-/**
- * Gọi Gemini, thử lần lượt các model. $transport để test: fn(string $url, array $headers, string $body): array{0:int,1:string}
- */
 function kaido_ai_gemini(string $system, array $history, string $message, array $cfg, ?callable $transport = null): array
 {
     if ($cfg['api_key'] === '' && !$transport) { throw new RuntimeException('Thiếu api_key trong gemini_config.php'); }
@@ -234,9 +201,7 @@ function kaido_ai_gemini(string $system, array $history, string $message, array 
         'contents' => $contents,
         'generationConfig' => ['temperature' => 0.4, 'responseMimeType' => 'application/json'],
     ], JSON_UNESCAPED_UNICODE);
-
     $transport = $transport ?? fn(string $u, array $h, string $b): array => kaido_ai_http($u, $h, $b, (int)$cfg['timeout']);
-
     $last = 'Không gọi được Gemini';
     foreach ($cfg['models'] as $model) {
         $url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($model) . ':generateContent';
@@ -254,8 +219,6 @@ function kaido_ai_gemini(string $system, array $history, string $message, array 
     }
     throw new RuntimeException($last);
 }
-
-/** Toàn bộ một lượt chat. Trả về ['reply','products','status']. */
 function kaido_ai_chat(mysqli $conn, string $message, string $sid, ?int $uid, int $afterId = 0, ?callable $transport = null): array
 {
     $cfg = kaido_ai_config();
@@ -264,7 +227,6 @@ function kaido_ai_chat(mysqli $conn, string $message, string $sid, ?int $uid, in
     $ctx = kaido_ai_context($cands);
     $history = kaido_ai_history($conn, $sid, $uid, 4, $afterId);
     $history = array_values(array_filter($history, fn($h) => $h['response_status'] === 'success'));
-
     $status = 'success'; $error = null;
     try {
         $r = kaido_ai_gemini(kaido_ai_system_prompt($ctx), $history, $message, $cfg, $transport);
@@ -285,11 +247,9 @@ function kaido_ai_chat(mysqli $conn, string $message, string $sid, ?int $uid, in
             $ids = [];
         }
     }
-
     $byId = [];
     foreach ($cands as $p) { $byId[(int)$p['id']] = $p; }
     $cards = array_map(fn($i) => kaido_ai_card($byId[$i]), $ids);
-
     try {
         $log = ['filters' => ['max_price' => $filters['max_price'], 'tokens' => $filters['tokens']], 'candidate_ids' => array_column($ctx, 'id')];
         if ($error !== null) { $log['error'] = $error; }

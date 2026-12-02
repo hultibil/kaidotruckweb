@@ -265,7 +265,7 @@ window.addEventListener("load", function() {
 </script>
 </div>
 </div>
-</div><!-- glassy-content -->
+</div>
 <script src="js/slide.js"></script>
 </body>
 </html>

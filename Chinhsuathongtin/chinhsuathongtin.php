@@ -1,19 +1,16 @@
 <?php
 session_start();
 require_once __DIR__ . '/../db.php';
-
 if (empty($_SESSION['user_id'])) {
     header('Location: ../Taikhoan/dangnhap.php');
     exit;
 }
 $user_id = (int)$_SESSION['user_id'];
-
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 if (empty($_SESSION['acc_csrf'])) { $_SESSION['acc_csrf'] = bin2hex(random_bytes(32)); }
 function csrf_ok() {
     return isset($_POST['csrf']) && is_string($_POST['csrf']) && hash_equals($_SESSION['acc_csrf'], $_POST['csrf']);
 }
-
 $stmt = $conn->prepare('SELECT username, email, full_name, phone FROM users WHERE id = ?');
 $stmt->bind_param('i', $user_id);
 $stmt->execute();
@@ -24,19 +21,16 @@ if (!$user) {
     header('Location: ../Taikhoan/dangnhap.php');
     exit;
 }
-
 $err = '';
 $ok  = '';
 $full_name = $user['full_name'];
 $email     = $user['email'];
 $phone     = (string)($user['phone'] ?? '');
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $full_name = trim((string)($_POST['full_name'] ?? ''));
     $email     = trim((string)($_POST['email'] ?? ''));
     $phone     = trim((string)($_POST['phone'] ?? ''));
     $len = function_exists('mb_strlen') ? 'mb_strlen' : 'strlen';
-
     if (!csrf_ok()) {
         $err = 'Phiên làm việc hết hạn, vui lòng thử lại.';
     } elseif ($full_name === '' || $len($full_name) > 150) {
@@ -46,7 +40,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($phone !== '' && !preg_match('/^(\+84|0)[0-9]{8,10}$/', $phone)) {
         $err = 'Số điện thoại không hợp lệ (ví dụ: 0912345678).';
     } else {
-        // Email không được trùng với tài khoản khác
         $stmt = $conn->prepare('SELECT id FROM users WHERE email = ? AND id <> ? LIMIT 1');
         $stmt->bind_param('si', $email, $user_id);
         $stmt->execute();
@@ -108,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
         <div class="header-right">
             <div class="user-header-badge">
-                <span>👋 Hi, <strong><?= h($_SESSION['username'] ?? '') ?></strong></span>
+                <span>Hi, <strong><?= h($_SESSION['username'] ?? '') ?></strong></span>
             </div>
         </div>
     </div>
@@ -163,6 +156,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="../Doimk/doimk.php">Đổi mật khẩu</a>
         </div>
     </div>
-</div><!-- glassy-content -->
+</div>
 </body>
 </html>

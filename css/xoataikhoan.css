@@ -1,13 +1,8 @@
-/* ============================================================
-   XOATAIKHOAN.CSS - Giao diện Cảnh báo xóa tài khoản Kaido
-   ============================================================ */
-
 .danger-zone-container {
     max-width: 620px !important;
     margin: 40px auto !important;
     padding: 0 15px;
 }
-
 .delete-card {
     border: 1px solid #7f1d1d !important;
     background: #18181b !important;
@@ -16,32 +11,25 @@
     box-shadow: 0 15px 35px rgba(239, 68, 68, 0.15) !important;
     transition: all 0.3s ease;
 }
-
-/* Header Cảnh báo */
 .delete-header {
     text-align: center;
     margin-bottom: 25px;
 }
-
 .delete-header .warning-icon {
     font-size: 48px;
     margin-bottom: 10px;
     animation: pulse 2s infinite;
 }
-
 .delete-header h1 {
     font-size: 26px;
     color: #ef4444;
     margin-bottom: 6px;
     font-weight: 700;
 }
-
 .delete-header .subtitle {
     font-size: 14px;
     color: #9ca3af;
 }
-
-/* Khung nội dung Cảnh báo đỏ */
 .warning-box {
     background: rgba(239, 68, 68, 0.1);
     border-left: 4px solid #ef4444;
@@ -49,22 +37,18 @@
     border-radius: 8px;
     margin-bottom: 25px;
 }
-
 .warning-box strong {
     color: #f87171;
     font-size: 14px;
     display: block;
     margin-bottom: 6px;
 }
-
 .warning-box p {
     font-size: 13.5px;
     color: #fca5a5;
     line-height: 1.5;
     margin: 0;
 }
-
-/* Thông báo lỗi */
 .error-toast {
     background: rgba(220, 38, 38, 0.2);
     border: 1px solid #ef4444;
@@ -75,12 +59,9 @@
     margin-bottom: 20px;
     text-align: center;
 }
-
-/* Form & Input */
 .delete-form .input-group {
     margin-bottom: 25px;
 }
-
 .delete-form label {
     display: block;
     font-size: 14px;
@@ -88,7 +69,6 @@
     margin-bottom: 8px;
     font-weight: 500;
 }
-
 .delete-form input[type="password"] {
     width: 100%;
     padding: 12px 16px;
@@ -100,19 +80,15 @@
     outline: none;
     transition: all 0.3s ease;
 }
-
 .delete-form input[type="password"]:focus {
     border-color: #ef4444;
     box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
 }
-
-/* Nút bấm hành động */
 .delete-actions {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
-
 .btn-danger-confirm {
     width: 100%;
     padding: 14px;
@@ -126,13 +102,11 @@
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
 }
-
 .btn-danger-confirm:hover {
     background: linear-gradient(135deg, #ef4444, #b91c1c);
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
 }
-
 .btn-cancel {
     display: block;
     text-align: center;
@@ -144,62 +118,47 @@
     font-size: 14px;
     transition: all 0.2s ease;
 }
-
 .btn-cancel:hover {
     color: #ffffff;
     background: rgba(255, 255, 255, 0.05);
 }
-
 @keyframes pulse {
     0% { transform: scale(1); }
     50% { transform: scale(1.1); }
     100% { transform: scale(1); }
 }
-
-/* ============================================================
-   TƯƠNG THÍCH LIGHT MODE
-   ============================================================ */
 body.light-mode .delete-card {
     background: #ffffff !important;
     border: 1px solid #fca5a5 !important;
     box-shadow: 0 15px 35px rgba(239, 68, 68, 0.1) !important;
 }
-
 body.light-mode .delete-header h1 {
     color: #dc2626;
 }
-
 body.light-mode .delete-header .subtitle {
     color: #6b7280;
 }
-
 body.light-mode .warning-box {
     background: #fef2f2;
     border-left-color: #dc2626;
 }
-
 body.light-mode .warning-box strong {
     color: #991b1b;
 }
-
 body.light-mode .warning-box p {
     color: #7f1d1d;
 }
-
 body.light-mode .delete-form label {
     color: #374151;
 }
-
 body.light-mode .delete-form input[type="password"] {
     background: #f9fafb;
     border-color: #d1d5db;
     color: #111827;
 }
-
 body.light-mode .btn-cancel {
     color: #4b5563;
 }
-
 body.light-mode .btn-cancel:hover {
     color: #111827;
     background: #f3f4f6;

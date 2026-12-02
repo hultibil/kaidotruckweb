@@ -1,31 +1,25 @@
 <?php
 session_start();
 require_once __DIR__ . '/../db.php';
-
 if (empty($_SESSION['user_id'])) {
     header('Location: ../Taikhoan/dangnhap.php');
     exit;
 }
 $user_id = (int)$_SESSION['user_id'];
-
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 if (empty($_SESSION['acc_csrf'])) { $_SESSION['acc_csrf'] = bin2hex(random_bytes(32)); }
 function csrf_ok() {
     return isset($_POST['csrf']) && is_string($_POST['csrf']) && hash_equals($_SESSION['acc_csrf'], $_POST['csrf']);
 }
-
-const MAX_FAIL = 5;     // sai mật khẩu cũ tối đa 5 lần
-const LOCK_SEC = 300;   // rồi khóa 5 phút
-
+const MAX_FAIL = 5;
+const LOCK_SEC = 300;
 $err = '';
 $ok  = '';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $old = (string)($_POST['old_password'] ?? '');
     $new = (string)($_POST['new_password'] ?? '');
     $cfm = (string)($_POST['confirm_password'] ?? '');
     $lockUntil = (int)($_SESSION['pw_lock_until'] ?? 0);
-
     if (!csrf_ok()) {
         $err = 'Phiên làm việc hết hạn, vui lòng thử lại.';
     } elseif ($lockUntil > time()) {
@@ -46,7 +40,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
         $row = $stmt->get_result()->fetch_assoc();
         $stmt->close();
-
         if (!$row || !password_verify($old, $row['password'])) {
             $_SESSION['pw_fail'] = (int)($_SESSION['pw_fail'] ?? 0) + 1;
             if ($_SESSION['pw_fail'] >= MAX_FAIL) {
@@ -110,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
         <div class="header-right">
             <div class="user-header-badge">
-                <span>👋 Hi, <strong><?= h($_SESSION['username'] ?? '') ?></strong></span>
+                <span>Hi, <strong><?= h($_SESSION['username'] ?? '') ?></strong></span>
             </div>
         </div>
     </div>
@@ -160,6 +153,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="../Chinhsuathongtin/chinhsuathongtin.php">Chỉnh sửa thông tin</a>
         </div>
     </div>
-</div><!-- glassy-content -->
+</div>
 </body>
 </html>

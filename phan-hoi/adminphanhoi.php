@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/../admin/baove.php';
-
 $states = ['new' => 'Mới nhận', 'reviewing' => 'Đang xem xét', 'resolved' => 'Đã xử lý'];
 $categories = [
     'website_error'   => 'Lỗi website',
@@ -8,7 +7,6 @@ $categories = [
     'feature_idea'    => 'Đề xuất tính năng',
     'other'           => 'Khác'
 ];
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     admin_csrf_check();
     $id = (int)($_POST['id'] ?? 0);
@@ -22,10 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: adminphanhoi.php?status=' . rawurlencode($_GET['status'] ?? 'all') . '&updated=1');
     exit;
 }
-
 $filter = (string)($_GET['status'] ?? 'all');
 if (!isset($states[$filter])) $filter = 'all';
-
 try {
     $counts = ['all' => (int)$conn->query('SELECT COUNT(*) n FROM system_feedback')->fetch_assoc()['n']];
     foreach ($states as $key => $label) {
@@ -46,8 +42,6 @@ try {
     $counts = array_fill_keys(array_merge(['all'], array_keys($states)), 0);
     $tableError = 'Chưa có bảng dữ liệu. Hãy chạy tệp schema.sql trong thư mục phan-hoi bằng phpMyAdmin.';
 }
-
-// Đếm số đánh giá chưa đọc để hiển thị badge trên sidebar đồng bộ với admin.php
 $rvChuaDoc = 0;
 try {
     $rvChuaDoc = (int)$conn->query('SELECT COUNT(*) AS n FROM product_reviews WHERE is_read = 0')->fetch_assoc()['n'];
@@ -174,8 +168,6 @@ try {
         }
         .content-body { padding: 24px; flex: 1; }
         .card-box { padding: 24px; }
-
-        /* Filter pills & Badges */
         .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
         .filter-bar a {
             padding: 7px 14px;
@@ -207,7 +199,6 @@ try {
         html[data-glassy-theme="dark"] .status-pill.new { color: #fca5a5 !important; }
         html[data-glassy-theme="dark"] .status-pill.reviewing { color: #fcd34d !important; }
         html[data-glassy-theme="dark"] .status-pill.resolved { color: #6ee7b7 !important; }
-
         .inline-form { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
         .inline-form select {
             padding: 6px 10px;
@@ -252,8 +243,6 @@ try {
     <script src="../js/glassy-theme.js"></script>
 </head>
 <body class="glassy-page glassy-native-admin">
-
-    <!-- 1. BÊN TRÁI: SIDEBAR ĐIỀU HƯỚNG ĐỒNG BỘ -->
     <aside class="admin-sidebar">
         <div class="brand-logo-container">
             <a href="../index.php">
@@ -261,7 +250,6 @@ try {
             </a>
             <div class="brand-name">KAIDO ADMIN HUB</div>
         </div>
-
         <div class="admin-profile">
             <div class="avatar-circle">
                 <?= strtoupper(substr(h($admin_username), 0, 1)) ?>
@@ -271,34 +259,27 @@ try {
                 <span>Quản trị viên</span>
             </div>
         </div>
-
         <button type="button" class="glassy-theme-toggle">Chuyển giao diện</button>
-
         <nav class="sidebar-menu">
             <div class="menu-heading">Bảng Điều Khiển</div>
             <a href="../admin/admin.php?tab=products">Quản lý Sản phẩm</a>
             <a href="../admin/admin.php?tab=orders">Quản lý Đơn hàng</a>
             <a href="../admin/admin.php?tab=users">Quản lý Người dùng</a>
             <a href="../admin/admin.php?tab=reviews">Đánh giá sản phẩm<?php if ($rvChuaDoc > 0): ?><span class="menu-count"><?= (int)$rvChuaDoc ?></span><?php endif; ?></a>
-
             <div class="menu-heading" style="margin-top: 15px;">Thống Kê</div>
             <a href="../admin/thongke.php">Báo cáo Tổng quan</a>
             <a href="../admin/thongke_doanhthu.php">Thống kê Doanh thu</a>
             <a href="../admin/thongke_donhang.php">Thống kê Đơn hàng</a>
             <a href="quanly_tuongthich.php">Tương thích linh kiện</a>
             <a href="../admin/thongke_banchay.php">Sản phẩm Bán chạy</a>
-
             <div class="menu-heading" style="margin-top: 15px;">Kho &amp; Danh Mục</div>
             <a href="../admin/danhmuc.php">Quản lý Danh mục</a>
             <a href="../admin/khohang.php">Tồn kho &amp; Cảnh báo</a>
-
             <div class="menu-heading" style="margin-top: 15px;">Tin nhắn từ người dùng</div>
             <a href="../tu-van/admintuvan.php">Phản hồi tư vấn</a>
             <a href="adminphanhoi.php">Phản hồi vấn đề hệ thống</a>
         </nav>
     </aside>
-
-    <!-- 2. BÊN PHẢI: NỘI DUNG CHÍNH -->
     <main class="admin-main">
         <header class="main-header">
             <div class="header-title">HỆ THỐNG QUẢN TRỊ KAIDO SHOP</div>
@@ -307,7 +288,6 @@ try {
                 <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">🚪 Đăng xuất</a>
             </div>
         </header>
-
         <div class="content-body">
             <div class="card-box">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: 16px;">
@@ -316,14 +296,12 @@ try {
                         <p class="sub-meta" style="margin:0;">Đọc và theo dõi các báo lỗi, góp ý tính năng từ khách hàng.</p>
                     </div>
                 </div>
-
                 <div class="filter-bar">
                     <a class="<?= $filter === 'all' ? 'active' : '' ?>" href="adminphanhoi.php">Tất cả (<?= $counts['all'] ?>)</a>
                     <?php foreach ($states as $key => $label): ?>
                         <a class="<?= $filter === $key ? 'active' : '' ?>" href="adminphanhoi.php?status=<?= h($key) ?>"><?= h($label) ?> (<?= $counts[$key] ?>)</a>
                     <?php endforeach; ?>
                 </div>
-
                 <?php if (isset($_GET['updated'])): ?>
                     <div class="alert-success" role="status">Đã cập nhật trạng thái phản hồi thành công!</div>
                 <?php endif; ?>

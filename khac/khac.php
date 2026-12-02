@@ -1,5 +1,5 @@
 <?php
-session_start(); // Bắt đầu session để quản lý đăng nhập
+session_start();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -17,36 +17,27 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
 <body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-    <!-- TRANG LOADING -->
     <div id="loading">
         <img src="../image/imgload.png">
         <p>Đang tải, gần xong rồi!!<span id="dots">...</span></p>
     </div>
-
-    <!-- THANH MÀU XÁM (Đầu trang - Smart Header: Tự ẩn khi lướt xuống, hiện khi lướt lên) -->
     <div class="header" id="mainHeader">
         <div class="header-left">
             <img class="logo" src="../image/kaidologo.jpg">
             <h2>Dự án khác</h2>
         </div>
         <div class="header-right">
-            <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-
-            <!-- HIỂN THỊ TÊN TÀI KHOẢN HOẶC ĐĂNG NHẬP -->
             <?php if (isset($_SESSION['username'])): ?>
                 <div class="user-header-badge">
-                    <span>👋 Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                    <span>Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
                 </div>
             <?php else: ?>
                 <div class="user-header-badge visitor">
-                    <a href="../Taikhoan/dangnhap.php">🔑 Đăng nhập/ đăng ký</a>
+                    <a href="../Taikhoan/dangnhap.php">Đăng nhập/ đăng ký</a>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-
-    <!-- THANH ĐIỀU HƯỚNG MỚI (Nằm dưới thanh màu xám, không ghim, lướt ngang trên mobile) -->
     <div id="dautrang"> 
     <div class="nav-container">
         <div class="nav-scroll-wrapper">
@@ -73,8 +64,6 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
             </div>
         </div>
     </div>
-
-
     <div class="gioithieu">
         <p>Mục lục</p>
         <a href="#xecongnong">Chưa có sản phẩm nào được giới thiệu</a><br>
@@ -84,7 +73,6 @@ session_start(); // Bắt đầu session để quản lý đăng nhập
     <div class="xecongnong">
         <h3 class="text">Chưa có sản phẩm nào được giới thiệu</h3>
     </div>
-
     <div class="thongtinweb">
     <h4 class="text">Bạn đang ở cuối trang.</h4>
 <div class="footer">
@@ -125,8 +113,6 @@ setInterval(capNhatGio, 1000);
 <div class="quaylai">
     <a href="#dautrang">Đầu trang</a>
 </div>
-
-<!--Đặt Cho loading-->
 <script>
 window.addEventListener("load", function() {
     const loading = document.getElementById("loading");
@@ -136,7 +122,7 @@ window.addEventListener("load", function() {
     }, 500);
 });
 </script>
-</div><!-- glassy-content -->
+</div>
 </body>
     <script src="../js/slide.js"></script>
 </html>

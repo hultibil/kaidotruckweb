@@ -1,5 +1,4 @@
 <?php
-// Pages supply a relative path so the layout also works below an XAMPP subdirectory.
 $glassyRoute = $glassyBase === '../'
     ? basename(dirname($_SERVER['SCRIPT_NAME'])) . '/' . basename($_SERVER['SCRIPT_NAME'])
     : basename($_SERVER['SCRIPT_NAME']);

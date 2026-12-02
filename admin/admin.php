@@ -1,11 +1,7 @@
 <?php
-require_once __DIR__ . '/baove.php';   // PHẢI nằm đầu tiên: chặn người chưa đăng nhập / không phải admin[cite: 1]
-require_once __DIR__ . '/../donhang/trangthai.php'; // tenTrangThai(), mauTrangThai(), tien(), maDon()[cite: 1]
-require_once __DIR__ . '/../sanpham/danhgia_helper.php'; // [ĐÁNH GIÁ] rv_stars(), rv_media_url(), rv_upload_dir()
-
-/* ------------------------------------------------------------------
-   XỬ LÝ XÓA sản phẩm (chỉ nhận POST + CSRF, không dùng link GET nữa)[cite: 1]
-------------------------------------------------------------------- */
+require_once __DIR__ . '/baove.php';
+require_once __DIR__ . '/../donhang/trangthai.php';
+require_once __DIR__ . '/../sanpham/danhgia_helper.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_product'])) {
     admin_csrf_check();
     $product_id = (int)($_POST['id'] ?? 0);
@@ -36,10 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_product'])) {
     }
     exit;
 }
-
-/* ------------------------------------------------------------------
-   XỬ LÝ CẬP NHẬT giá / tồn kho[cite: 1]
-------------------------------------------------------------------- */
+/*cap nahat gia*/
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_product'])) {
     admin_csrf_check();
     $id        = (int)($_POST['id'] ?? 0);
@@ -63,9 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_product'])) {
     exit;
 }
 
-/* ------------------------------------------------------------------
-   XỬ LÝ ĐỔI TRẠNG THÁI ĐƠN HÀNG (chỉ nhận POST + CSRF)[cite: 1]
-------------------------------------------------------------------- */
+/*trang thai*/
 $duocPhep = [
     'pending'   => ['confirmed', 'cancelled'],
     'confirmed' => ['shipping', 'cancelled'],
@@ -73,8 +64,6 @@ $duocPhep = [
     'completed' => [],
     'cancelled' => [],
 ];
-
-// Admin xác nhận tay đã nhận tiền chuyển khoản VietQR (khi chưa có webhook)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mark_paid'])) {
     admin_csrf_check();
     $id = (int)($_POST['id'] ?? 0);
@@ -119,7 +108,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_order'])) {
     $ghiChu = ($ghiChu !== '') ? $ghiChu : null;
     try {
         $conn->begin_transaction();
-
         $stmt = $conn->prepare('SELECT status FROM orders WHERE id = ? FOR UPDATE');
         $stmt->bind_param('i', $id);
         $stmt->execute();
@@ -129,7 +117,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_order'])) {
         if (!$don || !in_array($trangThaiMoi, $duocPhep[$cu] ?? [], true)) {
             throw new RuntimeException('Chuyển trạng thái không hợp lệ hoặc đơn không tồn tại.');
         }
-
         if ($trangThaiMoi === 'cancelled') {
             $ct = $conn->prepare('SELECT product_id, quantity FROM order_items WHERE order_id = ? FOR UPDATE');
             $ct->bind_param('i', $id);
@@ -146,17 +133,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_order'])) {
             }
             $traKho->close();
         }
-
         $stmt = $conn->prepare('UPDATE orders SET status = ? WHERE id = ?');
         $stmt->bind_param('si', $trangThaiMoi, $id);
         $stmt->execute();
         $stmt->close();
-
         $stmt = $conn->prepare('INSERT INTO order_status_history (order_id, status, note) VALUES (?, ?, ?)');
         $stmt->bind_param('iss', $id, $trangThaiMoi, $ghiChu);
         $stmt->execute();
         $stmt->close();
-
         $conn->commit();
         header('Location: admin.php?tab=orders&msg=order_updated');
     } catch (Throwable $e) {
@@ -167,9 +151,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_order'])) {
     exit;
 }
 
-/* ------------------------------------------------------------------
-   [ĐÁNH GIÁ] ẨN / HIỆN / XÓA đánh giá, ĐÁNH DẤU ĐÃ ĐỌC (chỉ nhận POST + CSRF)
-------------------------------------------------------------------- */
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['review_action'])) {
     admin_csrf_check();
     $rid    = (int)($_POST['id'] ?? 0);
@@ -215,12 +196,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['review_action'])) {
     header('Location: ' . $back . '&msg=' . $ketQua);
     exit;
 }
-
 $tab = 'products';
 if (isset($_GET['tab']) && in_array($_GET['tab'], ['users', 'orders', 'reviews'], true)) {
     $tab = $_GET['tab'];
 }
-
 $thong_bao = [
     'deleted'       => ['ok',  'Đã xóa sản phẩm thành công!'],
     'updated'       => ['ok',  'Đã cập nhật thông tin sản phẩm thành công!'],
@@ -238,10 +217,6 @@ $thong_bao = [
     'review_error'   => ['err', 'Không thực hiện được. Kiểm tra đã chạy file danhgia.sql chưa.'],
 ];
 $msg = $_GET['msg'] ?? '';
-
-/* ------------------------------------------------------------------
-   [ĐÁNH GIÁ] Dữ liệu tab "Đánh giá sản phẩm" + số đánh giá chưa đọc (hiện ở menu)
-------------------------------------------------------------------- */
 $rvChuaDoc = 0;
 $rvLoiBang = false;
 $rvLoc = in_array($_GET['f'] ?? '', ['new', 'hidden'], true) ? $_GET['f'] : 'all';
@@ -277,7 +252,6 @@ try {
             foreach ($conn->query("SELECT review_id, file_path, media_type FROM review_media WHERE review_id IN ($ids) ORDER BY id")->fetch_all(MYSQLI_ASSOC) as $m) {
                 $rvMedia[(int)$m['review_id']][] = $m;
             }
-            // Mở tab = đã đọc những đánh giá đang hiển thị (vẫn giữ nhãn "Mới" ở lần hiển thị này)
             $conn->query("UPDATE product_reviews SET is_read = 1, updated_at = updated_at WHERE is_read = 0 AND id IN ($ids)");
         }
     }
@@ -296,7 +270,6 @@ try {
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" href="image/kaidoLogomini.png">
     <style>
-        /* === BỐ CỤC CHUNG KIỂU ADMINLTE DÙNG MÀU RIÊNG KAIDO === */
         * { box-sizing: border-box; }
         body {
             margin: 0;
@@ -307,8 +280,6 @@ try {
             display: flex;
             min-height: 100vh;
         }
-
-        /* 1. SIDEBAR TRÁI */
         .admin-sidebar {
             width: 235px;
             flex-shrink: 0;
@@ -319,18 +290,14 @@ try {
             flex-shrink: 0;
             z-index: 10;
         }
-
         .admin-sidebar {
-        width: 235px;          /* Chiều rộng mặc định khi mới tải trang */
-        min-width: 235px;      /* Giới hạn nhỏ nhất khi thu lại */
-        max-width: 450px;      /* Giới hạn lớn nhất khi kéo rộng ra */
-        resize: horizontal;    /* Kích hoạt tính năng kéo dãn theo chiều ngang */
-        overflow: auto;        /* Bắt buộc phải có overflow để trình duyệt hiển thị tính năng kéo */
-        flex-shrink: 0;
-}   
-
-        /* Ảnh Logo Thương Hiệu ở Góc Trên Sidebar */
-        .brand-logo-container {
+        width: 235px;
+        min-width: 235px;
+        max-width: 450px;
+        resize: horizontal;
+        overflow: auto;
+        flex-shrink: 0;}   
+       .brand-logo-container {
             padding: 20px 15px;
             text-align: center;
             background: rgba(0, 0, 0, 0.2);
@@ -353,8 +320,6 @@ try {
             margin-top: 8px;
             letter-spacing: 1px;
         }
-
-        /* Thông tin Admin trên Sidebar */
         .admin-profile {
             padding: 15px 20px;
             display: flex;
@@ -384,8 +349,6 @@ try {
             color: #64748b;
             font-size: 12px;
         }
-
-        /* Menu Sidebar (Cột Điều Hướng Đa Nhiệm) */
         .sidebar-menu {
             padding: 15px 10px;
             flex: 1;
@@ -420,8 +383,6 @@ try {
             color: white;
             box-shadow: 0 4px 12px rgba(255, 65, 108, 0.3);
         }
-
-        /* 2. KHU VỰC HIỂN THỊ NỘI DUNG (MAIN DASHBOARD BÊN PHẢI) */
         .admin-main {
             flex: 1;
             display: flex;
@@ -429,8 +390,6 @@ try {
             overflow-x: hidden;
             background: #0f172a;
         }
-
-        /* Top Header Bar */
         .main-header {
             height: 65px;
             background: #1e293b;
@@ -455,14 +414,10 @@ try {
         .topbar-actions a:hover {
             color: #ff416c;
         }
-
-        /* Work Area Container */
         .content-body {
             padding: 30px;
             flex: 1;
         }
-
-        /* Card Wrapper dạng AdminLTE màu Kaido */
         .card-box {
             background: #1e293b;
             border-radius: 12px;
@@ -470,8 +425,6 @@ try {
             border: 1px solid rgba(255, 255, 255, 0.05);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
         }
-
-        /* Styles Bảng Dữ Liệu */
         table.admin-table {
             width: 100%;
             border-collapse: separate;
@@ -496,8 +449,6 @@ try {
         table.admin-table tr:hover {
             background: rgba(255, 255, 255, 0.02);
         }
-
-        /* Form Inputs & Buttons */
         .form-edit input {
             padding: 7px 10px;
             border-radius: 6px;
@@ -522,8 +473,6 @@ try {
         .btn-save { background: #10b981; }
         .btn-delete { background: #ef4444; }
         .btn-action:hover { opacity: 0.85; }
-
-        /* Notification Alerts */
         .alert-success {
             background: rgba(16, 185, 129, 0.15);
             border: 1px solid #10b981;
@@ -540,7 +489,6 @@ try {
             margin-bottom: 20px;
             color: #fca5a5;
         }
-
         .inline-form { display: inline; }
         .order-badge {
             display: inline-block;
@@ -562,8 +510,6 @@ try {
         }
         .order-form input[type="text"] { width: 140px; }
         .order-sub { color: #94a3b8; font-size: 12px; }
-
-        /* [ĐÁNH GIÁ] */
         .rv-badge-new { display:inline-block; padding:2px 8px; border-radius:99px; background:#ef4444; color:#fff; font-size:11px; font-weight:700; margin-left:6px; }
         .menu-count { display:inline-block; min-width:20px; padding:1px 7px; margin-left:auto; border-radius:99px; background:#ef4444; color:#fff; font-size:11px; font-weight:700; text-align:center; }
         .rv-filter a { display:inline-block; padding:7px 14px; margin-right:6px; border-radius:99px; border:1px solid #334155; font-size:13px; text-decoration:none; color:inherit; }
@@ -572,8 +518,6 @@ try {
         .rv-thumbs img { width:64px; height:64px; object-fit:cover; border-radius:8px; border:1px solid #334155; }
         .rv-thumbs video { width:150px; height:84px; border-radius:8px; background:#000; }
         .rv-row-new { background: rgba(239,68,68,.07); }
-
-        /* Responsive Mobile Layout */
         @media (max-width: 900px) {
             body { flex-direction: column; }
             .admin-sidebar { width: 100%; }
@@ -586,18 +530,13 @@ try {
 <script src="../js/glassy-theme.js"></script>
 </head>
 <body class="glassy-page glassy-native-admin">
-
-    <!-- 1. BÊN TRÁI: SIDEBAR ĐA NHIỆM PHONG CÁCH ADMINLTE -->
     <aside class="admin-sidebar">
-        <!-- Ảnh Logo Thương Hiệu ở góc trên cùng -->
         <div class="brand-logo-container">
             <a href="../index.php">
                 <img src="../image/logo.png" alt="Logo Kaido Shop" onerror="this.onerror=null; this.src='../image/kaidologo.jpg';">
             </a>
             <div class="brand-name">KAIDO ADMIN HUB</div>
         </div>
-
-        <!-- Thông tin Tài khoản Admin -->
         <div class="admin-profile">
             <div class="avatar-circle">
                 <?= strtoupper(substr(h($admin_username), 0, 1)) ?>
@@ -607,8 +546,6 @@ try {
                 <span>Quản trị viên</span>
             </div>
         </div>
-
-        <!-- Menu Các Tab Đa Nhiệm & Quản Lý -->
         <button type="button" class="glassy-theme-toggle">Chuyển giao diện</button>
         <nav class="sidebar-menu">
             <div class="menu-heading">Bảng Điều Khiển</div>
@@ -632,39 +569,29 @@ try {
             <a href="../phan-hoi/adminphanhoi.php">Phản hồi vấn đề hệ thống</a>
         </nav>
     </aside>
-
-    <!-- 2. BÊN PHẢI: KHU VỰC HIỂN THỊ THÔNG TIN CHÍNH -->
     <main class="admin-main">
-        <!-- Header Thanh Trên Cùng -->
         <header class="main-header">
             <div class="header-title">
                 HỆ THỐNG QUẢN TRỊ KAIDO SHOP
             </div>
             <div class="topbar-actions" style="display: flex; align-items: center; gap: 10px;">
-                <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
             <div class="topbar-actions">
                 <a href="../index.php" target="_blank">🌐 Trang chủ Cửa hàng</a>
                 <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">🚪 Đăng xuất</a>
             </div>
         </header>
-
-        <!-- Khung Nội Dung Chính -->
         <div class="content-body">
             <div class="card-box">
-                
                 <?php if (isset($thong_bao[$msg])): ?>
                     <div class="<?= $thong_bao[$msg][0] === 'ok' ? 'alert-success' : 'alert-error' ?>">
                         <?= h($thong_bao[$msg][1]) ?>
                     </div>
                 <?php endif; ?>
-
                 <?php if ($tab === 'products'): ?>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
                         <h2 style="margin:0; font-size:20px; color:#f8fafc;">Danh sách sản phẩm hiện có</h2>
                         <a href="themsanpham.php" class="btn-action btn-save" style="padding:10px 18px; text-decoration:none;">+ Thêm sản phẩm mới</a>
                     </div>
-                    
                     <div style="overflow-x:auto;">
                         <table class="admin-table">
                             <thead>
@@ -841,7 +768,6 @@ try {
                             </tbody>
                         </table>
                     </div>
-
                 <?php elseif ($tab === 'reviews'): ?>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
                         <h2 style="margin:0; font-size:20px;">Đánh giá sản phẩm từ khách hàng</h2>
@@ -853,7 +779,6 @@ try {
                         </form>
                         <?php endif; ?>
                     </div>
-
                     <?php if ($rvLoiBang): ?>
                         <div class="alert-error">Chưa có bảng đánh giá trong CSDL. Hãy chạy file <code>danhgia.sql</code> trong phpMyAdmin.</div>
                     <?php else: ?>
@@ -862,7 +787,6 @@ try {
                         <a class="<?= $rvLoc === 'new' ? 'on' : '' ?>" href="admin.php?tab=reviews&amp;f=new">Chưa đọc (<?= (int)$rvDem['new'] ?>)</a>
                         <a class="<?= $rvLoc === 'hidden' ? 'on' : '' ?>" href="admin.php?tab=reviews&amp;f=hidden">Đang ẩn (<?= (int)$rvDem['hidden'] ?>)</a>
                     </div>
-
                     <div style="overflow-x:auto;">
                         <table class="admin-table">
                             <thead>
@@ -926,7 +850,6 @@ try {
                             </tbody>
                         </table>
                     </div>
-
                     <?php if ($rvSoTrang > 1): ?>
                         <div class="rv-filter" style="margin-top:14px;">
                             <?php for ($i = 1; $i <= $rvSoTrang; $i++): ?>
@@ -935,7 +858,6 @@ try {
                         </div>
                     <?php endif; ?>
                     <?php endif; ?>
-
                 <?php else: ?>
                     <?php
                     $customerCount = (int)$conn->query("SELECT COUNT(*) AS n FROM users WHERE role = 'user'")->fetch_assoc()['n'];
@@ -986,7 +908,6 @@ try {
                         </table>
                     </div>
                 <?php endif; ?>
-
             </div>
         </div>
     </main>

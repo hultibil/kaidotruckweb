@@ -234,43 +234,32 @@ $messages = ['added' => 'Đã thêm danh mục thành công.', 'updated' => 'Đ�
             <a href="../phan-hoi/adminphanhoi.php">Phản hồi vấn đề hệ thống</a>
         </nav>
     </aside>
-
-    <!-- 2. MAIN CONTENT BÊN PHẢI -->
     <main class="admin-main">
         <header class="main-header">
             <div class="header-title">QUẢN LÝ DANH MỤC SẢN PHẨM</div>
-
             <div class="topbar-actions" style="display: flex; align-items: center; gap: 10px;">
-                <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-
             <div class="topbar-actions">
                 <a href="../index.php" target="_blank">🌐 Trang chủ Cửa hàng</a>
                 <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">🚪 Đăng xuất</a>
             </div>
         </header>
-
         <div class="content-body">
             <div class="card-box">
-                
                 <?php if (isset($messages[$_GET['msg'] ?? ''])): ?>
                     <div class="alert-success"><?= h($messages[$_GET['msg']]) ?></div>
                 <?php endif; ?>
                 <?php if ($error !== ''): ?>
                     <div class="alert-error"><?= h($error) ?></div>
                 <?php endif; ?>
-
                 <h3 style="margin-top:0; color:#f8fafc; font-size:18px;">
                     <?= $editId ? '✏️ Sửa danh mục #' . (int)$editId : '➕ Thêm danh mục mới' ?>
                 </h3>
-
                 <form method="post" class="category-form">
                     <?= admin_csrf_field() ?>
                     <input type="hidden" name="action" value="<?= $editId ? 'edit' : 'add' ?>">
                     <?php if ($editId): ?>
                         <input type="hidden" name="id" value="<?= (int)$editId ?>">
                     <?php endif; ?>
-                    
                     <input type="text" name="name" required maxlength="100" placeholder="Nhập tên danh mục..." value="<?= h($editName) ?>">
                     
                     <button type="submit" class="btn-action btn-save">
@@ -280,9 +269,7 @@ $messages = ['added' => 'Đã thêm danh mục thành công.', 'updated' => 'Đ�
                         <a href="danhmuc.php" class="btn-action btn-cancel">Hủy bỏ</a>
                     <?php endif; ?>
                 </form>
-
                 <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 25px 0;">
-
                 <h3 style="color:#f8fafc; font-size:18px; margin-bottom:15px;">Danh sách danh mục hiện có</h3>
                 <div style="overflow-x:auto">
                     <table class="admin-table">
@@ -306,7 +293,6 @@ $messages = ['added' => 'Đã thêm danh mục thành công.', 'updated' => 'Đ�
                                 </td>
                                 <td>
                                     <a href="danhmuc.php?edit=<?= (int)$category['id'] ?>" class="btn-action" style="background:#3b82f6; padding: 5px 12px; font-size: 13px;">Sửa</a>
-                                    
                                     <form method="post" style="display:inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa danh mục này không?');">
                                         <?= admin_csrf_field() ?>
                                         <input type="hidden" name="action" value="delete">
@@ -319,11 +305,9 @@ $messages = ['added' => 'Đã thêm danh mục thành công.', 'updated' => 'Đ�
                         </tbody>
                     </table>
                 </div>
-
                 <p style="opacity: 0.6; font-size: 13px; margin-top: 20px; color: #94a3b8;">
-                    💡 <em>Lưu ý: Không thể xóa danh mục đang chứa sản phẩm. Hãy chuyển các sản phẩm sang danh mục khác trước khi thực hiện xóa.</em>
+                    <em>Lưu ý: Không thể xóa danh mục đang chứa sản phẩm. Hãy chuyển các sản phẩm sang danh mục khác trước khi thực hiện xóa.</em>
                 </p>
-
             </div>
         </div>
     </main>

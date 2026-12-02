@@ -1,5 +1,4 @@
 <?php
-
 function taoDonHang(mysqli $conn, int $userId, string $ten, string $sdt, string $diaChi, array $gioHang, string $phuongThuc = 'cod'): int
 {
     if (!$gioHang) throw new RuntimeException('Giỏ hàng trống.');
@@ -35,26 +34,20 @@ function taoDonHang(mysqli $conn, int $userId, string $ten, string $sdt, string 
             $tong += $gia * $soLuong;
         }
         if (!$danhSach) throw new RuntimeException('Giỏ hàng trống.');
-
-        // Bảng orders: recipient_name, phone, shipping_address, total_amount, status, payment_method
         $themDon = $conn->prepare(
             'INSERT INTO orders (user_id,recipient_name,phone,shipping_address,total_amount,status,payment_method)
              VALUES (?,?,?,?,?,?,?)'
         );
         $trangThai = 'pending';
-        $thanhToan = $phuongThuc;   // 'cod' hoặc 'vietqr'
+        $thanhToan = $phuongThuc;
         $themDon->bind_param('isssdss', $userId, $ten, $sdt, $diaChi, $tong, $trangThai, $thanhToan);
         $themDon->execute();
         $donId = (int)$conn->insert_id;
-
-        // Bảng order_items: order_id, product_id, product_name, unit_price, quantity
         $themCT = $conn->prepare(
             'INSERT INTO order_items (order_id,product_id,product_name,unit_price,quantity)
              VALUES (?,?,?,?,?)'
         );
         $truKho = $conn->prepare('UPDATE products SET stock_qty=stock_qty-? WHERE id=? AND stock_qty>=?');
-        // Không đổi products.status khi hết hàng: cột này chỉ có 'active'/'inactive',
-        // và shop.php/giỏ hàng đã tự kiểm tra stock_qty > 0.
         foreach ($danhSach as $sp) {
             $idSP = $sp['id']; $tenSP = $sp['ten']; $gia = $sp['gia']; $sl = $sp['so_luong'];
             $themCT->bind_param('iisdi', $donId, $idSP, $tenSP, $gia, $sl);
@@ -63,8 +56,6 @@ function taoDonHang(mysqli $conn, int $userId, string $ten, string $sdt, string 
             $truKho->execute();
             if ($truKho->affected_rows !== 1) throw new RuntimeException('Không thể trừ số lượng tồn kho.');
         }
-
-        // Bảng order_status_history: order_id, status, note
         $ghiChu = 'Đặt hàng thành công, chờ cửa hàng xác nhận.';
         $themMoc = $conn->prepare('INSERT INTO order_status_history (order_id,status,note) VALUES (?,?,?)');
         $themMoc->bind_param('iss', $donId, $trangThai, $ghiChu);

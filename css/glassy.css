@@ -1,6 +1,5 @@
 @font-face{font-family:"HarmonyOS Sans";src:url("../font/HarmonyOS_Sans_Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"HarmonyOS Sans";src:url("../font/HarmonyOS_Sans_Bold.ttf") format("truetype");font-weight:650 900;font-display:swap}
-
 body.glassy-page{
   --ink:#0f172a;
   --muted:#000000;
@@ -37,7 +36,6 @@ body.glassy-page{
   background:radial-gradient(ellipse at 94% 0%,var(--glow-top),transparent 32%),radial-gradient(ellipse at 32% 10%,var(--glow-middle),transparent 41%),radial-gradient(ellipse at 80% 82%,var(--glow-bottom),transparent 48%),var(--page-gradient) fixed!important;
   background-attachment:fixed!important;
 }
-
 html[data-glassy-theme="dark"] body.glassy-page{
   --ink:#f8fafc;
   --muted:#e2e8f0;
@@ -64,7 +62,6 @@ html[data-glassy-theme="dark"] body.glassy-page{
   --footer-surface:rgba(17,42,69,.92);
   color-scheme:dark;
 }
-
 .glassy-page :is(.glassy-sidebar,.admin-sidebar,.glassy-calendar,.glassy-tiles a,.auth-box,.product-card,.cart-card,.cart-summary,.order-card,.account-card,.blog-post,.card-box,.form-container,.kaido-panel,.compat-form-box,.compat-result-box,.fav-card,.product-detail-container,.spec-box,.chatbox){
   -webkit-backdrop-filter:blur(24px) saturate(135%);
   backdrop-filter:blur(24px) saturate(135%);
@@ -122,7 +119,6 @@ body.glassy-page:not(.glassy-native-admin){display:block}
 }
 .glassy-page .glassy-skip{position:fixed;z-index:1600;left:20px;top:-100px;padding:10px;background:var(--paper);color:var(--ink)}
 .glassy-page .glassy-skip:focus{top:20px}
-
 .glassy-page .glassy-overview{text-align:left}
 .glassy-page :is(.glassy-overview-heading,.glassy-date,.glassy-actions){display:flex;align-items:center;gap:10px}
 .glassy-page .glassy-overview-heading{justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
@@ -167,7 +163,6 @@ body.glassy-page:not(.glassy-native-admin){display:block}
 .glassy-page .glassy-tiles a>span{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--border);border-radius:50%;color:var(--ink);background:var(--paper)}
 .glassy-page .glassy-tiles strong{font-size:clamp(15px,1.8vw,25px);letter-spacing:-.025em}
 .glassy-page .glassy-tiles small{font-size:12px}
-
 .glassy-page .glassy-content>.header{
   position:static;
   transform:none!important;
@@ -245,7 +240,6 @@ body.glassy-page:not(.glassy-native-admin){display:block}
 .glassy-page .glassy-content .product-card p{color:var(--muted)!important;opacity:1!important;text-shadow:none!important}
 .glassy-page .glassy-content .product-card p strong{color:var(--accent)!important}
 .glassy-page .glassy-content .product-card a[href]{color:#fff;background:var(--primary-gradient)}
-
 .glassy-page .admin-main{
   box-sizing:border-box;
   min-width:0;
@@ -316,7 +310,6 @@ html[data-glassy-theme="light"] .glassy-page table.admin-table tbody tr:hover{ba
 .glassy-page .admin-table td:nth-child(7) span{color:var(--ink)!important;font-weight:700!important}
 .glassy-page .admin-table td:nth-child(2) code,
 .glassy-page .admin-table td:nth-child(8) a{color:var(--ink)!important}
-
 .glassy-page .account-card .info-row{
   background:var(--paper)!important;
   color:var(--ink)!important;
@@ -353,7 +346,6 @@ html[data-glassy-theme="light"] .glassy-page table.admin-table tbody tr:hover{ba
 .glassy-page .cart-footer a:hover{background:var(--glass)!important;color:var(--ink)!important;transform:translateY(-2px)}
 .glassy-page .cart-footer a:nth-child(2){background:var(--primary-gradient)!important;color:#fff!important}
 .glassy-page .cart-footer a:nth-child(3){background:var(--glass)!important;color:var(--accent)!important}
-
 .glassy-page .chatbox{background:var(--glass)!important;border:1px solid var(--border)!important;color:var(--ink)!important;border-radius:24px;box-shadow:0 12px 30px #1a528e2e!important}
 .glassy-page .chatbox .chat{background:var(--chat-area)!important;color:var(--ink)!important;border:1px solid var(--border)!important}
 .glassy-page .chatbox .ai-message{background:var(--chat-ai)!important;color:var(--ink)!important;border:1px solid var(--border)!important;box-shadow:0 3px 12px #1e4d7a1a}
@@ -374,10 +366,8 @@ html[data-glassy-theme="light"] .glassy-page table.admin-table tbody tr:hover{ba
 .glassy-page :is(.footer,.thongtinweb) p{color:var(--muted)!important}
 .glassy-page .footer a{color:var(--accent)!important}
 .glassy-page .glassy-content .text{color:var(--ink)!important;text-shadow:none!important}
-
 .glassy-page #fastDownBtn{left:calc(var(--sidebar-width) + 42px)}
 .glassy-page :is(#fastDownBtn,#jumpBtn){width:clamp(66px,12vw,108px);height:clamp(66px,12vw,108px);z-index:20;background:var(--primary-gradient);font-size:clamp(13px,2vw,21px)}
-
 @supports not ((backdrop-filter:blur(1px))  or (-webkit-backdrop-filter:blur(1px))){
   body.glassy-page{--glass:#e2f2ff;--sidebar-glass:#c9e5fa}
   html[data-glassy-theme="dark"] body.glassy-page{--glass:#102438;--sidebar-glass:#102b49}
@@ -422,13 +412,11 @@ html[data-glassy-theme="light"] body.glassy-page {
     --muted: #16324f;
     --accent: #184a8b;
 }
-
 html[data-glassy-theme="light"] .glassy-page,
 html[data-glassy-theme="light"] .glassy-page .glassy-content,
 html[data-glassy-theme="light"] .glassy-page .admin-main {
     color: #102a43 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page :is(
     p, span, small, label, li, td, th, strong, em, b,
     .muted, .muted-text, .td-muted, .text-muted
@@ -437,7 +425,6 @@ html[data-glassy-theme="light"] .glassy-page :is(
     text-shadow: none !important;
     opacity: 1 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page :is(
     h1, h2, h3, h4, h5, h6,
     .text, .header-title, .menu-heading,
@@ -449,7 +436,6 @@ html[data-glassy-theme="light"] .glassy-page :is(
     color: #102a43 !important;
     text-shadow: none !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page :is(
     .gioithieu p, .sukien p, .xe p, .thoisokhai p, .thoimoi p,
     .hiendai p, .hientai p, .hino p, .xediahinh p, .xetaiv5 p, .xetaiv6 p,
@@ -462,7 +448,6 @@ html[data-glassy-theme="light"] .glassy-page :is(
     text-shadow: none !important;
     opacity: 1 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .product-card h2,
 html[data-glassy-theme="light"] .glassy-page .fav-card h2,
 html[data-glassy-theme="light"] .glassy-page .fav-card h3,
@@ -471,7 +456,6 @@ html[data-glassy-theme="light"] .glassy-page .blog-post h2,
 html[data-glassy-theme="light"] .glassy-page .blog-post h3 {
     color: #102a43 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .product-card .price,
 html[data-glassy-theme="light"] .glassy-page .product-card .product-price,
 html[data-glassy-theme="light"] .glassy-page .fav-card .price,
@@ -483,7 +467,6 @@ html[data-glassy-theme="light"] .glassy-page .total-price {
     color: #184a8b !important;
     font-weight: 700 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .product-card a:not(.btn-save):not(.btn-action),
 html[data-glassy-theme="light"] .glassy-page .fav-card a:not(.btn-save):not(.btn-action),
 html[data-glassy-theme="light"] .glassy-page .blog-post a,
@@ -491,7 +474,6 @@ html[data-glassy-theme="light"] .glassy-page .footer a,
 html[data-glassy-theme="light"] .glassy-page .thongtinweb a {
     color: #1d4f91 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .cart-summary,
 html[data-glassy-theme="light"] .glassy-page .cart-summary :is(p, span, strong, label),
 html[data-glassy-theme="light"] .glassy-page .order-card :is(p, span, strong),
@@ -500,12 +482,10 @@ html[data-glassy-theme="light"] .glassy-page .compat-form-box :is(label, p),
 html[data-glassy-theme="light"] .glassy-page .compat-result-box :is(label, p, span, strong) {
     color: #102a43 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .account-card .info-row,
 html[data-glassy-theme="light"] .glassy-page .account-card .info-row :is(span, strong) {
     color: #102a43 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .specs-table th,
 html[data-glassy-theme="light"] .glassy-page .specs-table td,
 html[data-glassy-theme="light"] .glassy-page .compat-table th,
@@ -514,19 +494,16 @@ html[data-glassy-theme="light"] .glassy-page .td-table th,
 html[data-glassy-theme="light"] .glassy-page .td-table td {
     color: #102a43 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .specs-table th,
 html[data-glassy-theme="light"] .glassy-page .compat-table th,
 html[data-glassy-theme="light"] .glassy-page .td-table th {
     background: rgba(210, 230, 247, 0.92) !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .specs-table td,
 html[data-glassy-theme="light"] .glassy-page .compat-table td,
 html[data-glassy-theme="light"] .glassy-page .td-table td {
     background: rgba(241, 248, 255, 0.92) !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .product-detail-container :is(
     .detail-info h1, .detail-info h2, .detail-info p,
     .description-box h3, .description-box p,
@@ -535,26 +512,21 @@ html[data-glassy-theme="light"] .glassy-page .product-detail-container :is(
 ) {
     color: #102a43 !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .category-badge {
     background: rgba(201, 226, 247, 0.92) !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .stock-status .in-stock {
     color: #0f766e !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .stock-status .out-stock {
     color: #b91c1c !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page .cart-footer a,
 html[data-glassy-theme="light"] .glassy-page .back-links a,
 html[data-glassy-theme="light"] .glassy-page .back-home,
 html[data-glassy-theme="light"] .glassy-page .auth-box .back-home {
     color: #16324f !important;
 }
-
 html[data-glassy-theme="light"] .glassy-page :is(input, textarea, select)::placeholder {
     color: #4b647d !important;
     opacity: 1 !important;
@@ -565,20 +537,17 @@ html[data-glassy-theme="light"] body.glassy-page .kaido-banner-content :is(span,
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75) !important;
     opacity: 1 !important;
 }
-
 html[data-glassy-theme="light"] body.glassy-page .glassy-content .product-card > a[href*="chitietsanpham"],
 html[data-glassy-theme="light"] body.glassy-page .glassy-content .order-card .detail-btn {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     text-shadow: none !important;
 }
-
 html[data-glassy-theme="light"] body.glassy-page .cart-footer > a[href*="shop.php"] {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     text-shadow: none !important;
 }
-
 html[data-glassy-theme="light"] body.glassy-page .account-footer > a {
     color: #0754a6 !important;
     -webkit-text-fill-color: #0754a6 !important;
@@ -586,7 +555,6 @@ html[data-glassy-theme="light"] body.glassy-page .account-footer > a {
     opacity: 1 !important;
     text-shadow: none !important;
 }
-
 html[data-glassy-theme="light"] body.glassy-page .account-footer > a:hover {
     color: #003b80 !important;
     -webkit-text-fill-color: #003b80 !important;

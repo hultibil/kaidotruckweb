@@ -1,11 +1,4 @@
-/* ============================================================
-   FONTS.CSS
-   Toàn bộ @font-face của "HarmonyOS Sans" (6 độ đậm x thường/nghiêng)
-   File này được style.css và GameCss.css @import vào,
-   nên sửa font ở đây là áp dụng cho toàn bộ website.
-   ============================================================ */
-
-@font-face {
+@font-face {    
     font-family: 'HarmonyOS Sans';
     src: url('fonts/HarmonyOS_Sans_Thin.ttf') format('truetype');
     font-weight: 100;

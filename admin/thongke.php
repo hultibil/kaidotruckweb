@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/baove.php';
 require_once __DIR__ . '/../donhang/trangthai.php';
-
 $now = new DateTimeImmutable();
 $year = filter_input(INPUT_GET, 'year', FILTER_VALIDATE_INT, ['options' => ['min_range' => 2000, 'max_range' => 2100]]);
 $month = filter_input(INPUT_GET, 'month', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 12]]);
@@ -9,8 +8,6 @@ $year = $year ?: (int)$now->format('Y');
 $month = $month ?: (int)$now->format('n');
 $start = sprintf('%04d-%02d-01 00:00:00', $year, $month);
 $end = (new DateTimeImmutable($start))->modify('+1 month')->format('Y-m-d H:i:s');
-
-// Số đơn lập trong tháng, kể cả đơn chuyển trạng thái sau đó.
 $stmt = $conn->prepare("SELECT COUNT(*) AS total,
     SUM(status = 'pending') AS pending,
     SUM(status = 'confirmed') AS confirmed,
@@ -21,15 +18,12 @@ $stmt->bind_param('ss', $start, $end);
 $stmt->execute();
 $created = $stmt->get_result()->fetch_assoc();
 $stmt->close();
-
-// Đơn hoàn thành được ghi nhận vào tháng hoàn thành, không tính đơn hủy.
 $stmt = $conn->prepare("SELECT COUNT(*) AS completed, COALESCE(SUM(total_amount), 0) AS revenue
     FROM orders WHERE status = 'completed' AND updated_at >= ? AND updated_at < ?");
 $stmt->bind_param('ss', $start, $end);
 $stmt->execute();
 $sales = $stmt->get_result()->fetch_assoc();
 $stmt->close();
-
 $stmt = $conn->prepare("SELECT oi.product_id, oi.product_name,
     SUM(oi.quantity) AS quantity, SUM(oi.quantity * oi.unit_price) AS revenue
     FROM order_items oi INNER JOIN orders o ON o.id = oi.order_id
@@ -51,7 +45,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" href="image/kaidoLogomini.png">
     <style>
-        /* === BỐ CỤC CHUNG KIỂU ADMINLTE DÙNG MÀU RIÊNG KAIDO (ĐỒNG BỘ ADMIN.PHP) === */
         * { box-sizing: border-box; }
         body {
             margin: 0;
@@ -62,8 +55,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             display: flex;
             min-height: 100vh;
         }
-
-        /* 1. SIDEBAR TRÁI */
         .admin-sidebar {
             width: 235px;
             flex-shrink: 0;
@@ -74,7 +65,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             flex-shrink: 0;
             z-index: 10;
         }
-
         .admin-sidebar {
         width: 235px;          /* Chiều rộng mặc định khi mới tải trang */
         min-width: 235px;      /* Giới hạn nhỏ nhất khi thu lại */
@@ -83,8 +73,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
         overflow: auto;        /* Bắt buộc phải có overflow để trình duyệt hiển thị tính năng kéo */
         flex-shrink: 0;
 }   
-
-
         .brand-logo-container {
             padding: 20px 15px;
             text-align: center;
@@ -108,7 +96,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             margin-top: 8px;
             letter-spacing: 1px;
         }
-
         .admin-profile {
             padding: 15px 20px;
             display: flex;
@@ -138,7 +125,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             color: #64748b;
             font-size: 12px;
         }
-
         .sidebar-menu {
             padding: 15px 10px;
             flex: 1;
@@ -173,8 +159,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             color: white;
             box-shadow: 0 4px 12px rgba(255, 65, 108, 0.3);
         }
-
-        /* 2. KHU VỰC HIỂN THỊ NỘI DUNG (MAIN DASHBOARD BÊN PHẢI) */
         .admin-main {
             flex: 1;
             display: flex;
@@ -182,7 +166,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             overflow-x: hidden;
             background: #0f172a;
         }
-
         .main-header {
             height: 65px;
             background: #1e293b;
@@ -221,8 +204,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
             margin-bottom: 22px;
         }
-
-        /* === STYLES RIÊNG CHO TRANG THỐNG KÊ (TƯƠNG THÍCH GLASSY) === */
         .muted {
             color: #94a3b8;
             font-size: 14px;
@@ -275,8 +256,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             opacity: 0.9;
             transform: translateY(-1px);
         }
-
-        /* Grid các thẻ KPI thống kê */
         .stat-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -311,8 +290,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
         .stat-card.cancelled strong {
             color: #ef4444;
         }
-
-        /* Bảng dữ liệu chuẩn admin.php */
         table.admin-table {
             width: 100%;
             border-collapse: separate;
@@ -357,16 +334,12 @@ $totalItems = array_sum(array_column($products, 'quantity'));
         .rank-badge.top-1 { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
         .rank-badge.top-2 { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; }
         .rank-badge.top-3 { background: linear-gradient(135deg, #b45309, #92400e); color: #fff; }
-
-        /* Responsive Mobile Layout */
         @media (max-width: 900px) {
             body { flex-direction: column; }
             .admin-sidebar { width: 100%; }
             .main-header { padding: 0 15px; }
             .content-body { padding: 15px; }
         }
-
-        /* Chế độ In / Xuất PDF */
         @media print {
             body.glassy-page, body {
                 background: white !important;
@@ -403,8 +376,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
     <script src="../js/glassy-theme.js"></script>
 </head>
 <body class="glassy-page glassy-native-admin">
-
-    <!-- 1. BÊN TRÁI: SIDEBAR ĐA NHIỆM ĐỒNG BỘ VỚI ADMIN.PHP -->
     <aside class="admin-sidebar no-print">
         <div class="brand-logo-container">
             <a href="../index.php">
@@ -412,7 +383,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             </a>
             <div class="brand-name">KAIDO ADMIN HUB</div>
         </div>
-
         <div class="admin-profile">
             <div class="avatar-circle">
                 <?= strtoupper(substr(h($admin_username ?? 'A'), 0, 1)) ?>
@@ -422,7 +392,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
                 <span>Quản trị viên</span>
             </div>
         </div>
-
         <button type="button" class="glassy-theme-toggle">Chuyển giao diện</button>
         <nav class="sidebar-menu">
             <div class="menu-heading">Bảng Điều Khiển</div>
@@ -431,13 +400,11 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             <a href="admin.php?tab=users">Quản lý Người dùng</a>
             <a href="quanly_tuongthich.php">Tương thích linh kiện</a>
             <a href="admin.php?tab=reviews">Đánh giá sản phẩm</a>
-
             <div class="menu-heading" style="margin-top: 15px;">Thống Kê</div>
             <a href="thongke.php">Báo cáo Tổng quan</a>
             <a href="thongke_doanhthu.php">Thống kê Doanh thu</a>
             <a href="thongke_donhang.php">Thống kê Đơn hàng</a>
             <a href="thongke_banchay.php">Sản phẩm Bán chạy</a>
-
             <div class="menu-heading" style="margin-top: 15px;">Kho &amp; Danh Mục</div>
             <a href="danhmuc.php">Quản lý Danh mục</a>
             <a href="khohang.php">Tồn kho &amp; Cảnh báo</a>
@@ -446,8 +413,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
             <a href="../phan-hoi/adminphanhoi.php">Phản hồi vấn đề hệ thống</a>
         </nav>
     </aside>
-
-    <!-- 2. BÊN PHẢI: KHU VỰC HIỂN THỊ THÔNG TIN CHÍNH -->
     <main class="admin-main">
         <header class="main-header no-print">
             <div class="header-title">
@@ -458,9 +423,7 @@ $totalItems = array_sum(array_column($products, 'quantity'));
                 <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">🚪 Đăng xuất</a>
             </div>
         </header>
-
         <div class="content-body">
-            <!-- Bộ lọc kỳ báo cáo -->
             <div class="card-box">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
                     <div>
@@ -470,7 +433,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
                         </p>
                     </div>
                 </div>
-
                 <form class="toolbar no-print" method="get">
                     <label>
                         Tháng
@@ -488,8 +450,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
                     <button type="button" class="btn-action btn-print" onclick="window.print()">🖨️ In / Lưu PDF</button>
                 </form>
             </div>
-
-            <!-- Các thẻ chỉ số tổng quan (đã tận dụng class .stat-card của glassy.css) -->
             <div class="stat-grid">
                 <div class="stat-card">
                     <span>Đơn tạo trong tháng</span>
@@ -512,8 +472,6 @@ $totalItems = array_sum(array_column($products, 'quantity'));
                     <strong><?= h(tien($sales['revenue'])) ?></strong>
                 </div>
             </div>
-
-            <!-- Bảng Top sản phẩm bán chạy -->
             <div class="card-box">
                 <h2 style="margin:0 0 6px; font-size:20px;">Sản phẩm bán chạy trong tháng</h2>
                 <div style="overflow-x:auto;">
@@ -548,14 +506,12 @@ $totalItems = array_sum(array_column($products, 'quantity'));
                         </tbody>
                     </table>
                 </div>
-
                 <p class="muted" style="margin:18px 0 0; font-size:13px;">
-                    * Ghi chú: Doanh thu là tổng giá trị đơn hoàn thành, chưa trừ chi phí hoặc hoàn tiền. Số đơn tạo và đơn hủy được tính theo ngày tạo đơn; đơn hoàn thành được tính theo ngày cập nhật trạng thái.
+                    Ghi chú: Doanh thu là tổng giá trị đơn hoàn thành, chưa trừ chi phí hoặc hoàn tiền. Số đơn tạo và đơn hủy được tính theo ngày tạo đơn; đơn hoàn thành được tính theo ngày cập nhật trạng thái.
                 </p>
             </div>
         </div>
     </main>
-
 </body>
 <script src="../js/slide.js"></script>
 </html>

@@ -1,14 +1,8 @@
 <?php
-/**
- * danhgia_cho.php - "Đánh giá của tôi": sản phẩm đã giao thành công đang chờ đánh giá
- * (có thể bỏ qua) và các đánh giá đã gửi.
- */
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/danhgia_helper.php';
 
 $uid = rv_require_login();
-
-// Sản phẩm trong các đơn đã giao mà người này chưa đánh giá (mỗi sản phẩm hiện 1 lần, lấy đơn mới nhất)
 $stmt = $conn->prepare(
     "SELECT MAX(o.id) AS order_id, oi.product_id, MAX(oi.product_name) AS product_name,
             MAX(p.image_path) AS image_path, MAX(o.updated_at) AS delivered_at
@@ -28,8 +22,6 @@ while ($row = $res->fetch_assoc()) {
     $pending[] = $row;
 }
 $stmt->close();
-
-// Các đánh giá đã gửi
 $stmt = $conn->prepare(
     "SELECT r.product_id, r.order_id, r.rating, r.comment, r.status, r.created_at,
             p.product_name, p.image_path
@@ -54,7 +46,7 @@ require __DIR__ . '/danhgia_dau.php';
         <div class="account-card rv-card">
             <h2 style="margin-top:0">Chờ đánh giá (<?= count($pending) ?>)</h2>
             <?php if (!$pending): ?>
-                <p class="rv-hint">Bạn không còn sản phẩm nào cần đánh giá. 🎉</p>
+                <p class="rv-hint">Bạn không còn sản phẩm nào cần đánh giá.</p>
             <?php endif; ?>
             <?php foreach ($pending as $p): ?>
                 <div class="rv-row">
@@ -63,11 +55,10 @@ require __DIR__ . '/danhgia_dau.php';
                         <div><strong><?= rv_h($p['product_name']) ?></strong>
                             <div class="rv-hint">Giao thành công: <?= rv_h(date('d/m/Y', strtotime($p['delivered_at']))) ?> · Đơn #<?= (int)$p['order_id'] ?></div></div>
                     </div>
-                    <a class="rv-btn" href="danhgia.php?order_id=<?= (int)$p['order_id'] ?>&amp;product_id=<?= (int)$p['product_id'] ?>">⭐ Đánh giá</a>
+                    <a class="rv-btn" href="danhgia.php?order_id=<?= (int)$p['order_id'] ?>&amp;product_id=<?= (int)$p['product_id'] ?>">Đánh giá</a>
                 </div>
             <?php endforeach; ?>
         </div>
-
         <div class="account-card rv-card">
             <h2 style="margin-top:0">Đánh giá đã gửi (<?= count($mine) ?>)</h2>
             <?php if (!$mine): ?><p class="rv-hint">Bạn chưa gửi đánh giá nào.</p><?php endif; ?>

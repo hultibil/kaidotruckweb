@@ -1,5 +1,4 @@
 <?php
-
 session_start();
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../donhang/trangthai.php';
@@ -26,7 +25,6 @@ try {
     exit;
 } catch (Throwable $e) {
     http_response_code(400);
-
     error_log('Dat hang that bai: ' . $e->getMessage());
     exit('Đặt hàng thất bại. Hãy kiểm tra giỏ hàng, số lượng tồn kho và thử lại. <a href="giohang.php">Quay lại giỏ</a>');
 }

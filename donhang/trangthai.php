@@ -1,14 +1,10 @@
 <?php
-
-// Mã trạng thái dùng trực tiếp giá trị enum của cột orders.status
-// pending | confirmed | shipping | completed | cancelled
 $DS_TRANG_THAI = [
     'pending' => 'Đã xác nhận',
     'confirmed' => 'Đang chuẩn bị hàng',
     'shipping' => 'Đang giao hàng',
     'completed' => 'Đã giao thành công',
 ];
-
 function tenTrangThai(string $ma): string
 {
     global $DS_TRANG_THAI;
@@ -22,7 +18,6 @@ function mauTrangThai(string $ma): string
     ];
     return $mau[$ma] ?? '#555555';
 }
-// Bọc function_exists vì admin/baove.php có thể đã định nghĩa h() trước đó
 if (!function_exists('tien')) {
     function tien($n): string
     {

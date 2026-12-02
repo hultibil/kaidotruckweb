@@ -1,8 +1,6 @@
 <?php
 require_once __DIR__ . '/../admin/baove.php';
-
 $states = ['new' => 'Mới nhận', 'contacted' => 'Đã liên hệ', 'closed' => 'Đã đóng'];
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     admin_csrf_check();
     $id = (int)($_POST['id'] ?? 0);
@@ -16,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: admintuvan.php?status=' . rawurlencode($_GET['status'] ?? 'all') . '&updated=1');
     exit;
 }
-
 $filter = (string)($_GET['status'] ?? 'all');
 if (!isset($states[$filter])) $filter = 'all';
 
@@ -41,7 +38,6 @@ try {
     $tableError = 'Chưa có bảng dữ liệu. Hãy chạy tệp schema.sql trong thư mục tu-van bằng phpMyAdmin.';
 }
 
-// Đếm số đánh giá chưa đọc để hiển thị badge trên sidebar đồng bộ với admin.php
 $rvChuaDoc = 0;
 try {
     $rvChuaDoc = (int)$conn->query('SELECT COUNT(*) AS n FROM product_reviews WHERE is_read = 0')->fetch_assoc()['n'];
@@ -168,8 +164,6 @@ try {
         }
         .content-body { padding: 24px; flex: 1; }
         .card-box { padding: 24px; }
-
-        /* Filter pills & Badges */
         .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
         .filter-bar a {
             padding: 7px 14px;
@@ -246,8 +240,6 @@ try {
     <script src="../js/glassy-theme.js"></script>
 </head>
 <body class="glassy-page glassy-native-admin">
-
-    <!-- 1. BÊN TRÁI: SIDEBAR ĐIỀU HƯỚNG ĐỒNG BỘ -->
     <aside class="admin-sidebar">
         <div class="brand-logo-container">
             <a href="../index.php">
@@ -291,8 +283,6 @@ try {
             <a href="../phan-hoi/adminphanhoi.php">Phản hồi vấn đề hệ thống</a>
         </nav>
     </aside>
-
-    <!-- 2. BÊN PHẢI: NỘI DUNG CHÍNH -->
     <main class="admin-main">
         <header class="main-header">
             <div class="header-title">HỆ THỐNG QUẢN TRỊ KAIDO SHOP</div>
@@ -301,7 +291,6 @@ try {
                 <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">🚪 Đăng xuất</a>
             </div>
         </header>
-
         <div class="content-body">
             <div class="card-box">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: 16px;">
@@ -310,18 +299,15 @@ try {
                         <p class="sub-meta" style="margin:0;">Tiếp nhận và theo dõi các liên hệ cần tư vấn từ khách hàng.</p>
                     </div>
                 </div>
-
                 <div class="filter-bar">
                     <a class="<?= $filter === 'all' ? 'active' : '' ?>" href="admintuvan.php">Tất cả (<?= $counts['all'] ?>)</a>
                     <?php foreach ($states as $key => $label): ?>
                         <a class="<?= $filter === $key ? 'active' : '' ?>" href="admintuvan.php?status=<?= h($key) ?>"><?= h($label) ?> (<?= $counts[$key] ?>)</a>
                     <?php endforeach; ?>
                 </div>
-
                 <?php if (isset($_GET['updated'])): ?>
                     <div class="alert-success" role="status">Đã cập nhật trạng thái yêu cầu tư vấn thành công!</div>
                 <?php endif; ?>
-
                 <?php if ($tableError): ?>
                     <div class="alert-error" role="alert"><?= h($tableError) ?></div>
                 <?php else: ?>
@@ -343,8 +329,8 @@ try {
                                 <tr>
                                     <td>
                                         <strong><?= h($row['full_name']) ?></strong>
-                                        <div class="sub-meta">📞 <?= h($row['phone']) ?></div>
-                                        <div class="sub-meta">✉️ <?= h($row['email']) ?></div>
+                                        <div class="sub-meta"><?= h($row['phone']) ?></div>
+                                        <div class="sub-meta"><?= h($row['email']) ?></div>
                                     </td>
                                     <td class="msg-content">
                                         <strong style="color:var(--accent) !important;"><?= h($row['subject']) ?></strong><br>

@@ -1,10 +1,7 @@
 <?php
-session_start(); // cần cho giỏ hàng (CSRF token)
-// 1. Nhúng file kết nối cơ sở dữ liệu
-require_once '../db.php'; // Điều chỉnh lại đường dẫn file db.php nếu cần (ví dụ: 'db.php')
-require_once '../donhang/trangthai.php'; // dhToken(), h()
-
-// [YÊU THÍCH] Lấy danh sách sản phẩm yêu thích của người đang đăng nhập
+session_start();
+require_once '../db.php';
+require_once '../donhang/trangthai.php';
 $yeuThich = [];
 if (!empty($_SESSION['user_id'])) {
     $uid = (int)$_SESSION['user_id'];
@@ -13,27 +10,18 @@ if (!empty($_SESSION['user_id'])) {
         while ($y = mysqli_fetch_assoc($ys)) $yeuThich[(int)$y['product_id']] = true;
     }
 }
-
-// 2. Lấy tham số category_id và search từ URL (nếu có)
 $category_id = isset($_GET['category_id']) ? (int)$_GET['category_id'] : 0;
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
-
-// 3. Lấy danh sách tất cả Danh mục để tạo các nút bấm
 $cat_sql = "SELECT * FROM categories ORDER BY id ASC";
 $cat_result = mysqli_query($conn, $cat_sql);
-
-// 4. Xây dựng câu truy vấn SQL động dựa vào điều kiện Lọc & Tìm kiếm
 $sql = "SELECT * FROM products WHERE 1=1";
-
 if ($category_id > 0) {
     $sql .= " AND category_id = " . $category_id;
 }
-
 if (!empty($search)) {
     $search_clean = mysqli_real_escape_string($conn, $search);
     $sql .= " AND (product_name LIKE '%$search_clean%' OR description LIKE '%$search_clean%')";
 }
-
 $sql .= " ORDER BY id DESC";
 $result = mysqli_query($conn, $sql);
 ?>
@@ -45,9 +33,7 @@ $result = mysqli_query($conn, $sql);
     <link rel="icon" href="../image/kaidoLogomini.png">
     <title>Kaido Shop</title>
     <link rel="stylesheet" href="../css/shop.css">
-    <!-- CHÚ Ý: CSS RIÊNG CHO THANH LỌC TÌM KIẾM -->
     <style>
-        /* CSS cho Thanh Tìm kiếm và Nút Phân loại */
         .filter-section {
             max-width: 1200px;
             margin: 20px auto;
@@ -57,8 +43,6 @@ $result = mysqli_query($conn, $sql);
             gap: 15px;
             align-items: center;
         }
-
-        /* Ô tìm kiếm */
         .search-box {
             display: flex;
             gap: 10px;
@@ -90,23 +74,18 @@ $result = mysqli_query($conn, $sql);
         .search-box button:hover {
             background: #e64a19;
         }
-
-       /* Hàng nút bấm phân loại - Chuyển sang lướt ngang gọn gàng */
         .category-buttons {
             display: flex;
-            flex-wrap: nowrap; /* Không cho xuống hàng */
+            flex-wrap: nowrap;
             gap: 10px;
-            overflow-x: auto;  /* Cho phép cuộn ngang khi vượt quá màn hình */
+            overflow-x: auto;
             width: 100%;
             max-width: 800px;
-            padding: 8px 5px 12px 5px; /* Thêm padding đáy để không bị sát thanh cuộn */
-            scroll-behavior: smooth; /* Cuộn mượt mà */
-            /* Tùy chỉnh thanh cuộn cho đẹp mắt trên trình duyệt Webkit (Chrome, Safari, Edge) */
-            scrollbar-width: thin; /* Cho Firefox */
+            padding: 8px 5px 12px 5px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
             scrollbar-color: #ff5722 #f1f1f1;
         }
-
-        /* Tùy chỉnh thanh cuộn ngang (Scrollbar) */
         .category-buttons::-webkit-scrollbar {
             height: 6px;
         }
@@ -121,7 +100,6 @@ $result = mysqli_query($conn, $sql);
         .category-buttons::-webkit-scrollbar-thumb:hover {
             background: #e64a19;
         }
-
         .cat-btn {
             padding: 8px 18px;
             background-color: #f1f1f1;
@@ -130,8 +108,8 @@ $result = mysqli_query($conn, $sql);
             border-radius: 20px;
             font-weight: 500;
             border: 1px solid #ccc;
-            white-space: nowrap; /* BẮT BUỘC: Giữ tên danh mục không bị bẻ chữ xuống dòng */
-            flex-shrink: 0;      /* Không cho các nút bị bóp méo chiều rộng */
+            white-space: nowrap;
+            flex-shrink: 0;
             transition: all 0.3s ease;
         }
         .cat-btn:hover, .cat-btn.active {
@@ -139,8 +117,6 @@ $result = mysqli_query($conn, $sql);
             color: #fff;
             border-color: #ff5722;
         }
-
-        /* Nút thêm vào giỏ trên thẻ sản phẩm */
         .add-cart-form { margin-top: 10px; }
         .add-cart-btn {
             padding: 8px 16px;
@@ -153,8 +129,6 @@ $result = mysqli_query($conn, $sql);
             transition: background 0.3s;
         }
         .add-cart-btn:hover { background: #e64a19; }
-
-        /* [YÊU THÍCH] Nút trái tim */
         .fav-form { margin-top: 8px; }
         .fav-btn {
             padding: 7px 16px;
@@ -167,8 +141,6 @@ $result = mysqli_query($conn, $sql);
             transition: all 0.3s;
         }
         .fav-btn:hover, .fav-btn.on { background: #e91e63; color: #fff; }
-
-        /* Thông báo "Người dùng" */
 .user-header-badge {
     background: rgba(0, 0, 0, 0.55); /* Nền đen mờ */
     backdrop-filter: blur(8px); /* Hiệu ứng làm mờ kính mờ */
@@ -183,61 +155,47 @@ $result = mysqli_query($conn, $sql);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     white-space: nowrap;
 }
-
 .user-header-badge strong {
-    color: #ff416c; /* Tô điểm tên user màu hồng cam sáng */
+    color: #ff416c;
     margin-left: 4px;
 }
-
 .user-header-badge.visitor a {
     color: #38bdf8;
     text-decoration: none;
     font-weight: bold;
 }
-
 .user-header-badge.visitor a:hover {
     text-decoration: underline;
 }
     </style>
 <link rel="stylesheet" href="../css/glassy.css">
-<!-- ĐẶT ĐOẠN STYLE NÀY Ở ĐÂY (NẰM DƯỚI CÙNG TRONG <head>) -->
 <script src="../js/glassy-theme.js"></script>
 <script src="../js/shop-actions.js" defer></script>
 </head>
 <body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-
-<!-- TRANG LOADING -->
     <div id="loading">
         <img src="../image/imgload.png">
         <p>Đang tải, gần xong rồi!!<span id="dots">...</span></p>
     </div>
-
-    <!-- THANH MÀU XÁM (Đầu trang - Smart Header: Tự ẩn khi lướt xuống, hiện khi lướt lên) -->
     <div class="header" id="mainHeader">
         <div class="header-left">
             <img class="logo" src="../image/kaidologo.jpg">
             <h2>Cửa hàng linh kiện công nghệ Kaido</h2>
         </div>
         <div class="header-right">
-            <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-
-            <!-- HIỂN THỊ TÊN TÀI KHOẢN HOẶC ĐĂNG NHẬP -->
             <?php if (isset($_SESSION['username'])): ?>
                 <div class="user-header-badge">
-                    <span>👋 Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                    <span>Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
                 </div>
             <?php else: ?>
                 <div class="user-header-badge visitor">
-                    <a href="../Taikhoan/dangnhap.php">🔑 Đăng nhập/ đăng ký</a>
+                    <a href="../Taikhoan/dangnhap.php">Đăng nhập/ đăng ký</a>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-
-    <!-- THANH ĐIỀU HƯỚNG MỚI (Nằm dưới thanh màu xám, không ghim, lướt ngang trên mobile) -->
     <div id="dautrang"> 
         <div class="nav-container">
             <div class="nav-scroll-wrapper">
@@ -265,10 +223,7 @@ $result = mysqli_query($conn, $sql);
             </div>
         </div>
     </div>
-
 <h1>TRUNG TÂM CỬA HÀNG LINH KIỆN & THIẾT BỊ ĐIỆN TỬ</h1>
-
-<!-- KAIDO PROMOTION CAROUSEL -->
 <div class="kaido-carousel">
     <div class="kaido-slides">
         <div class="kaido-slide active">
@@ -307,11 +262,7 @@ $result = mysqli_query($conn, $sql);
         <span class="kaido-dot" onclick="kaidoCurrentSlide(2)"></span>
     </div>
 </div>
-
-
-    <!-- ==================== KHU VỰC TÌM KIẾM & PHÂN LOẠI ==================== -->
     <div class="filter-section">
-        <!-- 1.2 Tìm kiếm sản phẩm -->
         <form action="shop.php#dautrang" method="GET" class="search-box" id="search-form">
             <?php if ($category_id > 0): ?>
                 <input type="hidden" name="category_id" value="<?php echo $category_id; ?>">
@@ -319,15 +270,10 @@ $result = mysqli_query($conn, $sql);
             <input type="text" name="search" placeholder="Nhập tên sản phẩm cần tìm..." value="<?php echo htmlspecialchars($search); ?>">
             <button type="submit">Tìm kiếm</button>
         </form>
-
-        <!-- 1.2 Phân loại sản phẩm -->
         <div class="category-buttons" id="cat-buttons">
-            <!-- Nút Tất cả -->
             <a href="shop.php#dautrang" class="cat-btn <?php echo ($category_id == 0) ? 'active' : ''; ?>">
                 Tất cả
             </a>
-
-            <!-- Lấy các danh mục từ bảng categories -->
             <?php if ($cat_result && mysqli_num_rows($cat_result) > 0): ?>
                 <?php while ($cat = mysqli_fetch_assoc($cat_result)): ?>
                     <a href="shop.php?category_id=<?php echo $cat['id']; ?><?php echo !empty($search) ? '&search='.urlencode($search) : ''; ?>#dautrang" 
@@ -338,7 +284,6 @@ $result = mysqli_query($conn, $sql);
             <?php endif; ?>
         </div>
     </div>
-
     <h3 class="text" id="shop-title">
         <?php 
         if (!empty($search)) {
@@ -348,7 +293,6 @@ $result = mysqli_query($conn, $sql);
         }
         ?>
     </h3>
-
     <div class="shop-list" id="shop-list">
         <?php
 if ($result && mysqli_num_rows($result) > 0):
@@ -445,11 +389,10 @@ else:
         }, 500);
     });
     </script>
-</div><!-- glassy-content -->
+</div>
 </body>
 <script src="../js/slide.js"></script>
 <script>
-/* [AJAX] Tìm kiếm / lọc danh mục không tải lại trang */
 (function () {
     const form = document.getElementById('search-form');
     const cats = document.getElementById('cat-buttons');
@@ -457,7 +400,6 @@ else:
     const title = document.getElementById('shop-title');
     if (!form || !cats || !list || !title) return;
     let ctl = null;
-
     function syncCategoryInput(catId) {
         let hid = form.querySelector('input[name="category_id"]');
         if (catId) {
@@ -465,7 +407,6 @@ else:
             hid.value = catId;
         } else if (hid) { hid.remove(); }
     }
-
     function loadShop(url, push) {
         if (ctl) ctl.abort();
         ctl = new AbortController();
@@ -490,7 +431,6 @@ else:
                 location.href = url; // lỗi thì quay về cách tải trang bình thường
             });
     }
-
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         const u = new URL(form.getAttribute('action'), location.href);
@@ -498,7 +438,6 @@ else:
         new FormData(form).forEach((v, k) => { if (String(v).trim() !== '') u.searchParams.set(k, String(v).trim()); });
         loadShop(u.toString(), true);
     });
-
     cats.addEventListener('click', function (e) {
         const a = e.target.closest('a.cat-btn');
         if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
@@ -507,21 +446,16 @@ else:
         u.hash = '';
         loadShop(u.toString(), true);
     });
-
     window.addEventListener('popstate', function () { loadShop(location.href, false); });
 })();
 </script>
 <script>
 document.addEventListener('submit', function(e) {
     let form = e.target;
-    
-    // Kiểm tra nếu là form thêm vào giỏ hàng
     if (form.action && form.action.includes('them_gio.php')) {
         e.preventDefault(); //chặn load
-        
         let formData = new FormData(form);
         formData.append('ajax', '1');
-        
         fetch(form.action, {
             method: 'POST',
             body: formData,
@@ -539,7 +473,6 @@ document.addEventListener('submit', function(e) {
                 noticeArea.style.cssText = 'margin: 10px 0; padding: 10px 15px; border-radius: 6px; font-weight: 500; transition: all 0.3s;';
                 form.parentNode.insertBefore(noticeArea, form); // Chèn ngay trước form sản phẩm đó
             }
-
             if (data.ok) {
                 noticeArea.style.background = '#e6f4ea';
                 noticeArea.style.color = '#137333';
@@ -551,8 +484,6 @@ document.addEventListener('submit', function(e) {
                 noticeArea.style.border = '1px solid #fad2d2';
                 noticeArea.innerText = data.message;
             }
-
-            // Tự ẩn thông báo sau 3 giây
             setTimeout(() => {
                 noticeArea.innerText = '';
                 noticeArea.style.background = 'transparent';

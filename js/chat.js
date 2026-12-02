@@ -1,54 +1,29 @@
 function sendMessage() {
-
     const input = document.getElementById("question");
-
     const question = input.value.trim();
-
     if (question === "") {
         return;
     }
-
     askQuestion(question);
-
     input.value = "";
 }
-
-
 function kaidoRuleAnswer(question) {
-
-    // Chuyển câu hỏi thành chữ thường
     const q = question.toLowerCase();
-
-
     let answer = "";
-
-
-
-    // =========================
-    // THÔNG TIN CHUNG VỀ KAIDO
-    // =========================
-
     if (
         q.includes("kaido là gì") ||
         q.includes("kaido la gi") ||
         q.includes("kaido")
     ) {
-
         answer =
             "KAIDO là thương hiệu mini được đặt tên bởi Quốc Cường, Nhật Tiến nghĩ ra và thành lập vào tháng 6 năm 2025. Chuyên chế tạo các mẫu xe RC và các dự án điện tử với chi phí hợp lý. " +
             "Website hiện tại giới thiệu lịch sử của các phiên bản mẫu xe và dự án của CLB từ trước đến nay nhưng hiện tại chưa có dự án nào khác ở mục Sản phẩm thủ công.";
 
     }
-
-    // =========================
-    // XE CÔNG NÔNG
-    // =========================
-
     else if (
         q.includes("công nông") ||
         q.includes("cong nong")
     ) {
-
         answer =
             "Xe công nông là dự án xe đầu tiên của KAIDO. " +
             "Xe có kết cấu đơn giản, dễ sửa chữa và có khả năng chở hàng. " +
@@ -57,12 +32,6 @@ function kaidoRuleAnswer(question) {
             "Nhưng tại giai đoạn đó chỉ có công tắc và mạch sạc đơn giãn, không có điều khiển từ xa.";
 
     }
-
-
-    // =========================
-    // XE CAMERA
-    // =========================
-
     else if (
         q.includes("camera")
     ) {
@@ -74,13 +43,6 @@ function kaidoRuleAnswer(question) {
             "Với lại chỉ điều khiển được lên xuống nên về khoảng cơ động không được tốt.";
 
     }
-
-
-    // =========================
-    // V5
-    // Đặt trước V1 để tránh nhầm
-    // =========================
-
     else if (
         q.includes("v5") ||
         q.includes("v 5")
@@ -93,12 +55,6 @@ function kaidoRuleAnswer(question) {
             "Đây là phiên bản xe tải mạnh mẽ nhất của KAIDO.";
 
     }
-
-
-    // =========================
-    // V4
-    // =========================
-
     else if (
         q.includes("v4") ||
         q.includes("v 4") ||
@@ -113,12 +69,6 @@ function kaidoRuleAnswer(question) {
             "Nhược điểm tiếp theo là vỏ bằng carton do hướng về tiết kiệm chi phí và tái chế môi trường nên khi nước và lửa tiếp xúc có thể sẽ hư hại phần vỏ ngoài nghiêm trọng. Bạn có thể thiết kế phần vỏ này cho cứng cáp hơn.";
 
     }
-
-
-    // =========================
-    // V3
-    // =========================
-
     else if (
         q.includes("v3") ||
         q.includes("v 3")
@@ -131,19 +81,12 @@ function kaidoRuleAnswer(question) {
             "Nhưng nhược điểm là vỏ bằng carton do hướng về tiết kiệm chi phí và tái chế môi trường nên khi nước và lửa tiếp xúc có thể sẽ hư hại phần vỏ ngoài nghiêm trọng. Bạn có thể thiết kế phần vỏ này cho cứng cáp hơn.";
 
     }
-
-
-    // =========================
-    // V2
-    // =========================
-
     else if (
         q.includes("v2") ||
         q.includes("v 2") ||
         q.includes("đầu kéo") ||
         q.includes("dau keo")
     ) {
-
         answer =
             "Xe tải V2 là xe có cấu hình cơ bản đầy đủ nhất với xe RC nhờ bánh xe chắc chắn hơn và ngoại hình được nâng cấp so với bản đầu." +
             "Xe có rơ-moóc gắn phía sau với khớp nối được làm thủ công rất chắc chắn. " +
@@ -151,48 +94,28 @@ function kaidoRuleAnswer(question) {
             "Nhược điểm là pin chỉ có 800Mah cho ra thời lượng sử dụng thấp và sạc rất chậm đạt mức thấp.";
 
     }
-
-
-    // =========================
-    // V1
-    // =========================
-
     else if (
         q.includes("v1") ||
         q.includes("v 1")
     ) {
-
         answer =
             "Xe tải V1 là mẫu xe tải đầu tiên có điều khiển từ xa với sóng 2.4Ghz đầu tiên của KAIDO. " +
             "Xe có thể điều khiển tiến, lùi, trái và phải. " +
             "Đây là nền móng để phát triển các mẫu xe sau này. " +
             "Ngoại hình được làm thành xe tải và nâng cấp thêm thùng đỏ nhưng bánh xe phải tự chế. " +
             "Pin chỉ 500mah, sạc chậm vì số lượng pin không có nhiều vào thời điểm đó nên chỉ sử dụng pin chất lượng kém để có thể thử vận hành.";
-
     }
-
-
-    // =========================
-    // XE ĐỊA HÌNH
-    // =========================
 
     else if (
         q.includes("địa hình") ||
         q.includes("dia hinh")
     ) {
-
         answer =
             "Xe địa hình được thiết kế để hoạt động trên nhiều địa hình khó khăn, " +
             "với gầm cao và bánh xe lớn. Ngoại hình được làm bằng gỗ phủ ẩm và mạch điện được phủ ẩm đầy đủ nên hoạt động trên nhiều điều kiện rất tốt. Xe sử dụng motor 180 giảm tốc quay cực nhanh mô men rất lớn, " +
             "Mạch điều khiển 4 kênh và driver L298N chạy ở điện áp 2s từ pin. Và pin có thể dễ dàng thay thế với 2 viên. Đồng thời có đèn trắng đằng trước dùng phát sáng như trên xe thật.";
 
     }
-
-
-    // =========================
-    // DANH SÁCH XE
-    // =========================
-
     else if (
         q.includes("những xe nào") ||
         q.includes("co nhung xe nao") ||
@@ -210,9 +133,6 @@ function kaidoRuleAnswer(question) {
             "xe địa hình và xe tải V5. Nếu bạn có câu hỏi về sản phẩm khác thì hiện tại là chưa có sản phẩm nào được giới thiệu từ Kaido.";
 
     }
-
-
-    /*Chào hỏi cơ bản*/
     else if (
         q.includes("xin chào") ||
         q.includes("xin chao") ||
@@ -235,7 +155,6 @@ function kaidoRuleAnswer(question) {
         "Xin chào bạn, mình có thể giúp gì cho bạn"+
         ". Mình có thể giúp bạn điều gì"
     }
-
     else if (
         q.includes("bai") ||
         q.includes("bye") ||
@@ -249,7 +168,6 @@ function kaidoRuleAnswer(question) {
         answer =
         "Tạm biệt bạn! Chúc bạn một ngày tốt lành"
     }
-
     else if (
         q.includes("bạn giúp mình những gì?") ||
         q.includes("ban co the giup duoc gi") ||
@@ -265,7 +183,6 @@ function kaidoRuleAnswer(question) {
         answer =
         "Mình có thể giúp bạn biết thông tin về thương hiệu Kaido và sản phẩm khác của Kaido."
     }
-
     else if (
         q.includes("gay") ||
         q.includes("mày gay") ||
@@ -274,77 +191,38 @@ function kaidoRuleAnswer(question) {
         answer =
         "Bạn đừng nói mình thế, mình thằng tấp như cây thước 30cm."
     }
-
-    // KHÔNG BIẾT
-    // =========================
-
     else {
-
         answer =
             "Mình xin lỗi vì mình không hiểu lời bạn nhắn mà bạn đã nhập và mình không tìm thấy thông tin này trong dữ liệu KAIDO." +
             "Bạn có thể thử hỏi về xe V1, V2, V3, V4, V5, xe camera, " +
             "xe công nông hoặc xe địa hình nhé! Mình có thể mình sẽ giúp ích được cho bạn.";
     }
-
     return answer;
 }
-
-
 function askQuestion(question) {
-
     const chat = document.getElementById("chat");
-
-    // Hiện câu hỏi của người dùng
     const userMessage = document.createElement("div");
-
     userMessage.className = "user-message";
-
     userMessage.textContent = question;
-
     chat.appendChild(userMessage);
-
     const answer = kaidoRuleAnswer(question);
-
-
-    // =========================
-    // HIỆN CÂU TRẢ LỜI
-    // =========================
-
     const aiMessage = document.createElement("div");
-
     aiMessage.className = "ai-message";
-
     aiMessage.innerHTML =
         "<b>KAIDO AI</b><p>" + answer + "</p>";
-
     chat.appendChild(aiMessage);
-
-
-    // Tự cuộn xuống cuối
     chat.scrollTop = chat.scrollHeight;
 }
-
-
 function showQuestions() {
-
     const questions = document.getElementById("questions");
-
     if (questions.style.display === "flex") {
-
         questions.style.display = "none";
-
     } else {
-
         questions.style.display = "flex";
-
     }
 }
-
-
 function clearChat() {
-
     const chat = document.getElementById("chat");
-
     chat.innerHTML =
         `
         <div class="ai-message">
@@ -352,5 +230,4 @@ function clearChat() {
             <p>Đã xóa lịch sử chat! Bạn có thể tiếp tục trò chuyện bằng cách nhấn vào thanh chat hoặc nhấn vào nút câu hỏi đề xuất.</p>
         </div>
         `;
-
 }

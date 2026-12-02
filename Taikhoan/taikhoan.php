@@ -132,49 +132,41 @@ if (isset($_SESSION['user_id'])) {
                 <button><a href="lichsu_gui.php" style="color: inherit; text-decoration: none;">Lịch sử tư vấn &amp; phản hồi</a></button>
             </div>
         </div>
-
         <div class="account-footer">
             <a href="../index.php">← Trở về trang tổng quan</a>
             <a href="xoataikhoan.php">Xóa tài khoản</a>
             <a href="dangxuat.php">Đăng xuất</a>
         </div>
     </div>
-    <!--SCRIPT CHUYỂN ĐỔI GIAO DIỆN SÁNG/TỐI-->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const savedTheme = localStorage.getItem("kaido_theme");
             const themeBtn = document.getElementById("themeToggle");
-
             if (savedTheme === "light") {
                 document.body.classList.add("light-mode");
-                if (themeBtn) themeBtn.innerHTML = "☀️ Light";
+                if (themeBtn) themeBtn.innerHTML = "Light";
             } else {
                 document.body.classList.remove("light-mode");
-                if (themeBtn) themeBtn.innerHTML = "🌙 Dark";
+                if (themeBtn) themeBtn.innerHTML = "Dark";
             }
         });
-
         function toggleTheme() {
             const body = document.body;
             const themeBtn = document.getElementById("themeToggle");
-
             body.classList.toggle("light-mode");
-
             if (body.classList.contains("light-mode")) {
                 localStorage.setItem("kaido_theme", "light");
-                if (themeBtn) themeBtn.innerHTML = "☀️ Light";
+                if (themeBtn) themeBtn.innerHTML = "Light";
             } else {
                 localStorage.setItem("kaido_theme", "dark");
-                if (themeBtn) themeBtn.innerHTML = "🌙 Dark";
+                if (themeBtn) themeBtn.innerHTML = "Dark";
             }
         }
     </script>
-</div><!-- glassy-content -->
+</div>
 </body>
 </html>
-
 <?php 
-// KẾT THÚC KHỐI IF: Dấu đóng ngoặc nhọn này ứng với `if (isset($_SESSION['user_id']))`
 } else {
 ?>
 <!DOCTYPE html>
@@ -203,18 +195,15 @@ if (isset($_SESSION['user_id'])) {
             opacity: 0;
             transition: top 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.5s ease;
         }
-
         .kaido-top-notification.show {
             top: 25px; 
             opacity: 1;
         }
-
         .kaido-top-notification p {
             margin: 0;
             font-size: 14px;
             color: #d1d5db;
         }
-
         .kaido-top-notification a.login-quick-btn {
             background: linear-gradient(to right, #ff416c, #ff4b2b);
             color: white;
@@ -225,7 +214,6 @@ if (isset($_SESSION['user_id'])) {
             text-decoration: none;
             white-space: nowrap;
         }
-
         @media (max-width: 768px) {
             .kaido-top-notification {
                 top: -100px;
@@ -250,17 +238,15 @@ if (isset($_SESSION['user_id'])) {
             notif.className = 'kaido-top-notification';
             notif.innerHTML = `
                 <div>
-                    <p><strong>⚠️ Thông báo</strong></p>
+                    <p><strong>Thông báo</strong></p>
                     <p>Bạn chưa đăng nhập tài khoản!</p>
                 </div>
                 <a href="../Taikhoan/dangnhap.php" class="login-quick-btn">Đăng nhập</a>
             `;
             document.body.appendChild(notif);
-
             setTimeout(() => {
                 notif.classList.add('show');
             }, 100);
-
             setTimeout(() => {
                 notif.style.opacity = '0';
                 notif.style.top = '-100px';
@@ -270,7 +256,6 @@ if (isset($_SESSION['user_id'])) {
             }, 5000);
         });
     </script>
-
    <div class="thongtinweb">
     <h4 class="text">Bạn đang ở cuối trang.</h4>
 <div class="footer">
@@ -307,8 +292,7 @@ setInterval(capNhatGio, 1000);
 </script>
     <p class="date">Cập nhật trang web lần cuối: 29/09/2026</p>
 </div>
-
-</div><!-- glassy-content -->
+            </div>
 </body>
 </html>
 <?php

@@ -1,19 +1,11 @@
-/* ============================================================
-   SHOP.CSS - Giao diện cửa hàng Kaido
-   Phong cách đồng bộ với style.css (Theme tối #111827 & Gradients)
-   ============================================================ */
-
-/* Import dùng chung: font chữ + header/menu điều hướng (nav.css gồm
-   cả phần responsive riêng cho header, không cần viết lại ở đây) */
 @import url('fonts.css');
 @import url('nav.css');
-@import url('darklight.css'); /* Dùng chung cho tất cả các trang, không cần copy lặp lại */
-@import url('nutdangnhap.css'); /* Dùng chung cho tất cả các trang, không cần copy lặp lại */
-@import url('footer.css'); /* Dùng chung cho tất cả các trang, không cần copy lặp lại */
+@import url('darklight.css');
+@import url('nutdangnhap.css');
+@import url('footer.css');
 html {
     scroll-behavior: smooth;
 }
-
 body {
     padding: 20px 20px 40px 20px;
     background: #111827;
@@ -21,8 +13,6 @@ body {
     font-family: 'HarmonyOS Sans', sans-serif;
     margin: 0;
 }
-
-/* ==================== 0. LOADING SCREEN ==================== */
 #loading {
     position: fixed;
     top: 0;
@@ -54,8 +44,6 @@ body {
     50%  { transform: scale(1.1); opacity: 1; }
     100% { transform: scale(1.0); opacity: 0.7; }
 }
-
-/* ==================== 1. TIÊU ĐỀ SHOP (H1) ==================== */
 h1 {
     background: linear-gradient(90deg, silver, white, black, silver);
     background-size: 400% 400%;
@@ -74,14 +62,11 @@ h1 {
         -2px  2px 0 #000,
          2px  2px 0 #000;
 }
-
 @keyframes RGB {
     0%   { background-position: 0% 50%; }
     50%  { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
-
-/* ==================== 2. MÔ ĐỦN PHÂN LOẠI (.categories) ==================== */
 .categories {
     display: flex;
     flex-wrap: wrap;
@@ -93,7 +78,6 @@ h1 {
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
-
 .categories a {
     color: white;
     text-decoration: none;
@@ -104,14 +88,11 @@ h1 {
     transition: all 0.3s ease;
     display: inline-block;
 }
-
 .categories a:hover {
     background: linear-gradient(to right, #000000, #808080);
     transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
-
-/* ==================== 3. CÁC FORM TÌM KIẾM & LỌC GIÁ ==================== */
 form {
     display: flex;
     justify-content: center;
@@ -120,7 +101,6 @@ form {
     margin-bottom: 20px;
     flex-wrap: wrap;
 }
-
 form input[type="text"],
 form input[type="number"] {
     padding: 10px 15px;
@@ -133,13 +113,11 @@ form input[type="number"] {
     transition: all 0.3s ease;
     min-width: 180px;
 }
-
 form input[type="text"]:focus,
 form input[type="number"]:focus {
     border-color: #ff416c;
     box-shadow: 0 0 8px rgba(255, 65, 108, 0.5);
 }
-
 form button {
     padding: 10px 20px;
     border: none;
@@ -151,25 +129,16 @@ form button {
     cursor: pointer;
     transition: all 0.3s ease;
 }
-
 form button:hover {
     background: linear-gradient(to right, #000000, #808080);
     transform: translateY(-2px);
 }
-
-/* ==================== 4. DANH SÁCH SẢN PHẨM (.shop-list) ====================
-   Cố định đúng 4 cột trên desktop. Grid tự động xuống hàng mới khi thêm
-   sản phẩm - không cần sửa gì ở HTML cả, cứ thêm <article class="product-card">
-   mới vào trong .shop-list là nó tự xếp vào cột trống tiếp theo, đủ 4 cái
-   thì tự xuống hàng dưới.
-   ============================================================= */
 .shop-list {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
     margin-top: 30px;
 }
-
 .no-image {
     display: flex;
     align-items: center;
@@ -185,8 +154,6 @@ form button:hover {
     padding: 20px;
     box-sizing: border-box;
 }
-
-/* ==================== 5. THẺ SẢN PHẨM (.product-card) ==================== */
 .product-card {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -198,14 +165,12 @@ form button:hover {
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
-
 .product-card:hover {
     background: rgba(255, 255, 255, 0.09);
     transform: translateY(-5px);
     box-shadow: 0 8px 25px rgba(255, 65, 108, 0.25);
     border-color: rgba(255, 65, 108, 0.4);
 }
-
 .product-card h2 {
     color: #00c6ff;
     font-size: 20px;
@@ -213,19 +178,16 @@ form button:hover {
     margin-bottom: 10px;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
 }
-
 .product-card p {
     font-size: 14px;
     color: #d1d5db;
     margin: 6px 0;
     line-height: 1.5;
 }
-
 .product-card p strong {
     color: #ff416c;
     font-size: 16px;
 }
-
 .product-card a {
     display: inline-block;
     text-align: center;
@@ -238,65 +200,35 @@ form button:hover {
     border-radius: 8px;
     transition: all 0.3s ease;
 }
-
 .product-card a:hover {
     background: linear-gradient(to right, #000000, #808080);
 }
-
-/* ==================== 5.1 ẢNH SẢN PHẨM ==================== */
-
 .product-image {
     width: 100%;
     height: 220px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     overflow: hidden;
-
     border-radius: 12px;
     margin-bottom: 15px;
-
     background: rgba(0, 0, 0, 0.25);
 }
-
 .product-image img {
     width: 100%;
     height: 100%;
-
     object-fit: contain;
-
     display: block;
-
     transition: transform 0.3s ease;
 }
-
 .product-card:hover .product-image img {
     transform: scale(1.05);
 }
-
-
-/* ==================== 6. RESPONSIVE / MOBILE ====================
-   Ghi chú chung: header/menu (7 nút) đã responsive riêng trong
-   nav.css ở breakpoint 900px - không viết lại ở đây.
-   Lưới sản phẩm (.shop-list) giờ cố định số cột theo từng breakpoint
-   (xem mục 4 phía trên để biết vì sao không dùng auto-fill nữa):
-     - Mặc định (desktop rộng) -> 4 cột
-     - max-width: 1100px -> 3 cột  (laptop nhỏ / tablet ngang)
-     - max-width: 768px  -> 2 cột  (tablet đứng / điện thoại ngang)
-     - max-width: 480px  -> 1 cột  (điện thoại đứng)
-   Các mốc 900px/768px/480px còn lại lo phần padding, cỡ chữ H1, form...
-   ================================================================= */
-
-/* ---- 6.1 Tablet (<= 900px): thu gọn padding/tiêu đề, chưa đổi layout lưới ---- */
-
 @media (min-width: 901px) {
     body {
         padding-top: 90px; 
     }
 }
-
 @media (max-width: 900px) {
     body {
         padding: 110px 15px 30px 15px;
@@ -307,52 +239,36 @@ form button:hover {
         padding: 18px;
     }
 }
-
-/* ---- 6.1.1 Laptop nhỏ/tablet ngang (<= 1100px): giảm từ 4 xuống 3 cột
-   để mỗi thẻ sản phẩm không bị bóp quá chật ---- */
 @media (max-width: 1100px) {
     .shop-list {
         grid-template-columns: repeat(3, 1fr);
     }
 }
-
-/* ---- 6.2 Tablet đứng / điện thoại ngang (<= 768px): lưới sản phẩm 2 cột ---- */
 @media (max-width: 768px) {
-
     body {
         padding: 100px 10px 30px 10px;
     }
-
     h1 {
         font-size: 26px;
         padding: 15px;
     }
-
     form {
         flex-direction: column;
         width: 100%;
     }
-
     form input[type="text"],
     form input[type="number"],
     form button {
         width: 100%;
         box-sizing: border-box;
     }
-
-    /* Ép lưới sản phẩm về đúng 2 cột (thay vì để auto-fill tự quyết định) */
     .shop-list {
         grid-template-columns: repeat(2, 1fr);
     }
-
     .product-image {
         height: 200px;
     }
 }
-
-/*14 đã ở foooter.css*/
-
-/* ==================== 15. NÚT QUAY LẠI ĐẦU TRANG ==================== */
 .quaylai {
     position: fixed;
     bottom: 10px;
@@ -372,9 +288,6 @@ form button:hover {
 .quaylai:hover {
     background: linear-gradient(to right, #000000, #808080);
 }
-
-/* ==================== 16. KAIDO CAROUSEL ==================== */
-
 .kaido-carousel {
     position: relative;
     width: 100%;
@@ -386,12 +299,10 @@ form button:hover {
     background: #111827;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
-
 .kaido-slides {
     width: 100%;
     height: 100%;
 }
-
 .kaido-slide {
     position: absolute;
     inset: 0;
@@ -399,19 +310,15 @@ form button:hover {
     visibility: hidden;
     transition: opacity 0.7s ease;
 }
-
 .kaido-slide.active {
     opacity: 1;
     visibility: visible;
 }
-
 .kaido-slide img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-
-/* Lớp tối phủ lên ảnh */
 .kaido-slide::after {
     content: "";
     position: absolute;
@@ -423,8 +330,6 @@ form button:hover {
         rgba(0, 0, 0, 0.05)
     );
 }
-
-/* Nội dung banner */
 .kaido-banner-content {
     position: absolute;
     z-index: 2;
@@ -434,7 +339,6 @@ form button:hover {
     max-width: 600px;
     color: white;
 }
-
 .kaido-banner-content span {
     display: inline-block;
     margin-bottom: 8px;
@@ -444,19 +348,16 @@ form button:hover {
     font-size: 13px;
     letter-spacing: 2px;
 }
-
 .kaido-banner-content h2 {
     margin: 5px 0 12px;
     font-size: 38px;
     font-weight: 800;
 }
-
 .kaido-banner-content p {
     margin-bottom: 20px;
     font-size: 16px;
     color: #e5e7eb;
 }
-
 .kaido-banner-content a {
     display: inline-block;
     padding: 11px 22px;
@@ -467,49 +368,36 @@ form button:hover {
     font-weight: 700;
     transition: 0.25s;
 }
-
 .kaido-banner-content a:hover {
     transform: translateY(-2px);
     background: #e5e7eb;
 }
-
-/* Nút trái phải */
 .kaido-prev,
 .kaido-next {
     position: absolute;
     z-index: 3;
     top: 50%;
     transform: translateY(-50%);
-
     width: 45px;
     height: 45px;
-
     border: none;
     border-radius: 50%;
-
     background: rgba(0, 0, 0, 0.45);
     color: white;
-
     font-size: 20px;
     cursor: pointer;
-
     transition: 0.25s;
 }
-
 .kaido-prev {
     left: 18px;
 }
-
 .kaido-next {
     right: 18px;
 }
-
 .kaido-prev:hover,
 .kaido-next:hover {
     background: rgba(255, 255, 255, 0.25);
 }
-
-/* Dots */
 .kaido-dots {
     position: absolute;
     z-index: 3;
@@ -520,7 +408,6 @@ form button:hover {
     display: flex;
     gap: 8px;
 }
-
 .kaido-dot {
     width: 9px;
     height: 9px;
@@ -529,71 +416,48 @@ form button:hover {
     cursor: pointer;
     transition: 0.25s;
 }
-
 .kaido-dot.active {
     width: 25px;
     border-radius: 10px;
     background: white;
 }
-
-/* ---- 6.3 Điện thoại đứng (<= 480px): lưới sản phẩm 1 cột ---- */
 @media (max-width: 480px) {
-
-    /* Ép lưới sản phẩm về đúng 1 cột - 2 cột ở màn hình quá hẹp sẽ làm
-       ảnh/chữ trong product-card bị bóp lại, khó đọc */
     .shop-list {
         grid-template-columns: 1fr;
     }
-
     .product-image {
         height: 220px;
     }
-
     .categories a {
         font-size: 13px;
         padding: 7px 14px;
     }
-
     .footer {
         padding: 20px 15px;
         text-align: center;
     }
 }
-
-/* Mobile */
 @media (max-width: 700px) {
-
     .kaido-carousel {
         height: 300px;
         border-radius: 12px;
     }
-
     .kaido-banner-content {
         left: 6%;
         right: 6%;
     }
-
     .kaido-banner-content h2 {
         font-size: 24px;
     }
-
     .kaido-banner-content p {
         font-size: 13px;
     }
-
     .kaido-prev,
     .kaido-next {
         width: 38px;
         height: 38px;
     }
 }
-
-
-/* ==================== 7. NÚT CHUYỂN HƯỚNG (.chuyentiep) ====================
-   Rule này cũng có mặt y hệt trong style.css (dùng ở các trang khác).
-   Giữ lặp lại ở đây để shop.html không phải phụ thuộc thêm vào style.css.
-   Nếu sau này đổi giao diện nút này, nhớ sửa ở CẢ 2 chỗ (shop.css và style.css).
-   ============================================================= */
 .chuyentiep {
     text-align: center;
     margin-top: 20px;
@@ -611,51 +475,39 @@ form button:hover {
 .chuyentiep a:hover {
     background: linear-gradient(to right, #000000, #808080);
 }
-
-/* ============================================================
-   LIGHT MODE CHO SHOP.PHP
-   ============================================================ */
 body.light-mode {
     background-color: #f8fafc !important;
     color: #0f172a !important;
 }
-
 body.light-mode .product-card {
     background: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
 }
-
 body.light-mode .product-card h2 {
     color: #0284c7 !important;
     text-shadow: none !important;
 }
-
 body.light-mode .product-card p {
     color: #334155 !important; /* Đảm bảo phần mô tả và tình trạng sản phẩm hiển thị màu tối rõ nét */
 }
-
 body.light-mode .product-card p strong {
     color: #e11d48 !important; /* Màu giá tiền nổi bật */
 }
-
 body.light-mode .categories {
     background: rgba(0, 0, 0, 0.04);
     border: 1px solid #cbd5e1;
 }
-
 body.light-mode .filter-section input[type="text"],
 body.light-mode form input[type="text"] {
     background-color: #ffffff !important;
     color: #0f172a !important;
     border: 1px solid #cbd5e1 !important;
 }
-
 body.light-mode .thongtinweb {
     background: rgba(0, 0, 0, 0.04);
     color: #334155;
 }
-
 body.light-mode .thongtinweb a {
     color: #0284c7 !important;
 }

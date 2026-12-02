@@ -1,9 +1,8 @@
 <?php
-session_start(); // Bắt đầu session để quản lý đăng nhập
-require_once __DIR__ . '/donhang/trangthai.php'; // dhToken() cho nút "+ Giỏ" trong chat AI
+session_start();
+require_once __DIR__ . '/donhang/trangthai.php';
 if (empty($_SESSION['ai_csrf'])) { $_SESSION['ai_csrf'] = bin2hex(random_bytes(32)); }
 ?>
-
 <!DOCTYPE html>
 <html>
     <head>
@@ -15,7 +14,6 @@ if (empty($_SESSION['ai_csrf'])) { $_SESSION['ai_csrf'] = bin2hex(random_bytes(3
     <link rel="stylesheet" href="css/glassy.css">
 <script src="js/glassy-theme.js"></script>
 <style>
-/* [AI] Thẻ sản phẩm trong chatbox */
 .chatbox .ai-text{white-space:pre-wrap;word-break:break-word}
 .chatbox .ai-cards{display:grid;gap:8px;margin-top:10px}
 .chatbox .ai-card{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(128,160,200,.35)}
@@ -42,31 +40,23 @@ html body.glassy-page .chatbox .ai-btn-main{color:#fff!important;-webkit-text-fi
         <img src="image/imgload.png">
         <p>Đang tải, gần xong rồi!!<span id="dots">...</span></p>
     </div>
-
-    <!-- THANH MÀU XÁM (Đầu trang - Smart Header: Tự ẩn khi lướt xuống, hiện khi lướt lên) -->
     <div class="header" id="mainHeader">
         <div class="header-left">
             <img class="logo" src="image/kaidologo.jpg">
             <h2>Trò chuyện</h2>
         </div>
         <div class="header-right">
-            <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-
-            <!-- HIỂN THỊ TÊN TÀI KHOẢN HOẶC ĐĂNG NHẬP -->
             <?php if (isset($_SESSION['username'])): ?>
                 <div class="user-header-badge">
-                    <span>👋 Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                    <span>Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
                 </div>
             <?php else: ?>
                 <div class="user-header-badge visitor">
-                    <a href="Taikhoan/dangnhap.php">🔑 Đăng nhập/ đăng ký</a>
+                    <a href="Taikhoan/dangnhap.php">Đăng nhập/ đăng ký</a>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-
-    <!-- THANH ĐIỀU HƯỚNG MỚI (Nằm dưới thanh màu xám, không ghim, lướt ngang trên mobile) -->
     <div id="dautrang"> 
     <div class="nav-container">
         <div class="nav-scroll-wrapper">
@@ -93,10 +83,8 @@ html body.glassy-page .chatbox .ai-btn-main{color:#fff!important;-webkit-text-fi
             </div>
         </div>
     </div>
-
     </div>
     <h3 class="text">Trò chuyện</h3>
-<!--Tro chuyen-->
 <div class="chatbox">
         <div class="chat" id="chat">
             <div class="ai-message">
@@ -109,76 +97,55 @@ html body.glassy-page .chatbox .ai-btn-main{color:#fff!important;-webkit-text-fi
                 </p>
             </div>
         </div>
-
         <div class="chat-input">
-
             <input
                 type="text"
                 id="question"
                 placeholder="Hỏi về linh kiện hoặc xe Kaido… (vd: pin dưới 200k)" maxlength="500"
                 onkeydown="if(event.key === 'Enter') sendMessage()"
             >
-
             <button onclick="sendMessage()">Gửi</button>
-
         </div>
-
-
         <button class="more-btn" onclick="showQuestions()">
             Câu hỏi đề xuất
         </button>
-
-
         <div id="questions" class="questions">
-
             <button onclick="askQuestion('Gợi ý cho mình pin dưới 200k')">
                 Gợi ý pin dưới 200k
             </button>
-
             <button onclick="askQuestion('Mình mới làm xe RC, nên mua linh kiện gì?')">
                 Linh kiện cho xe RC
             </button>
-
             <button onclick="askQuestion('KAIDO là gì?')">
                 KAIDO là gì?
             </button>
-
             <button onclick="askQuestion('có những phiên bản xe nào?')">
                 Có những phiên bản xe nào?
             </button>
-
             <button onclick="askQuestion('Xe công nông là gì?')">
                 Xe công nông
             </button>
-
             <button onclick="askQuestion('Xe camera là gì?')">
                 Xe camera
             </button>
-
             <button onclick="askQuestion('Xe V1 là gì?')">
                 Xe V1
             </button>
-
             <button onclick="askQuestion('Xe V2 là gì?')">
                 Xe V2
             </button>
-
             <button onclick="askQuestion('Xe V3 là gì?')">
                 Xe V3
             </button>
-
             <button onclick="askQuestion('Xe V4 là gì?')">
                 Xe V4
             </button>
-
             <button onclick="askQuestion('Xe địa hình là gì?')">
                 Xe địa hình
             </button>
-
             <button onclick="askQuestion('Xe V5 là gì?')">
                 Xe V5
             </button>
-
         </div>
         <button class="clear-btn" onclick="clearChat()">
             Xóa lịch sử
@@ -231,7 +198,7 @@ window.addEventListener("load", function() {
     }, 500);
 });
 </script>
-</div><!-- glassy-content -->
+</div>
 </body>
     <script>
     window.KAIDO_AI = {

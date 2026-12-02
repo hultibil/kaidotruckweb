@@ -3,7 +3,6 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../donhang/trangthai.php';
 $userId = dhRequireLogin();
-
 $st = $conn->prepare("SELECT p.id, p.product_name, p.description, p.price, p.stock_qty, p.status, p.image_path FROM san_pham_yeu_thich y JOIN products p ON p.id=y.product_id WHERE y.user_id=? ORDER BY y.created_at DESC");
 $st->bind_param('i', $userId);
 $st->execute();
@@ -19,7 +18,6 @@ $st->close();
     <title>Sản phẩm yêu thích - Kaido Shop</title>
     <link rel="stylesheet" href="../css/style.css">
     <style>
-        /* CSS tuỳ chỉnh đồng bộ giao diện Kaido Shop cho trang Yêu Thích */
         .fav-container {
             max-width: 1200px;
             margin: 30px auto;
@@ -94,7 +92,6 @@ $st->close();
         }
         .fav-actions button, .fav-actions a.btn-action {
             width: 100%;
-            padding: 9px 12px;
             border-radius: 8px;
             text-align: center;
             font-weight: bold;
@@ -146,8 +143,6 @@ $st->close();
             text-decoration: none;
             font-weight: bold;
         }
-
-        /* --- LIGHT MODE STYLING --- */
         body.light-mode {
             background-color: #f1f5f9 !important;
             color: #0f172a !important;
@@ -161,10 +156,10 @@ $st->close();
             box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
         }
         body.light-mode .fav-card:hover {
-            background: #f8fafc !important;
+            background: #000000 !important;
         }
         body.light-mode .fav-card h2 {
-            color: #0f172a !important;
+            color: #ffffff !important;
         }
         body.light-mode .fav-card p {
             color: #475569 !important;
@@ -190,30 +185,23 @@ $st->close();
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <script src="../js/shop-actions.js" defer></script>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-    <!-- THANH MÀU XÁM (Đầu trang - Smart Header: Tự ẩn khi lướt xuống, hiện khi lướt lên) -->
     <div class="header" id="mainHeader">
         <div class="header-left">
             <img class="logo" src="../image/kaidologo.jpg">
             <h2>Yêu thích</h2>
         </div>
         <div class="header-right">
-            <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-
-            <!-- HIỂN THỊ TÊN TÀI KHOẢN HOẶC ĐĂNG NHẬP -->
             <?php if (isset($_SESSION['username'])): ?>
                 <div class="user-header-badge">
-                    <span>👋 Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                    <span>Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
                 </div>
             <?php else: ?>
                 <div class="user-header-badge visitor">
-                    <a href="../Taikhoan/dangnhap.php">🔑 Đăng nhập/ đăng ký</a>
+                    <a href="../Taikhoan/dangnhap.php">Đăng nhập/ đăng ký</a>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-
-    <!-- THANH ĐIỀU HƯỚNG MỚI (Nằm dưới thanh màu xám, không ghim, lướt ngang trên mobile) -->
     <div id="dautrang"> 
     <div class="nav-container">
         <div class="nav-scroll-wrapper">
@@ -240,7 +228,6 @@ $st->close();
             </div>
         </div>
     </div>
-
 <div class="fav-container">
     <h1>♥ DANH SÁCH SẢN PHẨM YÊU THÍCH</h1>
     <?php if (!$rows): ?>
@@ -266,7 +253,6 @@ $st->close();
                     <div class="fav-price"><?= h(tien($sp['price'])) ?></div>
                     <a class="btn-detail" href="chitietsanpham.php?id=<?= (int)$sp['id'] ?>">Xem chi tiết sản phẩm →</a>
                 </div>
-
                 <div class="fav-actions">
                     <?php if ($sp['status'] === 'active' && (int)$sp['stock_qty'] > 0): ?>
                         <form method="post" action="../Giohang/them_gio.php">
@@ -276,9 +262,7 @@ $st->close();
                             <button type="submit" class="btn-cart">🛒 Thêm vào giỏ</button>
                         </form>
                     <?php endif; ?>
-
                     <a class="btn-action btn-compare" href="tuongthich.php?a=<?= (int)$sp['id'] ?>">So tương thích</a>
-
                     <form action="xuly_yeuthich.php" method="post" onsubmit="return confirm('Bạn có chắc muốn bỏ sản phẩm này khỏi danh sách yêu thích?');">
                         <input type="hidden" name="csrf_token" value="<?= h(dhToken()) ?>">
                         <input type="hidden" name="product_id" value="<?= (int)$sp['id'] ?>">
@@ -292,11 +276,9 @@ $st->close();
         </div>
     <?php endif; ?>
 </div>
-
 <div class="quaylai">
     <a href="shop.php">← Quay lại cửa hàng</a>
 </div>
-
 <div id="info">
     <div class="thongtinweb">
         <div class="footer">
@@ -335,11 +317,8 @@ $st->close();
         </div>
     </div>
 </div>
-
-<!-- Script xử lý Dark/Light Mode & Loading -->
 <script>
 document.addEventListener('DOMContentLoaded', initTheme);
-
 // Loading screen
 window.addEventListener("load", function() {
     const loading = document.getElementById("loading");
@@ -351,7 +330,7 @@ window.addEventListener("load", function() {
     }
 });
 </script>
-</div><!-- glassy-content -->
+</div>
 </body>
 <script src="../js/slide.js"></script>
 </html>

@@ -2,8 +2,6 @@
 session_start();
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../donhang/trangthai.php';
-
-// Thư mục chứa ảnh sản phẩm (giống shop.php: image/uploads/)
 $THU_MUC_ANH = '../image/uploads/';
 $errors = [];
 $cart = $_SESSION['cart'] ?? [];
@@ -65,7 +63,6 @@ foreach ($sanPham as $sp) {
     <link rel="icon" href="../image/kaidoLogomini.png">
     <link rel="stylesheet" href="../css/cart.css">
     <style>
-        /* Phần bổ sung cho giỏ hàng động (có thể chuyển sang css/cart.css) */
         .cart-notice { background: #fdecec; color: #a63d3d; padding: 10px 14px; border-radius: 8px; margin: 0 0 12px; }
         .checkout-form label { display: block; margin: 12px 0 4px; font-weight: 600; }
         .checkout-form input, .checkout-form textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
@@ -82,28 +79,23 @@ foreach ($sanPham as $sp) {
 <body class="glassy-page cart-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-    <!-- THANH MÀU XÁM (Đầu trang - Smart Header: Tự ẩn khi lướt xuống, hiện khi lướt lên) -->
     <div class="header" id="mainHeader">
         <div class="header-left">
             <img class="logo" src="../image/kaidologo.jpg">
             <h2>Giỏ hàng của bạn</h2>
         </div>
         <div class="header-right">
-            <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-            <!-- HIỂN THỊ TÊN TÀI KHOẢN HOẶC ĐĂNG NHẬP -->
             <?php if (isset($_SESSION['username'])): ?>
                 <div class="user-header-badge">
-                    <span>👋 Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                    <span>Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
                 </div>
             <?php else: ?>
                 <div class="user-header-badge visitor">
-                    <a href="../Taikhoan/dangnhap.php">🔑 Đăng nhập/ đăng ký</a>
+                    <a href="../Taikhoan/dangnhap.php">Đăng nhập/ đăng ký</a>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-    <!-- THANH ĐIỀU HƯỚNG MỚI (Nằm dưới thanh màu xám, căn giữa, lướt ngang trên mobile) -->
     <div class="nav-container">
         <div class="nav-scroll-wrapper">
             <div class="nut0"><a href="../index.php" onclick="clickSound()">Trang chủ</a></div>
@@ -115,9 +107,6 @@ foreach ($sanPham as $sp) {
             <div class="nut3"><a href="../gamemini.php" onclick="clickSound()">Game mini</a></div>
         </div>
     </div>
-
-
-<!-- CONTENT HEREEEE -->
     <div class="cart-container">
         <div class="cart-header">
             <h1>Giỏ hàng</h1>
@@ -132,8 +121,6 @@ foreach ($sanPham as $sp) {
                 <p><a href="../sanpham/shop.php">Chọn sản phẩm tại KAIDO SHOP</a></p>
             </div>
         <?php else: ?>
-
-            <!-- Hai form rỗng: các nút -, +, Xóa bên dưới gắn vào đây bằng thuộc tính form="..." -->
             <form id="form-update" action="giohang.php" method="post">
                 <input type="hidden" name="csrf_token" value="<?= h(dhToken()) ?>">
                 <input type="hidden" name="action" value="update">
@@ -142,8 +129,6 @@ foreach ($sanPham as $sp) {
                 <input type="hidden" name="csrf_token" value="<?= h(dhToken()) ?>">
                 <input type="hidden" name="action" value="remove">
             </form>
-
-            <!-- Sản phẩm -->
             <div class="cart-card">
                 <?php foreach ($sanPham as $sp):
                     $toiDa = min(99, (int)$sp['stock_qty']);
@@ -180,8 +165,6 @@ foreach ($sanPham as $sp) {
                 </div>
                 <?php endforeach; ?>
             </div>
-
-            <!-- Tổng tiền -->
             <div class="cart-summary">
                 <div>
                     <span>Tạm tính</span>
@@ -222,12 +205,11 @@ foreach ($sanPham as $sp) {
             </div>
         <?php endif; ?>
         <div class="cart-footer">
-            <a href="../tienich.php">← Trở về</a>
+            <a href="../index.php">← Trở về</a>
             <a href="../sanpham/shop.php">KAIDO SHOP</a>
             <a href="../donhang/donhang.php">Xem đơn hàng</a>
         </div>
     </div>
-
 <div id="info">
     <div class="thongtinweb">
     <h4 class="text">Bạn đang ở cuối trang.</h4>
@@ -265,7 +247,7 @@ setInterval(capNhatGio, 1000);
 </script>
     <p class="date">Cập nhật trang web lần cuối: 29/09/2026</p>
 </div>
-</div><!-- glassy-content -->
+</div>
 </body>
 <script src="../js/slide.js"></script>
 </html>

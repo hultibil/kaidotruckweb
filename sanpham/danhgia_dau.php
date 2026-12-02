@@ -1,5 +1,4 @@
 <?php
-/** Khung đầu trang đánh giá. Trước khi require, trang phải đặt $rv_title (và tùy chọn $rv_sub). Phải require ở phạm vi toàn cục. */
 $glassyBase = '../';
 ?>
 <!DOCTYPE html>
@@ -55,7 +54,7 @@ $glassyBase = '../';
             <h2><?= rv_h($rv_title) ?></h2>
         </div>
         <div class="header-right">
-            <div class="user-header-badge"><span>👋 Hi, <strong><?= rv_h($_SESSION['username'] ?? '') ?></strong></span></div>
+            <div class="user-header-badge"><span>Hi, <strong><?= rv_h($_SESSION['username'] ?? '') ?></strong></span></div>
         </div>
     </div>
     <div class="account-container">

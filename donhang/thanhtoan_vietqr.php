@@ -1,28 +1,22 @@
 <?php
-// Đặt tại: donhang/thanhtoan_vietqr.php
 if (session_status() === PHP_SESSION_NONE) session_start();
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/trangthai.php';
 $cfg = require __DIR__ . '/../vietqr_config.php';
-
 if (empty($_SESSION['user_id'])) { header('Location: ../Taikhoan/dangnhap.php'); exit; }
 $uid = (int)$_SESSION['user_id'];
 $id  = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id) { http_response_code(400); exit('Mã đơn không hợp lệ.'); }
-
 $st = $conn->prepare('SELECT id,total_amount,status,payment_method,payment_status FROM orders WHERE id=? AND user_id=?');
 $st->bind_param('ii', $id, $uid); $st->execute();
 $o = $st->get_result()->fetch_assoc(); $st->close();
 if (!$o || $o['payment_method'] !== 'vietqr') { http_response_code(404); exit('Không tìm thấy đơn thanh toán VietQR.'); }
-
-// Endpoint cho JS kiểm tra trạng thái
 if (isset($_GET['check'])) {
     header('Content-Type: application/json'); header('Cache-Control: no-store');
     echo json_encode(['paid' => $o['payment_status'] === 'paid', 'cancelled' => $o['status'] === 'cancelled']);
     exit;
 }
-
 $amount  = (int)round((float)$o['total_amount']);
 $content = $cfg['prefix'] . str_pad((string)$o['id'], 6, '0', STR_PAD_LEFT);
 $qrUrl = 'https://img.vietqr.io/image/' . rawurlencode($cfg['bank_id']) . '-' . rawurlencode($cfg['account_no']) . '-' . rawurlencode($cfg['template']) . '.png'

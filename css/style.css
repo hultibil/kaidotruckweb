@@ -1,46 +1,17 @@
-/* ============================================================
-   STYLE.CSS - dùng cho: index.html, hoithem.html, khac.html, tienich.html
-   Mục lục (Ctrl+F để nhảy nhanh tới từng phần):
-     1. FONT
-     2. BASE / RESET
-     3. LOADING SCREEN
-     4. HEADER & MENU
-     5. LOGO
-     6. TIÊU ĐỀ LỚN (banner .silver)
-     7. KHU VỰC SỰ KIỆN (.sukien)
-     8. MỤC LỤC NHANH (.gioithieu)
-     9. TIÊU ĐỀ SECTION (.chuyen, .text)
-    10. THẺ GIỚI THIỆU XE (.xe, .thoisokhai, .thoimoi, .hiendai, .hientai, .hino, .xediahinh, .xetaiv5, .xetaiv6)
-    11. ẢNH MẶC ĐỊNH
-    12. SLIDER ẢNH
-    13. MỤC QUẢNG CÁO (.ads)
-    14. FOOTER
-    15. NÚT QUAY LẠI ĐẦU TRANG (.quaylai)
-    16. CHATBOX
-    17. RESPONSIVE / MOBILE (tất cả @media gộp về đây, không rải rác)
-   ============================================================ */
-
-
-/* ==================== 1. FONT ==================== */
 @import url('fonts.css');
-@import url('nav.css'); /* Dùng chung menu header cho tất cả các trang, không cần copy lặp lại */
-@import url('darklight.css'); /* Dùng chung cho tất cả các trang, không cần copy lặp lại */
-@import url('nutdangnhap.css'); /* Dùng chung cho tất cả các trang, không cần copy lặp lại */
-@import url('footer.css'); /* Dùng chung cho tất cả các trang, không cần copy lặp lại */
-/* ==================== 2. BASE / RESET ==================== */
+@import url('nav.css');
+@import url('darklight.css');
+@import url('nutdangnhap.css');
+@import url('footer.css');
 html {
     scroll-behavior: smooth;
 }
-
 body {
     padding: 20px 20px 40px 20px;
     background: #111827;
     color: white;
     font-family: 'HarmonyOS Sans', sans-serif;
 }
-
-
-/* ==================== 3. LOADING SCREEN ==================== */
 #loading {
     position: fixed;
     top: 0;
@@ -72,12 +43,6 @@ body {
     50%  { transform: scale(1.1); opacity: 1; }
     100% { transform: scale(1.0); opacity: 0.7; }
 }
-
-
-/* ==================== 4. HEADER & MENU 5 LOGO đã chuyển sang nav.css ==================== */
-
-
-/* ==================== 6. TIÊU ĐỀ LỚN (banner .silver) ==================== */
 .silver {
     background: linear-gradient(90deg, silver, white, black, silver);
     background-size: 400% 400%;
@@ -94,15 +59,11 @@ body {
         -2px  2px 0 black,
          2px  2px 0 black;
 }
-/* Dải màu RGB chuyển động, dùng chung cho .silver và .chuyen */
 @keyframes RGB {
     0%   { background-position: 0% 50%; }
     50%  { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
-
-
-/* ==================== 7. KHU VỰC SỰ KIỆN (.sukien) ==================== */
 .sukien {
     text-align: center;
     background: linear-gradient(to right, #00c6ff, #0072ff);
@@ -128,8 +89,6 @@ body {
     50%  { opacity: 0.8; }
     100% { opacity: 1; }
 }
-
-/* Nút sự kiện chuyển hướng cho các trang con khác */
 .chuyentiep {
     text-align: center;
     margin-top: 20px;
@@ -147,9 +106,6 @@ body {
 .chuyentiep a:hover {
     background: linear-gradient(to right, #000000, #808080);
 }
-
-
-/* ==================== 8. MỤC LỤC NHANH (.gioithieu) ==================== */
 .gioithieu {
     text-align: left;
     background-image:
@@ -179,10 +135,6 @@ body {
     background: linear-gradient(to right, #000000, #808080);
     transform: translateY(-2px); /* Nhích nhẹ lên */
 }
-
-
-
-/* ==================== 9. TIÊU ĐỀ SECTION ==================== */
 .chuyen {
     background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet, red);
     background-size: 400% 400%;
@@ -193,7 +145,6 @@ body {
     font-size: 20px;
     color: white;
 }
-
 .text {
     text-align: center;
     color: silver;
@@ -207,9 +158,6 @@ body {
         -2px  2px 0 black,
          2px  2px 0 black;
 }
-
-
-/* ==================== 10. THẺ GIỚI THIỆU XE ==================== */
 .xe {
     background: rgba(0,0,0,0.2);
     border-radius: 40px;
@@ -219,12 +167,10 @@ body {
 .xe p {
     font-size: 20px;
 }
-
 .video1 {
     text-align: center;
     border-radius: 30px;
 }
-
 .thoisokhai {
     text-align: center;
     background: rgba(255, 218, 7, 0.2);
@@ -233,7 +179,6 @@ body {
 .thoisokhai p {
     font-size: 20px;
 }
-
 .thoimoi {
     text-align: center;
     background: rgb(7, 201, 255, 0.2);
@@ -242,7 +187,6 @@ body {
 .thoimoi p {
     font-size: 20px;
 }
-
 .hiendai {
     background: rgba(82, 255, 3, 0.2);
     text-align: center;
@@ -251,7 +195,6 @@ body {
 .hiendai p {
     font-size: 20px;
 }
-
 .hientai {
     text-align: center;
     background: rgba(0, 140, 255, 0.2);
@@ -260,13 +203,11 @@ body {
 .hientai p {
     font-size: 20px;
 }
-
 .hino {
     text-align: center;
     background: rgba(217, 0, 255, 0.2);
     border-radius: 20px;
 }
-
 .xediahinh {
     background: rgba(3, 196, 245, 0.2);
     text-align: center;
@@ -275,7 +216,6 @@ body {
 .xediahinh p {
     font-size: 20px;
 }
-
 .xetaiv5 {
     text-align: center;
     background: rgba(217, 255, 0, 0.208);
@@ -286,7 +226,6 @@ body {
     color: white;
     border-radius: 10px;
 }
-
 .xetaiv6 {
     text-align: center;
     background: rgba(5, 150, 138, 0.2);
@@ -297,11 +236,6 @@ body {
     color: white;
     border-radius: 10px;
 }
-
-/*===============================================================*/
-/* ==================== 10.1 NÚT BẤM CHO TÍNH NĂNG (TIENICH.HTML) ==================== */
-
-/* GRID CARD CHO TÍNH NĂNG*/ /*2x2*/
 .tienich-grid {
     display: grid; /* Khúc này quan trọng này */
     grid-template-columns: 1fr 1fr;
@@ -309,7 +243,6 @@ body {
     width: 90%;
     margin: 30px auto;
 }
-
 .tienich-card {
     background: rgba(0,0,0,0.2);
     border-radius: 15px;
@@ -318,47 +251,35 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     transition: 0.3s;
 }
-
-/* Hiệu ứng khi rê chuột vào card */
 .tienich-card:hover {
     background: linear-gradient(to right, #ff416c, #ff4b2b);
     transform: translateY(-5px);
 }
-
-/* Link Tài khoản */
 .tienich-card h3 a {
     color: inherit;
     text-decoration: none;
 }
-
 .tienich-card h3 a:hover {
     text-decoration: underline;
 }
-
 .tienich-card:hover {
     transform: translateY(-5px);
 }
-
-
-/* ==================== 11. ẢNH MẶC ĐỊNH ==================== */
 img {
     border-radius: 10px;
     width: 500px;
 }
-
-
-/* ==================== 12. SLIDER ẢNH ==================== */
 .slider {
     width: 400px;
     margin: auto;
-    overflow: hidden;   /* Ẩn các phần tử vượt ra ngoài khung */
-    position: relative; /* Đặt vị trí tương đối để chứa các nút điều hướng */
+    overflow: hidden;
+    position: relative;
 }
 .slider img {
-    width: 100%; /* Đặt chiều rộng hình ảnh bằng với chiều rộng của khung slider */
+    width: 100%;
     border-radius: 15px;
     opacity: 1;
-    transition: opacity 0.8s ease; /* QUAN TRỌNG: hiệu ứng mờ */
+    transition: opacity 0.8s ease;
 }
 .slide-offline-notice {
     display: none;
@@ -375,13 +296,11 @@ img {
     z-index: 5;
     max-width: 80%;
 }
-
-/* Khu vực nút điều hướng slider */
 .prev, .next {
-    position: absolute;          /* Vị trí tuyệt đối để đặt nút trên hình ảnh */
-    top: 50%;                    /* Vị trí nút ở giữa theo chiều dọc */
-    transform: translateY(-50%); /* Dịch chuyển nút lên 50% chiều cao của hình ảnh để căn giữa */
-    z-index: 10;                 /* Đảm bảo nút nằm trên hình ảnh */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
     background-color: rgba(0, 0, 0, 0.5);
     color: white;
     border: none;
@@ -391,14 +310,11 @@ img {
     border-radius: 5px;
 }
 .prev {
-    left: 10px; /* Nút trái cách 10px từ cạnh trái */
+    left: 10px;
 }
 .next {
-    right: 10px; /* Nút phải cách 10px từ cạnh phải */
+    right: 10px;
 }
-
-
-/* ==================== 13. MỤC QUẢNG CÁO (.ads) ==================== */
 .ads {
     display: flex;
     background: rgb(111, 111, 111);
@@ -432,11 +348,6 @@ img {
     font-size: 15px;
     font-family: Arial, Helvetica, sans-serif;
 }
-
-/* ==================== 14. FOOTER ==================== ở file footer.css, không cần copy lặp lại ở từng file CSS riêng của từng trang. ==================== */
-
-
-/* ==================== 15. NÚT QUAY LẠI ĐẦU TRANG ==================== */
 .quaylai {
     position: fixed;
     bottom: 10px;
@@ -456,10 +367,6 @@ img {
 .quaylai:hover {
     background: linear-gradient(to right, #000000, #808080);
 }
-
-
-/* ==================== 16. CHATBOX ==================== */
-/* Viền ngoài cho chatbox */
 .chatbox {
     width: auto;
     max-width: 100%;
@@ -467,9 +374,8 @@ img {
     padding: 10px;
     background: rgb(111, 111, 111);
     border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.5); /* Tạo hiệu ứng đổ bóng */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
 }
-/* Bên trong khung chatbox */
 .chat {
     height: 500px;
     padding: 10px;
@@ -477,7 +383,6 @@ img {
     background: rgb(167, 167, 167);
     border-radius: 10px;
 }
-
 .ai-message {
     max-width: 80%;
     margin-bottom: 15px;
@@ -488,7 +393,6 @@ img {
 .ai-message p {
     margin: 5px 0 0 0;
 }
-
 .user-message {
     max-width: 80%;
     margin: 10px 0 10px auto;
@@ -498,7 +402,6 @@ img {
     border-radius: 12px;
     text-align: right;
 }
-
 .chat-input {
     display: flex;
     gap: 10px;
@@ -511,7 +414,6 @@ img {
     border-radius: 8px;
     font-size: 16px;
 }
-/* Nút gửi */
 .chat-input button {
     padding: 12px 20px;
     border: none;
@@ -523,7 +425,6 @@ img {
 .chat-input button:hover {
     background: linear-gradient(to right, #000000, #808080);
 }
-
 .more-btn {
     margin-top: 15px;
     padding: 10px 15px;
@@ -536,7 +437,6 @@ img {
 .more-btn:hover {
     background: linear-gradient(to right, #000000, #808080);
 }
-
 .questions {
     display: none;
     margin-top: 10px;
@@ -553,7 +453,6 @@ img {
 .questions button:hover {
     background: #bbb;
 }
-
 .clear-btn {
     margin-top: 15px;
     padding: 8px 12px;
@@ -566,34 +465,21 @@ img {
 .clear-btn:hover {
     background: linear-gradient(to right, #000000, #808080);
 }
-
-
-/* ==================== 17. RESPONSIVE / MOBILE ====================
-   Tất cả @media gộp về 1 chỗ duy nhất ở cuối file, xếp từ màn hình
-   rộng thu hẹp dần xuống (1000px -> 768px -> 480px), để không phải
-   lục tung cả file mỗi khi cần chỉnh responsive.
-   ================================================================ */
-
-/* Thu nhỏ dưới 1000px thì .footer và .ads tự xuống hàng dọc */
 @media (max-width: 1000px) {
     .footer, .ads {
         flex-direction: column;
         gap: 20px;
     }
 }
-
 @media (min-width: 901px) {
     body {
         padding-top: 90px; 
     }
 }
-
 @media (max-width: 900px) {
     body {
         padding: 15px;
     }
-    /* Bỏ "fixed" trên mobile để header không đè lên nội dung
-       dù nó xuống mấy dòng cũng không sao, không cần padding-top đoán mò */
     .header {
         position: relative;
         top: auto;
@@ -603,34 +489,28 @@ img {
         justify-content: center;
         margin-bottom: 15px;
     }
-
     .header h2 {
         width: 100%;
         text-align: center;
         font-size: 16px;
         margin: 4px 0;
     }
-
     .logo {
         width: 70px;
         height: 45px;
     }
-
     .nut0, .nut0chon, .nut1, .nut1chon, .nut2, .nut2chon, .nut3, .nut4, .nut4chon, .nut5, .nut5chon {
         margin-left: 0;
     }
-
     .nut0 a, .nut0chon a, .nut1 a, .nut1chon a,
     .nut2 a, .nut2chon a, .nut3 a, .nut4 a, .nut4chon a, .nut5 a, .nut5chon {
         font-size: 12px;
         padding: 8px 12px;
     }
-
     .silver {
         font-size: 24px;
         padding: 15px;
     }
-
     .gioithieu p {
         font-size: 18px;
     }
@@ -639,89 +519,68 @@ img {
         display: block;
         margin: 5px 0;
     }
-
     .sukien p, .sukien a {
         font-size: 16px;
     }
-
     .chuyentiep a {
         font-size: 16px;
     }
-
     .chuyen {
         font-size: 16px;
     }
-
     .text {
         font-size: 20px;
     }
-
-    /* Ảnh và video: bỏ kích thước cố định, co giãn theo màn hình
-       (trừ logo trong header và ảnh quảng cáo, giữ nguyên kích thước riêng) */
     img:not(.logo):not(.anhquangcao) {
         width: 100% !important;
         max-width: 100%;
         height: auto;
     }
-
     video {
         width: 100% !important;
         max-width: 100%;
         height: auto !important;
     }
-
     .slider {
         width: 100%;
         max-width: 350px;
     }
-
     .ai-message, .user-message {
         max-width: 90%;
     }
-
     .chat {
         height: 400px;
     }
-
     .noidung2 {
         flex-direction: column;
         gap: 15px;
     }
-
     .bangquangcao .tieudeqc {
         font-size: 22px;
     }
-
     .footer {
         padding: 20px 15px;
         text-align: center;
     }
-
     .quaylai a {
         font-size: 16px;
     }
 }
-
 @media (max-width: 480px) {
-
     .header h2 {
         font-size: 13px;
     }
-
     .nut0 a, .nut0chon a, .nut1 a, .nut1chon a,
     .nut2 a, .nut2chon a, .nut3 a, .nut4 a, .nut4chon a, .nut5, .nut5 a {
         font-size: 11px;
         padding: 6px 10px;
     }
-
     .silver {
         font-size: 19px;
     }
-
     .chat {
         height: 320px;
     }
-
     .chat-input input {
         font-size: 14px;
     }

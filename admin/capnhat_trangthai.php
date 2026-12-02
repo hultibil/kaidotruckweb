@@ -4,12 +4,8 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 require_once __DIR__ . '/baove.php';                  // kiểm tra quyền admin của bạn
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../donhang/trangthai.php';
-
 $thongBao = '';
 $loi = '';
-
-// SỬA: dùng mã trạng thái của web bạn (enum orders.status)
-// pending | confirmed | shipping | completed | cancelled
 $duocPhep = [
     'pending'   => ['confirmed', 'cancelled'],
     'confirmed' => ['shipping', 'cancelled'],
@@ -17,7 +13,6 @@ $duocPhep = [
     'completed' => [],
     'cancelled' => [],
 ];
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     dhCheckToken();
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
@@ -98,5 +93,5 @@ $donHang = $conn->query('SELECT id,recipient_name,created_at,total_amount,status
 <button class="btn" type="submit" style="margin-top:8px">Cập nhật</button>
 </form><?php else: ?><span class="muted">Đã kết thúc</span><?php endif; ?></td></tr>
 <?php endforeach; ?>
-</tbody></table></div></main></div><!-- glassy-content -->
+</tbody></table></div></main></div>
 </body></html>

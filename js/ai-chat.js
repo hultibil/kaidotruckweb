@@ -1,11 +1,9 @@
-/* Chatbox AI cho hoithem.php: gọi ai/chat_api.php, vẽ thẻ sản phẩm, lỗi mạng thì dùng NPC cũ (chat.js). */
 (function () {
   const cfg = window.KAIDO_AI || {};
   const chat = document.getElementById('chat');
   const input = document.getElementById('question');
   if (!chat || !input || !cfg.api) return;
   let busy = false;
-
   function scrollEnd() { chat.scrollTop = chat.scrollHeight; }
   function bubble(cls, who) {
     const d = document.createElement('div');
@@ -15,7 +13,6 @@
     return d;
   }
   function userBubble(text) { const d = bubble('user-message'); d.textContent = text; scrollEnd(); }
-
   function cartButton(p, btn) {
     btn.addEventListener('click', function () {
       btn.disabled = true;
@@ -27,7 +24,6 @@
         .catch(() => { btn.textContent = 'Lỗi mạng'; btn.disabled = false; });
     });
   }
-
   function renderCards(parent, products) {
     if (!products || !products.length) return;
     const wrap = document.createElement('div');
@@ -45,7 +41,6 @@
     });
     parent.appendChild(wrap);
   }
-
   function aiBubble(text, products, failed) {
     const d = bubble('ai-message', 'KAIDO AI');
     const p = document.createElement('p'); p.className = 'ai-text'; p.textContent = text; d.appendChild(p);
@@ -54,13 +49,10 @@
     scrollEnd();
     return d;
   }
-
-  // Lỗi mạng/máy chủ: trả lời bằng NPC từ khóa cũ (chat.js) để khách vẫn có câu trả lời
   function localFallback(q) {
     if (typeof window.kaidoRuleAnswer === 'function') { aiBubble(window.kaidoRuleAnswer(q), [], false); }
     else { aiBubble('Hiện chưa kết nối được trợ lý AI, bạn thử lại sau nhé.', [], true); }
   }
-
   function ask(q) {
     q = (q || '').trim();
     if (!q || busy) return;
@@ -75,15 +67,12 @@
         typing.remove();
         if (!d.ok) { aiBubble(d.message || 'Có lỗi xảy ra.', [], true); return; }
         if (d.error) console.warn('[KAIDO AI lỗi - chỉ admin thấy]', d.error);
-        // AI lỗi mà không phải câu hỏi mua hàng -> dùng NPC từ khóa cũ thay vì câu "AI đang bận"
         if (d.status === 'failed' && (!d.products || !d.products.length)) { localFallback(q); return; }
         aiBubble(d.reply, d.products, d.status === 'failed');
       })
       .catch(() => { typing.remove(); localFallback(q); })
       .finally(() => { busy = false; input.disabled = false; input.focus(); });
   }
-
-  // Ghi đè các hàm của chat.js (nút "Gửi", Enter, câu hỏi đề xuất, Xóa lịch sử)
   window.sendMessage = function () { const q = input.value; input.value = ''; ask(q); };
   window.askQuestion = function (q) { ask(q); };
   window.clearChat = function () {
@@ -92,8 +81,6 @@
     chat.innerHTML = '';
     aiBubble('Đã xóa lịch sử chat. Bạn cứ hỏi tiếp nhé!', [], false);
   };
-
-  // Nạp lại lịch sử khi mở/tải lại trang
   fetch(cfg.api + '?action=history', { credentials: 'same-origin' })
     .then(r => r.json())
     .then(d => {

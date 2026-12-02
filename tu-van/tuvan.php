@@ -36,7 +36,6 @@ $sent = isset($_GET['sent']) && !empty($_SESSION['consultation_sent']); unset($_
     <link rel="icon" href="../image/kaidoLogomini.png">
     <link rel="stylesheet" href="styletuvan.css">
     <script>
-        // Áp dụng theme ngay trước khi render để tránh chớp màn hình
         (function() {
             const saved = localStorage.getItem('glassy-theme') || localStorage.getItem('kaido_theme') || 'light';
             document.documentElement.setAttribute('data-glassy-theme', saved);
@@ -52,7 +51,6 @@ $sent = isset($_GET['sent']) && !empty($_SESSION['consultation_sent']); unset($_
                 <a class="back" href="../index.php">← Quay lại tổng quan</a>
             </div>
         </div>
-
         <section class="hero">
             <h1>Gửi yêu cầu tư vấn</h1>
             <p>Để lại nhu cầu của bạn. Đội ngũ Kaido sẽ tiếp nhận và liên hệ lại qua số điện thoại hoặc email.</p>
@@ -118,14 +116,12 @@ $sent = isset($_GET['sent']) && !empty($_SESSION['consultation_sent']); unset($_
             </form>
         </section>
     </main>
-
     <script>
         function syncThemeBtn(theme) {
             const btn = document.getElementById('themeToggle');
             if (!btn) return;
             btn.textContent = theme === 'dark' ? '🌙 Dark' : '☀️ Light';
         }
-
         function toggleTvTheme() {
             const current = document.documentElement.getAttribute('data-glassy-theme') === 'dark' ? 'dark' : 'light';
             const next = current === 'dark' ? 'light' : 'dark';
@@ -134,7 +130,6 @@ $sent = isset($_GET['sent']) && !empty($_SESSION['consultation_sent']); unset($_
             localStorage.setItem('kaido_theme', next);
             syncThemeBtn(next);
         }
-
         document.addEventListener('DOMContentLoaded', function() {
             const current = document.documentElement.getAttribute('data-glassy-theme') || 'light';
             syncThemeBtn(current);

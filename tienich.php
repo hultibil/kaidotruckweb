@@ -1,6 +1,5 @@
 <?php
 session_start();
-// Kiểm tra trạng thái đăng nhập sẵn ở PHP để truyền vào JavaScript
 $isLoggedIn = isset($_SESSION['user_id']);
 ?>
 <!DOCTYPE html>
@@ -12,9 +11,6 @@ $isLoggedIn = isset($_SESSION['user_id']);
     <link rel="icon" href="image/kaidoLogomini.png">
     <link rel="stylesheet" href="css/style.css">
     <style>
-        /* ==========================================================
-           HIỆU ỨNG THÔNG BÁO ĐẨY GÓC TRÊN BÊN PHẢI (CHƯA ĐĂNG NHẬP)
-           ========================================================== */
         .kaido-top-notification {
             position: fixed;
             top: -100px;
@@ -32,18 +28,15 @@ $isLoggedIn = isset($_SESSION['user_id']);
             opacity: 0;
             transition: top 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.5s ease;
         }
-
         .kaido-top-notification.show {
             top: 25px; 
             opacity: 1;
         }
-
         .kaido-top-notification p {
             margin: 0;
             font-size: 14px;
             color: #d1d5db;
         }
-
         .kaido-top-notification a.login-quick-btn {
             background: linear-gradient(to right, #ff416c, #ff4b2b);
             color: white;
@@ -58,8 +51,6 @@ $isLoggedIn = isset($_SESSION['user_id']);
         .kaido-top-notification a.login-quick-btn:hover {
             opacity: 0.85;
         }
-
-        /* Tương thích điện thoại: Hiện ở trên cùng như thông báo trạng thái */
         @media (max-width: 768px) {
             .kaido-top-notification {
                 top: -100px;
@@ -83,32 +74,23 @@ $isLoggedIn = isset($_SESSION['user_id']);
         <img src="image/imgload.png">
         <p>Đang tải, gần xong rồi!!<span id="dots">...</span></p>
     </div>
-
-
-    <!-- THANH MÀU XÁM (Đầu trang - Smart Header: Tự ẩn khi lướt xuống, hiện khi lướt lên) -->
     <div class="header" id="mainHeader">
         <div class="header-left">
             <img class="logo" src="image/kaidologo.jpg">
             <h2>Tài khoản và mua hàng</h2>
         </div>
         <div class="header-right">
-            <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
-
-            <!-- HIỂN THỊ TÊN TÀI KHOẢN HOẶC ĐĂNG NHẬP -->
             <?php if (isset($_SESSION['username'])): ?>
                 <div class="user-header-badge">
-                    <span>👋 Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                    <span>Hi, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
                 </div>
             <?php else: ?>
                 <div class="user-header-badge visitor">
-                    <a href="Taikhoan/dangnhap.php">🔑 Đăng nhập/ đăng ký</a>
+                    <a href="Taikhoan/dangnhap.php">Đăng nhập/ đăng ký</a>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-
-    <!-- THANH ĐIỀU HƯỚNG MỚI (Nằm dưới thanh màu xám, không ghim, lướt ngang trên mobile) -->
     <div id="dautrang"> 
     <div class="nav-container">
         <div class="nav-scroll-wrapper">
@@ -135,37 +117,27 @@ $isLoggedIn = isset($_SESSION['user_id']);
             </div>
         </div>
     </div>
-
-
-<!--Nội dung chính-->
     <h3 class="text">Tài khoản và Mua hàng</h3>
 <div class="tienich-grid">
     <div class="tienich-card">
-        <!-- Gọi hàm kiểm tra đăng nhập khi bấm vào Tài khoản của bạn -->
         <h3><a href="Taikhoan/taikhoan.php" onclick="handleAuthClick(event, this.href)">Tài khoản của bạn</a></h3>
         <p>Thông tin tài khoản và chức năng liên quan</p>
     </div>
-
     <div class="tienich-card">
         <h3>
             <a href="sanpham/shop.php">TRUNG TÂM CỬA HÀNG LINH KIỆN & THIẾT BỊ ĐIỆN TỬ</a>
         </h3>
         <p>Ghé thăm mua sắm ngay tại hệ thống mua bán linh kiện điện tử, mô đun các loại, động cơ nhỏ vừa và lớn, và các loại khác. </p>
     </div>
-
     <div class="tienich-card">
         <h3><a href="Giohang/giohang.php">Giỏ hàng</a></h3>
         <p>Quản lý các sản phẩm đã chọn trong cửa hàng</p>
     </div>
-
     <div class="tienich-card">
-        <!-- Gọi hàm kiểm tra đăng nhập khi bấm vào Đơn hàng -->
         <h3><a href="donhang/donhang.php" onclick="handleAuthClick(event, this.href)">Đơn hàng</a></h3>
         <p>Theo dõi hành trình đơn hàng của bạn</p>
     </div>
 </div>
-
-<!--FOOTER-->
 <div id="info">
     <div class="thongtinweb">
     <h4 class="text">Bạn đang ở cuối trang.</h4>
@@ -207,21 +179,13 @@ $isLoggedIn = isset($_SESSION['user_id']);
 <div class="quaylai">
     <a href="#dautrang">Đầu trang</a>
 </div>
-
-<!-- ĐẶT SCRIPT XỬ LÝ CHUNG CHO CẢ TÀI KHOẢN VÀ ĐƠN HÀNG -->
 <script>
-    // Nhận trạng thái đăng nhập từ PHP sang JavaScript
     const isLoggedIn = <?php echo $isLoggedIn ? 'true' : 'false'; ?>;
 
     function handleAuthClick(event, targetUrl) {
         if (!isLoggedIn) {
-            // Chặn không cho chuyển trang
             event.preventDefault();
-
-            // Nếu đã có thông báo đang hiển thị thì không tạo chồng chéo
             if (document.getElementById('kaidoTopNotif')) return;
-
-            // Tạo khung thông báo đẩy ở góc trên bên phải
             const notif = document.createElement('div');
             notif.id = 'kaidoTopNotif';
             notif.className = 'kaido-top-notification';
@@ -233,28 +197,22 @@ $isLoggedIn = isset($_SESSION['user_id']);
                 <a href="Taikhoan/dangnhap.php" class="login-quick-btn">Đăng nhập</a>
             `;
             document.body.appendChild(notif);
-
-            // Kích hoạt hiệu ứng trượt xuống / hiện dần
             setTimeout(() => {
                 notif.classList.add('show');
             }, 50);
-
-            // Đợi đúng 5 giây (5000ms) thì cho hiệu ứng mờ dần và thu lại biến mất
             setTimeout(() => {
                 notif.classList.remove('show');
                 notif.style.opacity = '0';
                 notif.style.top = '-100px';
                 setTimeout(() => {
                     notif.remove();
-                }, 500); // Khớp với thời gian transition CSS (0.5s)
+                }, 500);
             }, 5000);
         } else {
-            // Nếu đã đăng nhập, cho phép chuyển sang trang đích bình thường
             window.location.href = targetUrl;
         }
     }
 </script>
-
 <!--Đặt Cho loading-->
 <script>
 window.addEventListener("load", function() {
@@ -265,7 +223,7 @@ window.addEventListener("load", function() {
     }, 500);
 });
 </script>
-</div><!-- glassy-content -->
+</div>
 </body>
     <script src="js/slide.js"></script>
 </html>

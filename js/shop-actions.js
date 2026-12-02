@@ -12,7 +12,6 @@
     clearTimeout(box._timer);
     box._timer = setTimeout(() => box.remove(), 2600);
   }
-
   document.addEventListener('submit', function (event) {
     const form = event.target;
     if (!form.matches('.add-cart-form, .fav-form')) return;
@@ -21,8 +20,6 @@
     if (button) button.disabled = true;
     const data = new FormData(form);
     data.append('ajax', '1');
-    // Form có input name="action", nên form.action bị ghi đè thành HTMLInputElement.
-    // Lấy URL trực tiếp từ thuộc tính action của thẻ form.
     fetch(form.getAttribute('action'), { method: 'POST', body: data, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
       .then(async response => {
         const raw = await response.text();

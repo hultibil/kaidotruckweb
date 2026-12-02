@@ -1,26 +1,8 @@
-/* ============================================================
-   GAMECSS.CSS - dùng riêng cho gamemini.html
-   Mục lục:
-     1. FONT
-     2. BASE / RESET
-     3. TIÊU ĐỀ (.tittle)
-     4. NÚT QUAY LẠI (.back)
-     5. LOADING SCREEN
-   ============================================================ */
- 
- 
-/* ==================== 1. FONT ==================== */
 @import url('fonts.css');
- 
- 
-/* ==================== 2. BASE / RESET ==================== */
 body {
     background: #111827;
     font-family: 'HarmonyOS Sans', sans-serif;
 }
- 
- 
-/* ==================== 3. TIÊU ĐỀ (.tittle) ==================== */
 .tittle {
     text-align: center;
     color: silver;
@@ -35,9 +17,6 @@ body {
         -2px  2px 0 black,
          2px  2px 0 black;
 }
- 
- 
-/* ==================== 4. NÚT QUAY LẠI (.back) ==================== */
 .back {
     text-align: center;
     margin-top: 20px;
@@ -57,9 +36,6 @@ body {
     50%  { opacity: 0.3; }
     100% { opacity: 1; }
 }
- 
- 
-/* ==================== 5. LOADING SCREEN ==================== */
 #loading {
     position: fixed;
     top: 0;

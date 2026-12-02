@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/otp_helper.php';
-
 $msg = '';
 $err = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -51,7 +50,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="glassy-page">
 <?php $glassyBase = '../'; require __DIR__ . '/../layout/glassy-sidebar.php'; ?>
 <div id="glassy-content" class="glassy-content" tabindex="-1">
-
 <div class="auth-box">
     <h2>Quên mật khẩu</h2>
     <p class="sub-note">Nhập email đã đăng ký. Chúng tôi sẽ gửi mã OTP gồm 6 chữ số đến email đó.</p>
@@ -66,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
     <p><a href="dangnhap.php">← Quay lại đăng nhập</a></p>
 </div>
-</div><!-- glassy-content -->
+</div>
 </body>
 <script src="../js/slide.js"></script>
 </html>

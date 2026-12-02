@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/baove.php';
 require_once __DIR__ . '/../donhang/trangthai.php';
-
 $period = (string)($_GET['period'] ?? '30d');
 if (!in_array($period, ['7d', '30d', 'month', 'year', 'all'], true)) $period = '30d';
 $today = new DateTimeImmutable('today', new DateTimeZone('Asia/Ho_Chi_Minh'));
@@ -15,7 +14,6 @@ $start = match ($period) {
 $from = $start ? $start->format('Y-m-d H:i:s') : null;
 $until = $today->modify('+1 day')->format('Y-m-d H:i:s');
 $where = $from === null ? '' : ' AND o.created_at >= ? AND o.created_at < ?';
-
 $sql = "SELECT oi.product_id, oi.product_name, SUM(oi.quantity) AS so_luong, COALESCE(SUM(oi.quantity * oi.unit_price),0) AS doanh_thu, COUNT(DISTINCT oi.order_id) AS so_don FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.status = 'completed'" . $where . " GROUP BY oi.product_id, oi.product_name ORDER BY so_luong DESC, doanh_thu DESC, oi.product_name ASC LIMIT 10";
 $stmt = $conn->prepare($sql);
 if ($from !== null) $stmt->bind_param('ss', $from, $until);
@@ -47,8 +45,6 @@ foreach ($products as $p) {
             font-family: 'HarmonyOS Sans', system-ui, sans-serif;
             display: flex; min-height: 100vh;
         }
-
-        /* 1. SIDEBAR TRÁI */
         .admin-sidebar {
             width: 235px;
             flex-shrink: 0;
@@ -59,16 +55,14 @@ foreach ($products as $p) {
             flex-shrink: 0;
             z-index: 10;
         }
-
         .admin-sidebar {
-        width: 235px;          /* Chiều rộng mặc định khi mới tải trang */
-        min-width: 235px;      /* Giới hạn nhỏ nhất khi thu lại */
-        max-width: 450px;      /* Giới hạn lớn nhất khi kéo rộng ra */
-        resize: horizontal;    /* Kích hoạt tính năng kéo dãn theo chiều ngang */
-        overflow: auto;        /* Bắt buộc phải có overflow để trình duyệt hiển thị tính năng kéo */
+        width: 235px;
+        min-width: 235px;
+        max-width: 450px;
+        resize: horizontal;
+        overflow: auto;
         flex-shrink: 0;
 }    
-
         .brand-logo-container {
             padding: 20px 15px; text-align: center; background: rgba(0, 0, 0, 0.2);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -87,7 +81,6 @@ foreach ($products as $p) {
             font-weight: bold; font-size: 18px; color: white;
             box-shadow: 0 2px 8px rgba(255, 65, 108, 0.4);
         }
-
         .sidebar-menu { padding: 15px 10px; flex: 1; }
         .menu-heading { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; padding: 10px 15px 5px; letter-spacing: 0.5px; }
         .sidebar-menu a {
@@ -96,8 +89,6 @@ foreach ($products as $p) {
         }
         .sidebar-menu a:hover { background: rgba(255, 255, 255, 0.06); color: #fff; transform: translateX(4px); }
         .sidebar-menu a.active { background: linear-gradient(90deg, #ff416c, #ff4b2b); color: white; box-shadow: 0 4px 12px rgba(255, 65, 108, 0.3); }
-
-        /* 2. KHU VỰC CHÍNH */
         .admin-main { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; background: #0f172a; }
         .main-header {
             height: 65px; background: #1e293b; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -106,14 +97,12 @@ foreach ($products as $p) {
         .header-title { font-size: 18px; font-weight: bold; color: #f8fafc; }
         .topbar-actions a { color: #94a3b8; text-decoration: none; margin-left: 18px; font-size: 14px; }
         .topbar-actions a:hover { color: #ff416c; }
-
         .content-body { padding: 30px; flex: 1; }
         .card-box {
             background: #1e293b; border-radius: 12px; padding: 24px;
             border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
             margin-bottom: 22px;
         }
-
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 22px; }
         .stat-card {
             background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.05);
@@ -121,7 +110,6 @@ foreach ($products as $p) {
         }
         .stat-card span { font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
         .stat-card strong { display: block; font-size: 24px; margin-top: 6px; color: #38bdf8; }
-
         .filter-form {
             display: flex; gap: 15px; align-items: center; flex-wrap: wrap; background: rgba(0,0,0,0.2);
             padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05);
@@ -133,16 +121,13 @@ foreach ($products as $p) {
             padding: 7px 16px; background: linear-gradient(90deg, #ff416c, #ff4b2b); color: white;
             border: none; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 14px;
         }
-
         table.admin-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 15px; }
         table.admin-table th, table.admin-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; }
         table.admin-table th { background: rgba(15, 23, 42, 0.6); color: #94a3b8; font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
         table.admin-table tr:hover { background: rgba(255, 255, 255, 0.02); }
-
         .tk-track { min-width: 130px; height: 10px; background: rgba(15, 23, 42, 0.6); border: 1px solid #334155; border-radius: 20px; overflow: hidden; margin-top: 6px; }
         .tk-fill { background: linear-gradient(90deg, #ff416c, #ff4b2b); height: 100%; border-radius: 20px; }
         .tk-rank { font-size: 16px; font-weight: 800; color: #38bdf8; }
-
         @media (max-width: 900px) {
             body { flex-direction: column; }
             .admin-sidebar { width: 100%; }
@@ -153,8 +138,6 @@ foreach ($products as $p) {
     <script src="../js/glassy-theme.js"></script>
 </head>
 <body class="glassy-page glassy-native-admin">
-
-    <!-- 1. SIDEBAR TRÁI -->
     <aside class="admin-sidebar">
         <div class="brand-logo-container">
             <a href="../index.php">
@@ -162,7 +145,6 @@ foreach ($products as $p) {
             </a>
             <div class="brand-name">KAIDO ADMIN HUB</div>
         </div>
-
         <div class="admin-profile">
             <div class="avatar-circle">
                 <?= strtoupper(substr(h($admin_username ?? 'A'), 0, 1)) ?>
@@ -172,7 +154,6 @@ foreach ($products as $p) {
                 <span style="color:#64748b; font-size:12px; display:block;">Quản trị viên</span>
             </div>
         </div>
-
         <button type="button" class="glassy-theme-toggle">Chuyển giao diện</button>
         <nav class="sidebar-menu">
             <div class="menu-heading">Bảng Điều Khiển</div>
@@ -181,13 +162,11 @@ foreach ($products as $p) {
             <a href="admin.php?tab=users">Quản lý Người dùng</a>
             <a href="quanly_tuongthich.php">Tương thích linh kiện</a>
             <a href="admin.php?tab=reviews">Đánh giá sản phẩm</a>
-
             <div class="menu-heading" style="margin-top: 15px;">Thống Kê</div>
             <a href="thongke.php">Báo cáo Tổng quan</a>
             <a href="thongke_doanhthu.php">Thống kê Doanh thu</a>
             <a href="thongke_donhang.php">Thống kê Đơn hàng</a>
             <a href="thongke_banchay.php">Sản phẩm Bán chạy</a>
-
             <div class="menu-heading" style="margin-top: 15px;">Kho &amp; Danh Mục</div>
             <a href="danhmuc.php">Quản lý Danh mục</a>
             <a href="khohang.php">Tồn kho &amp; Cảnh báo</a>
@@ -196,17 +175,14 @@ foreach ($products as $p) {
             <a href="../phan-hoi/adminphanhoi.php">Phản hồi vấn đề hệ thống</a>
         </nav>
     </aside>
-
-    <!-- 2. MAIN CONTENT BÊN PHẢI -->
     <main class="admin-main">
         <header class="main-header">
             <div class="header-title">THỐNG KÊ SẢN PHẨM BÁN CHẠY</div>
             <div class="topbar-actions">
-                <a href="../index.php" target="_blank">🌐 Trang chủ Cửa hàng</a>
-                <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">🚪 Đăng xuất</a>
+                <a href="../index.php" target="_blank">Trang chủ Cửa hàng</a>
+                <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">Đăng xuất</a>
             </div>
         </header>
-
         <div class="content-body">
             <div class="card-box">
                 <p style="color:#94a3b8; margin-top:0;">Xếp hạng theo số lượng sản phẩm trong các đơn hàng đã hoàn thành.</p>
@@ -221,7 +197,6 @@ foreach ($products as $p) {
                     </label>
                     <button type="submit" class="btn-submit">Lọc dữ liệu</button>
                 </form>
-
                 <div class="stats-grid">
                     <div class="stat-card">
                         <span>Số sản phẩm trong Top 10</span>
@@ -237,7 +212,6 @@ foreach ($products as $p) {
                     </div>
                 </div>
             </div>
-
             <div class="card-box">
                 <h2 style="margin-top:0; font-size:18px; color:#f8fafc;">Top 10 sản phẩm bán chạy</h2>
                 <div style="overflow-x:auto;">

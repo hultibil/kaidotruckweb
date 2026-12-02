@@ -8,7 +8,6 @@ if ($rid < 1) {
     exit;
 }
 
-// Phiên đặt lại phải còn hiệu lực (đã nhập đúng OTP trong vòng PR_VERIFIED_TTL_MIN phút)
 $stmt = $conn->prepare('SELECT user_id FROM password_resets WHERE id = ? AND verified_at IS NOT NULL AND verified_at > (NOW() - INTERVAL ? MINUTE)');
 $ttl = PR_VERIFIED_TTL_MIN;
 $stmt->bind_param('ii', $rid, $ttl);
@@ -113,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Đổi mật khẩu</button>
     </form>
 </div>
-</div><!-- glassy-content -->
+</div>
 </body>
 <script src="../js/slide.js"></script>
 </html>

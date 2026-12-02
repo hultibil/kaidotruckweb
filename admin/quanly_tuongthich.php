@@ -1,12 +1,9 @@
 <?php
-// Đặt tại: admin/quanly_tuongthich.php
 if (session_status() === PHP_SESSION_NONE) session_start();
-require_once __DIR__ . '/baove.php';                  // kiểm tra quyền admin của bạn
+require_once __DIR__ . '/baove.php';
 require_once __DIR__ . '/../db.php';
-require_once __DIR__ . '/../donhang/trangthai.php';   // h(), dhToken(), dhCheckToken()
-
+require_once __DIR__ . '/../donhang/trangthai.php';
 $thongBao = ''; $loi = '';
-// SỬA: status='active'; dùng dhToken/dhCheckToken (không phụ thuộc hàm admin_csrf_* của người kia)
 $products = $conn->query("SELECT id,product_name FROM products WHERE status='active' ORDER BY product_name,id")->fetch_all(MYSQLI_ASSOC);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     dhCheckToken();
@@ -38,8 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 if (isset($_GET['ok'])) $thongBao = 'Đã cập nhật kết quả tương thích.';
 if (isset($_GET['del'])) $thongBao = 'Đã xóa quy tắc tương thích.';
-
-// Chọn sẵn cặp (bấm "Sửa" ở bảng dưới): nạp kết luận cũ + thông số hai sản phẩm để tham khảo
 $selA = filter_input(INPUT_GET, 'a', FILTER_VALIDATE_INT) ?: 0;
 $selB = filter_input(INPUT_GET, 'b', FILTER_VALIDATE_INT) ?: 0;
 $selKq = 'chua_xac_dinh'; $selNote = ''; $selSpecs = []; $selNames = [];
@@ -59,7 +54,6 @@ if ($selA > 0 && $selB > 0 && $selA !== $selB) {
     $st->close();
 } else { $selA = $selB = 0; }
 $rules = $conn->query('SELECT t.id,t.product_a_id,t.product_b_id,t.ket_qua,t.ghi_chu,t.updated_at,p1.product_name AS a,p2.product_name AS b FROM tuong_thich_linh_kien t LEFT JOIN products p1 ON p1.id=t.product_a_id LEFT JOIN products p2 ON p2.id=t.product_b_id ORDER BY t.updated_at DESC LIMIT 100')->fetch_all(MYSQLI_ASSOC);
-// Số đánh giá chưa đọc để hiện ở menu (giống admin.php)
 $rvChuaDoc = 0;
 try { $rvChuaDoc = (int)$conn->query('SELECT COUNT(*) AS n FROM product_reviews WHERE is_read = 0')->fetch_assoc()['n']; } catch (Throwable $e) {}
 $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tương thích', 'chua_xac_dinh' => 'Chưa xác định'];
@@ -73,7 +67,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" href="../image/kaidoLogomini.png">
     <style>
-        /* === BỐ CỤC CHUNG KIỂU ADMINLTE DÙNG MÀU RIÊNG KAIDO === */
         * { box-sizing: border-box; }
         body {
             margin: 0;
@@ -84,8 +77,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
             display: flex;
             min-height: 100vh;
         }
-
-        /* 1. SIDEBAR TRÁI */
         .admin-sidebar {
             width: 235px;
             flex-shrink: 0;
@@ -96,17 +87,14 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
             flex-shrink: 0;
             z-index: 10;
         }
-
         .admin-sidebar {
-        width: 235px;          /* Chiều rộng mặc định khi mới tải trang */
-        min-width: 235px;      /* Giới hạn nhỏ nhất khi thu lại */
-        max-width: 450px;      /* Giới hạn lớn nhất khi kéo rộng ra */
-        resize: horizontal;    /* Kích hoạt tính năng kéo dãn theo chiều ngang */
-        overflow: auto;        /* Bắt buộc phải có overflow để trình duyệt hiển thị tính năng kéo */
+        width: 235px;
+        min-width: 235px;
+        max-width: 450px;
+        resize: horizontal;
+        overflow: auto;
         flex-shrink: 0;
 }   
-
-        /* Ảnh Logo Thương Hiệu ở Góc Trên Sidebar */
         .brand-logo-container {
             padding: 20px 15px;
             text-align: center;
@@ -130,8 +118,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
             margin-top: 8px;
             letter-spacing: 1px;
         }
-
-        /* Thông tin Admin trên Sidebar */
         .admin-profile {
             padding: 15px 20px;
             display: flex;
@@ -161,8 +147,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
             color: #64748b;
             font-size: 12px;
         }
-
-        /* Menu Sidebar (Cột Điều Hướng Đa Nhiệm) */
         .sidebar-menu {
             padding: 15px 10px;
             flex: 1;
@@ -197,8 +181,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
             color: white;
             box-shadow: 0 4px 12px rgba(255, 65, 108, 0.3);
         }
-
-        /* 2. KHU VỰC HIỂN THỊ NỘI DUNG (MAIN DASHBOARD BÊN PHẢI) */
         .admin-main {
             flex: 1;
             display: flex;
@@ -206,8 +188,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
             overflow-x: hidden;
             background: #0f172a;
         }
-
-        /* Top Header Bar */
         .main-header {
             height: 65px;
             background: #1e293b;
@@ -232,14 +212,10 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
         .topbar-actions a:hover {
             color: #ff416c;
         }
-
-        /* Work Area Container */
         .content-body {
             padding: 30px;
             flex: 1;
         }
-
-        /* Card Wrapper dạng AdminLTE màu Kaido */
         .card-box {
             background: #1e293b;
             border-radius: 12px;
@@ -247,8 +223,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
             border: 1px solid rgba(255, 255, 255, 0.05);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
         }
-
-        /* Styles Bảng Dữ Liệu */
         table.admin-table {
             width: 100%;
             border-collapse: separate;
@@ -273,8 +247,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
         table.admin-table tr:hover {
             background: rgba(255, 255, 255, 0.02);
         }
-
-        /* Form Inputs & Buttons */
         .form-edit input {
             padding: 7px 10px;
             border-radius: 6px;
@@ -299,8 +271,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
         .btn-save { background: #10b981; }
         .btn-delete { background: #ef4444; }
         .btn-action:hover { opacity: 0.85; }
-
-        /* Notification Alerts */
         .alert-success {
             background: rgba(16, 185, 129, 0.15);
             border: 1px solid #10b981;
@@ -317,7 +287,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
             margin-bottom: 20px;
             color: #fca5a5;
         }
-
         .inline-form { display: inline; }
         .order-badge {
             display: inline-block;
@@ -339,8 +308,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
         }
         .order-form input[type="text"] { width: 140px; }
         .order-sub { color: #94a3b8; font-size: 12px; }
-
-        /* [ĐÁNH GIÁ] */
         .rv-badge-new { display:inline-block; padding:2px 8px; border-radius:99px; background:#ef4444; color:#fff; font-size:11px; font-weight:700; margin-left:6px; }
         .menu-count { display:inline-block; min-width:20px; padding:1px 7px; margin-left:auto; border-radius:99px; background:#ef4444; color:#fff; font-size:11px; font-weight:700; text-align:center; }
         .rv-filter a { display:inline-block; padding:7px 14px; margin-right:6px; border-radius:99px; border:1px solid #334155; font-size:13px; text-decoration:none; color:inherit; }
@@ -349,8 +316,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
         .rv-thumbs img { width:64px; height:64px; object-fit:cover; border-radius:8px; border:1px solid #334155; }
         .rv-thumbs video { width:150px; height:84px; border-radius:8px; background:#000; }
         .rv-row-new { background: rgba(239,68,68,.07); }
-
-        /* Responsive Mobile Layout */
         @media (max-width: 900px) {
             body { flex-direction: column; }
             .admin-sidebar { width: 100%; }
@@ -363,18 +328,13 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
 <script src="../js/glassy-theme.js"></script>
 </head>
 <body class="glassy-page glassy-native-admin">
-
-    <!-- 1. BÊN TRÁI: SIDEBAR ĐA NHIỆM PHONG CÁCH ADMINLTE -->
     <aside class="admin-sidebar">
-        <!-- Ảnh Logo Thương Hiệu ở góc trên cùng -->
         <div class="brand-logo-container">
             <a href="../index.php">
                 <img src="../image/logo.png" alt="Logo Kaido Shop" onerror="this.onerror=null; this.src='../image/kaidologo.jpg';">
             </a>
             <div class="brand-name">KAIDO ADMIN HUB</div>
         </div>
-
-        <!-- Thông tin Tài khoản Admin -->
         <div class="admin-profile">
             <div class="avatar-circle">
                 <?= strtoupper(substr(h($admin_username), 0, 1)) ?>
@@ -384,8 +344,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
                 <span>Quản trị viên</span>
             </div>
         </div>
-
-        <!-- Menu Các Tab Đa Nhiệm & Quản Lý -->
         <button type="button" class="glassy-theme-toggle">Chuyển giao diện</button>
         <nav class="sidebar-menu">
             <div class="menu-heading">Bảng Điều Khiển</div>
@@ -409,28 +367,22 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
             <a href="../phan-hoi/adminphanhoi.php">Phản hồi vấn đề hệ thống</a>
         </nav>
     </aside>
-
     <main class="admin-main">
-        <!-- Header Thanh Trên Cùng -->
         <header class="main-header">
             <div class="header-title">
                 HỆ THỐNG QUẢN TRỊ KAIDO SHOP
             </div>
             <div class="topbar-actions" style="display: flex; align-items: center; gap: 10px;">
-                <!-- NÚT BẤM CHUYỂN ĐỔI DARK / LIGHT MODE -->
-
             <div class="topbar-actions">
                 <a href="../index.php" target="_blank">🌐 Trang chủ Cửa hàng</a>
                 <a href="../Taikhoan/dangxuat.php" style="color:#ef4444;">🚪 Đăng xuất</a>
             </div>
         </header>
-
         <div class="content-body">
             <div class="card-box">
                 <h2 style="margin-top:0; font-size:20px; margin-bottom:20px;">Quản lý tương thích linh kiện</h2>
                 <?php if ($thongBao): ?><div class="alert-success"><?= h($thongBao) ?></div><?php endif; ?>
                 <?php if ($loi): ?><div class="alert-error"><?= h($loi) ?></div><?php endif; ?>
-
                 <form method="post" id="form" class="kaido-form" style="margin-bottom:24px;">
                     <input type="hidden" name="csrf_token" value="<?= h(dhToken()) ?>">
                     <label>Linh kiện thứ nhất<select name="a" required><option value="">Chọn sản phẩm</option><?php foreach ($products as $p): ?><option value="<?= (int)$p['id'] ?>" <?= $selA === (int)$p['id'] ? 'selected' : '' ?>><?= h($p['product_name']) ?></option><?php endforeach; ?></select></label>
@@ -439,7 +391,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
                     <label style="flex:1; min-width:260px;">Điều kiện và giải thích<textarea name="ghi_chu" rows="3" maxlength="500" placeholder="Ví dụ: Kiểm tra điện áp, dòng tải, giao tiếp, chân cắm và điều kiện sử dụng."><?= h($selNote) ?></textarea></label>
                     <button class="btn-action btn-save" type="submit" style="padding:10px 18px;">Lưu kết quả</button>
                 </form>
-
                 <?php if ($selA): ?>
                 <h3>Thông số để đối chiếu</h3>
                 <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:24px;">
@@ -459,7 +410,6 @@ $nhan = ['tuong_thich' => 'Tương thích', 'khong_tuong_thich' => 'Không tươ
                     <?php endforeach; ?>
                 </div>
                 <?php endif; ?>
-
                 <h3>Các cặp đã thiết lập</h3>
                 <div style="overflow-x:auto;">
                     <table class="admin-table">
